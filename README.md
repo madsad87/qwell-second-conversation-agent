@@ -21,9 +21,10 @@ $25/month donor. Dec 1 gift appears twice in the export → recorded once. "Migh
 - Starter pack: https://github.com/greaterqwell/claudeimpactlabATX — read `tracks/2-revenue-and-community/` (README, BRIEF, CLAUDE.md), `GUARDRAILS.md`, `JUDGING.md`
 - `python tools/check_data.py` then `python mock-api/server.py` (127.0.0.1:8787)
 - Team chat: Slack **#qwell-claude** — join here: https://join.slack.com/t/groupbuildday/shared_invite/zt-4kkacvh39-guQlGOv5Wna8fvSJVvL9Bw
-- Roles to claim: see TEAM.md · Task list: TASKS.md · Demo script: DEMO.md
-- Mockups: open `mockups/index.html` in a browser — director queue, relationship scorecard, draft approval + voice, system pipeline and build-lane diagrams
-- Design: DESIGN.md — QWELL app palette, type, components, accessibility and voice rules
+- Roles to claim: [TEAM.md](TEAM.md) · Task list: [TASKS.md](TASKS.md) · Demo script: [DEMO.md](DEMO.md)
+- Mockups: [mockups/index.html](mockups/index.html) — director queue, relationship scorecard, draft approval + voice, system pipeline and build-lane diagrams (open in a browser)
+- Design: [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility and voice rules
+- Sample API response: [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 
 ## Status
 Prep scaffold created before team formation. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked.
