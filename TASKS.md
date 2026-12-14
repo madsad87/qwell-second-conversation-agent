@@ -1,5 +1,5 @@
 # Task list — by role
-Claim a role in Slack #qwell-claude (see TEAM.md), then work your section. Check items off here as you go — this file is the team's shared memory for the night.
+Claim a role in Slack #qwell-claude (see TEAM.md), paste your role's prompt from PROMPTS.md into Claude Code, then work your section. Check items off here as you go — this file is the team's shared memory for the night.
 
 **Roles:** 
 - 🧠 Agent lead / backend (Madison)  

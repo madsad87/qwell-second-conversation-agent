@@ -9,7 +9,7 @@
 - **Team repo:** https://github.com/madsad87/qwell-second-conversation-agent
 - **Starter pack:** https://github.com/greaterqwell/claudeimpactlabATX
 - **Mockups:** `mockups/index.html` in the repo (queue · scorecard · draft + voice · diagrams)
-- **Design:** DESIGN.md · **Tasks:** TASKS.md · **Roles:** TEAM.md · **Demo:** DEMO.md
+- **Design:** DESIGN.md · **Tasks:** TASKS.md · **Roles:** TEAM.md · **Demo:** DEMO.md · **Claude prompts by role:** PROMPTS.md
 
 ## 🎯 Minimum demo (build first)
 1. **Juniper Co-op** — asked for a one-page sponsorship overview by Fri Dec 18 → draft reply, director edits/approves → mock outbox

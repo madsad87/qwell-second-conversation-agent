@@ -18,6 +18,7 @@
 - 🎬 **Demo script:** [DEMO.md](DEMO.md)
 - 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft + voice, pipeline diagrams (open in a browser)
 - 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, voice
+- 🤖 **Claude starter prompts by role:** [PROMPTS.md](PROMPTS.md) — paste yours into Claude Code first
 - 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) 
 - 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 
