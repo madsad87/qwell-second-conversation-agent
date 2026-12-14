@@ -32,6 +32,7 @@
 - 9:00 out.
 
 No team-formation slot — recruiting happens 5:00–6:05.
+
 Our clock:
 - 6:05 setup
 - 6:20 minimum demo
