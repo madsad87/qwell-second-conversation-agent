@@ -71,4 +71,4 @@ Memory loop: every opt-out, pause, reply and approval writes back to the record.
 - API keys in `.env.local` only (see `.env.example`), never committed, never `NEXT_PUBLIC_`
 
 ## Status
-Judging: day-one impact 40% · technical execution 20% · feasibility/handoff 20% · responsible AI 20%. Prep complete before doors: brief, roles, role-tagged tasks, mockups, design guidelines, Slack + canvas, MIT license. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked. Everything built tonight is open source and donated to QWELL Community Foundation (MIT).
+Judging /25: day-one impact 10 · technical execution 5 · feasibility/handoff 5 · responsible AI 5 (guardrail break = responsible AI 1). Guiding question: “we'd use this Monday?” Prep complete before doors: brief, roles, role-tagged tasks, mockups, design guidelines, Slack + canvas, MIT license. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked. Everything built tonight is open source and donated to QWELL Community Foundation (MIT).

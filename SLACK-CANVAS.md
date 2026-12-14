@@ -26,7 +26,7 @@
 - 🔧 **Integrations / QA / demo** — mock API, scorer, recording, SUBMISSION.md
 
 ## 🕐 Tonight
-- 5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker — **recruit during this hour, no team-formation slot**
+- 5:00 check-in + credits QR · 5:20 welcome/briefs · 5:40 teams form (max five) · 5:50 Ben from Anthropic
 - **6:05–8:00 build (115 min)** · 6:05 setup · 6:20 minimum demo · 6:55 Alex · text chat briefing
 - **7:40 feature freeze** · rehearse twice · **8:00 submissions due** · 8:20 demos
 

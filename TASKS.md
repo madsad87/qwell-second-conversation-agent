@@ -25,7 +25,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] ✏️ Vanessa invited and joining as designer / UX + story
 - [x] ✏️ SUBMISSION.md skeleton in repo (fill as we go)
 
-## Recruit (5:00–6:05) — no team-formation slot tonight
+## Recruit (5:00–6:05) — teams form 5:40, max five
 - [ ] 🧠 Pitch + repo/Slack link working from check-in; claim roles during welcome/briefs
 - [ ] 🧠 Recruiting targets: 🎨 front-end builder first, then 📚 data liaison / 🔧 integrations (🧠 + ✏️ filled)
 
@@ -74,7 +74,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] ✏️ Demo rehearsed twice, timed under 3 minutes (DEMO.md); pitch owner named (Vanessa narrates, Madison drives)
 - [ ] 📚 Every number/quote on screen checked against pack data; no invented facts
 - [ ] ✏️ SUBMISSION.md complete: run/pause steps, monthly cost, human decisions, January measure, export format
-- [ ] 🔧 Repo public, MIT at root, no secrets, link submitted by 8:00
+- [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 
 ---
 

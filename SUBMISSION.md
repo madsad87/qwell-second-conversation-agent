@@ -46,4 +46,4 @@ Relevant replies · qualified conversations · suppressed duplicates · voluntee
 _Relationship record format + how another volunteer runs this Monday._
 
 ## Demo
-_Link to recording / repo_
+Deployed link OR 2-minute screen recording: _link_. Submit via event Google Form by 8:00 (team name, track, repo link, demo link).
