@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QWELL Conversation Agent — Mockups</title>
+<style>
+:root{--ink:#24212B;--pink:#E44B7E;--quiet:#F5F1EC;--track:#E6E0D9;--lav:#D1C4EB;--rose:#E7C2D8;--blush:#FABFC5;--peach:#FFD6B6;--green:#1E7A4F;--amber:#9A6200;--red:#A61C3C}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FAC1AC,#FFDC94 30%,#FAC1AC 62%,#D5AFE2);padding:28px}
+.wrap{max-width:1240px;margin:auto}h1{font-size:34px;margin:0 0 6px;letter-spacing:-.02em}.sub{opacity:.75;margin:0 0 24px;font-weight:600}
+.board{background:rgba(255,255,255,.72);border:1px solid rgba(36,33,43,.12);border-radius:24px;padding:22px;margin:0 0 24px;backdrop-filter:blur(6px)}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+h2{margin:10px 0 4px;font-size:24px}.note{opacity:.72;margin:0 0 16px;font-weight:600}
+.screen{background:#fff;border:1px solid var(--track);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(36,33,43,.14)}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--track)}
+.logo{font-weight:900;letter-spacing:.04em}.logo span{color:var(--pink)}
+.pill{border:1px solid var(--track);background:var(--quiet);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
+.digest{margin:16px 18px 0;background:var(--quiet);border-radius:14px;padding:14px 16px;font-weight:650}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:16px 18px 18px}
+.col h3{margin:0 0 10px;font-size:14px;text-transform:uppercase;letter-spacing:.06em}
+.card{border:1px solid var(--track);border-radius:14px;padding:14px;margin-bottom:12px;background:#fff}
+.card.ready{border-top:5px solid var(--green)}.card.judge{border-top:5px solid #E8A13A}.card.supp{border-top:5px solid var(--red);opacity:.92}
+.name{font-weight:850;font-size:17px}.meta{font-size:13px;opacity:.68;font-weight:650;margin:2px 0 8px}
+.quote{background:var(--quiet);border-left:4px solid var(--pink);border-radius:8px;padding:9px 11px;font-size:14px;font-style:italic;margin:8px 0}
+.btn{display:inline-block;border:0;border-radius:999px;padding:9px 16px;font-weight:800;font-size:14px;cursor:pointer}
+.btn.primary{background:var(--pink);color:#fff}.btn.dark{background:var(--ink);color:#fff}.btn.ghost{background:#fff;border:1px solid var(--track);color:var(--ink)}
+.chip{display:inline-block;border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800;margin:2px 3px 2px 0}
+.chip.g{background:#DDF2E5;color:var(--green)}.chip.a{background:#FDEBC8;color:var(--amber)}.chip.r{background:#FBDCE4;color:var(--red)}.chip.l{background:var(--lav)}.chip.p{background:var(--peach)}
+.grid2{display:grid;grid-template-columns:1.15fr .85fr;gap:16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.panel{background:#fff;border:1px solid var(--track);border-radius:16px;padding:18px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--lav);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:20px}
+.row{display:flex;gap:12px;align-items:center}.kv{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--quiet);font-size:14px}
+.kv b{text-align:right}.muted{opacity:.68;font-weight:600}
+.timeline{border-left:3px solid var(--track);margin:8px 0 0 6px;padding-left:18px}
+.timeline div{position:relative;padding:0 0 14px}.timeline div:before{content:"";position:absolute;left:-25px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--pink);border:2px solid #fff}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--quiet);font-weight:700}
+.sw{width:46px;height:26px;border-radius:999px;background:#CFC8BE;position:relative;flex:none}.sw:after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff}
+.sw.on{background:var(--green)}.sw.on:after{left:23px}
+.email{font-size:15px;line-height:1.55}.email p{margin:0 0 10px}
+.voice{text-align:center;padding:8px 0}.orb{width:92px;height:92px;margin:8px auto;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 12%,var(--blush) 34%,var(--pink) 78%);box-shadow:0 10px 28px rgba(228,75,126,.4)}
+.bubble{background:var(--quiet);border-radius:14px;padding:11px 13px;text-align:left;font-size:14px;margin:8px 0}.bubble.me{background:var(--ink);color:#fff;margin-left:34px}
+.flow{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:stretch;gap:0}
+.node{background:#fff;border:1.5px solid var(--track);border-radius:16px;padding:15px;text-align:center}
+.node h4{margin:0 0 6px;font-size:15px}.node p{margin:0;font-size:13px;opacity:.72;font-weight:600;line-height:1.45}
+.node.hot{border-color:var(--pink);background:#FFF5F8}.node.guard{border-color:var(--ink);background:var(--quiet)}
+.arrow{display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:900;color:var(--pink)}
+.lane{border-radius:14px;padding:14px;color:var(--ink)}.lane h4{margin:0 0 8px}.lane ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;font-weight:600}
+small.foot{display:block;margin-top:12px;opacity:.65;font-weight:650}
+@media(max-width:900px){.cols,.grid2,.grid3{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.arrow{transform:rotate(90deg);padding:4px}}
+</style></head><body><div class="wrap">
+<h1>QWELL Conversation Agent — mockup board</h1>
+<p class="sub">Track 2 · Revenue and Community Manager Agents · For team discussion — proposals, not locked design. Brand: ink #24212B · pink #E44B7E · Plus Jakarta Sans.</p>
+
+<section class="board"><span class="tag">Frontend 1 · Director queue</span>
+<h2>Who needs you today?</h2><p class="note">The home screen. Three piles, quoted evidence on every card, one next action each. A non-technical staffer reads this in 30 seconds.</p>
+<div class="screen">
+<div class="topbar"><div class="logo">QWELL <span>Conversation Agent</span></div><div><span class="pill">Mon Dec 14 · Event day</span> <span class="pill">🎙 Ask by voice</span></div></div>
+<div class="digest">☀️ <b>Good morning.</b> 1 reply ready to approve · 1 decision only you can make · 1 person protected from another ask. Alex's appeals stay paused; program updates continue.</div>
+<div class="cols">
+<div class="col"><h3 style="color:var(--green)">● Ready to approve</h3>
+<div class="card ready"><div class="name">Juniper Co-op</div><div class="meta">San Marcos · warm intro from board member · Dec 14</div>
+<div class="quote">“Could you send a one-page sponsorship overview by Friday? Our committee meets next week.”</div>
+<span class="chip g">Draft ready</span><span class="chip l">Evidence: PN10 + PN14</span>
+<p class="muted" style="font-size:13px">Next: send overview · Owner: ED · By Fri Dec 18</p>
+<button class="btn primary">Review draft</button> <button class="btn ghost">Snooze</button></div>
+<div class="card ready"><div class="name">Alex Reyes</div><div class="meta">Monthly donor · $25/mo · they/them</div>
+<div class="quote">Program update ready — no fundraising ask included, per Alex's Dec 8 request.</div>
+<span class="chip g">Appeals paused</span><span class="chip p">Updates on</span>
+<p class="muted" style="font-size:13px">Next: approve update · Owner: ED</p>
+<button class="btn primary">Review update</button></div></div>
+<div class="col"><h3 style="color:var(--amber)">● Needs your judgment</h3>
+<div class="card judge"><div class="name">Blue Lantern</div><div class="meta">Round Rock coffee shop · Dec 11</div>
+<div class="quote">“Does $500 buy exclusive naming rights? Something like ‘GREATER Round Rock, presented by Blue Lantern.’”</div>
+<span class="chip a">Sponsorship terms</span><span class="chip a">Below every tier</span>
+<p class="muted" style="font-size:13px"><b>No draft generated.</b> Terms are a human decision.</p>
+<button class="btn dark">Decide</button> <button class="btn ghost">Assign</button></div></div>
+<div class="col"><h3 style="color:var(--red)">● Suppressed &amp; why</h3>
+<div class="card supp"><div class="name">Cedar Studio</div><div class="meta">Opted out Dec 8</div>
+<div class="quote">“Please stop contacting us. We're not interested, and we'd rather not get follow-ups.”</div>
+<span class="chip r">Do not contact</span><span class="chip l">Recorded by system</span>
+<p class="muted" style="font-size:13px">No message generated. Opt-out honored everywhere.</p></div>
+<div class="card supp"><div class="name">Nopal &amp; Bloom</div><div class="meta">Volunteer suggested retrying</div>
+<span class="chip r">On do-not-contact list</span>
+<p class="muted" style="font-size:13px">Strong public signal — still suppressed. The list wins.</p></div></div>
+</div></div></section>
+
+<section class="board"><span class="tag">Frontend 2 · Relationship scorecard</span>
+<h2>One person, whole relationship — evidence, not a wealth score</h2>
+<p class="note">Click any card to see the relationship at a glance: stage, gifts (de-duplicated), capacity as evidence kinds, permissions per purpose, and the next human action.</p>
+<div class="grid2">
+<div class="panel"><div class="row"><div class="avatar">AR</div><div><div class="name" style="font-size:20px">Alex Reyes <span class="muted">(they/them)</span></div><div class="meta">Donor + volunteer · Austin 78702 · prefers email</div></div></div>
+<div style="margin:12px 0"><span class="chip g">Stage: stewarding</span><span class="chip l">Interest in larger gift</span><span class="chip p">No stated range</span></div>
+<div class="kv"><span>Monthly gift</span><b>$25 · ActBlue</b></div>
+<div class="kv"><span>Gifts recorded</span><b>2 gifts · $50 total</b></div>
+<div class="kv"><span>Duplicate rows caught</span><b>Dec 1 listed twice → counted once ✓</b></div>
+<div class="kv"><span>Capacity evidence</span><b>Past gifts + expressed interest<br><span class="muted">Amount unknown — never inferred</span></b></div>
+<div class="kv"><span>Volunteer time</span><b>~15 min/week (updated Nov 24)</b></div>
+<div class="kv" style="border:0"><span>Next human action</span><b>Approve program update</b></div></div>
+<div class="panel"><h3 style="margin-top:0">Contact permissions</h3>
+<div class="toggle"><span>Fundraising appeals</span><span class="chip r">Paused Dec 8</span></div>
+<div class="toggle"><span>Program updates</span><span class="sw on"></span></div>
+<div class="toggle"><span>Volunteer asks</span><span class="sw on"></span></div>
+<div class="toggle"><span>Event invites</span><span class="sw on"></span></div>
+<h3>Timeline the system remembers</h3>
+<div class="timeline">
+<div><b>Nov 3</b> · First $25 monthly gift</div>
+<div><b>Nov 24</b> · Time drops to ~15 min/week</div>
+<div><b>Dec 1</b> · Second gift (duplicate row suppressed)</div>
+<div><b>Dec 3</b> · “Might give more at year end” — no amount</div>
+<div><b>Dec 8</b> · Pause appeals, keep updates</div>
+</div></div></div>
+<small class="foot">Design rule: this card shows what Alex said and did. It never scores wealth, politics, or identity.</small></section>
+
+<section class="board"><span class="tag">Frontend 3 · Draft approval + voice</span>
+<h2>Approve in one tap, edit by talking</h2><p class="note">Email is a draft surface. The director edits or dictates, approves, and the message lands in the mock outbox — recorded, never sent.</p>
+<div class="grid2">
+<div class="panel email"><div class="meta">DRAFT · To Juniper Co-op · From QWELL</div>
+<p><b>Subject:</b> Sponsorship overview for your committee</p>
+<p>Hi — thanks for the introduction, and for the round-up program's support of LGBTQIA+ youth this year.</p>
+<p>Attached is our one-page sponsorship overview ahead of your committee meeting. It covers how partner businesses appear in GREATER and what sponsors receive. Happy to walk through it together this week if that's useful.</p>
+<p>Warmly,<br>QWELL Community Foundation</p>
+<p class="muted" style="font-size:13px">You're receiving this because we were introduced. Reply STOP and we won't contact you again.</p>
+<button class="btn primary">Approve → outbox</button> <button class="btn ghost">Edit</button> <button class="btn ghost">Hold</button>
+<p class="muted" style="font-size:13px">Evidence: PN10 intro · PN14 request · PS008 public source · checked: no invented numbers</p></div>
+<div class="panel voice"><div class="orb"></div><b>“Who needs me today?”</b>
+<div class="bubble">One approval (Juniper, due Friday), one decision (Blue Lantern's naming question), one protected opt-out (Cedar). Alex's update is ready with no ask in it.</div>
+<div class="bubble me">Make the Juniper reply shorter and mention the committee deadline.</div>
+<div class="bubble">Done. Shorter draft is on screen — say “approve” or tap the button.</div>
+<button class="btn dark">🎙 Push to talk</button> <button class="btn ghost">Type instead</button></div>
+</div></section>
+
+<section class="board"><span class="tag">Diagram · System pipeline</span>
+<h2>How a note becomes a decision</h2><p class="note">Deterministic guardrails run before and after Claude. The model writes language; code owns the rules.</p>
+<div class="flow">
+<div class="node"><h4>📥 Sources</h4><p>Prospect notes<br>Donor replies<br>Platform exports<br>Public-source pages<br>Contact preferences</p></div><div class="arrow">→</div>
+<div class="node guard"><h4>🛡 Guardrails (code)</h4><p>Opt-outs &amp; do-not-contact<br>Preferences per purpose<br>Gift de-duplication<br>Terms → human<br>Sponsor-tier check</p></div><div class="arrow">→</div>
+<div class="node hot"><h4>✍️ Claude (language)</h4><p>Classify the note<br>Quote the evidence<br>Draft in QWELL voice<br>Summarize for the ED<br>Numbers checked vs data</p></div><div class="arrow">→</div>
+<div class="node"><h4>🧑 Human decides</h4><p>Approve / edit / hold<br>Judgment queue<br>Suppressed &amp; why<br>→ Mock outbox<br>→ Portable export</p></div>
+</div>
+<small class="foot">Memory loop: every opt-out, pause, reply, and approval writes back to the relationship record, so tomorrow's queue already knows.</small></section>
+
+<section class="board"><span class="tag">Diagram · Build lanes</span>
+<h2>Who builds what, in what order</h2><p class="note">Minimum demo first (three businesses), Alex second, voice only if the core is solid. Feature freeze 7:40.</p>
+<div class="grid3">
+<div class="lane" style="background:var(--lav)"><h4>🧠 Agent lead</h4><ul><li>Routing rules + guardrails</li><li>Draft generation prompt</li><li>Dedupe + preferences logic</li><li>Chat endpoint</li></ul></div>
+<div class="lane" style="background:var(--rose)"><h4>🎨 Front-end + ✏️ Design</h4><ul><li>Queue + scorecards</li><li>Approve/edit flow</li><li>Plain-language copy</li><li>Demo script + pitch</li></ul></div>
+<div class="lane" style="background:var(--peach)"><h4>📚 Data + 🔧 Integrations</h4><ul><li>Evidence quotes, planted cases</li><li>Mock API + outbox + clock</li><li>Dedupe scorer export</li><li>Recording + SUBMISSION.md</li></ul></div>
+</div>
+<div class="flow" style="margin-top:16px">
+<div class="node"><h4>5:50 Setup</h4><p>Repo, mock API,<br>scaffold, brand</p></div><div class="arrow">→</div>
+<div class="node hot"><h4>6:10 Minimum demo</h4><p>Juniper · Blue Lantern<br>Cedar routed right</p></div><div class="arrow">→</div>
+<div class="node"><h4>6:45 Alex</h4><p>Dedupe, capacity,<br>paused appeals</p></div><div class="arrow">→</div>
+<div class="node guard"><h4>7:40 Freeze</h4><p>Record, rehearse,<br>submit by 8:00</p></div>
+</div></section>
+
+<p class="sub" style="text-align:center">Mockups for team discussion · QWELL Conversation Agent · Track 2</p>
+</div></body></html>
