@@ -1,0 +1,113 @@
+{
+    "as_of": "2026-12-14T09:00:00-06:00",
+    "person": {
+        "name": "Alex Reyes",
+        "pronouns": "they/them",
+        "email": "alex.reyes@example.net",
+        "phone": "512-555-0142",
+        "zip": "78702",
+        "ids": {
+            "person": "P-ALEX",
+            "signup": "SU-ALEX",
+            "volunteer": "V-ALEX",
+            "donor": "D-ALEX"
+        }
+    },
+    "state": {
+        "signup": {
+            "signup_id": "SU-ALEX",
+            "signed_up_at": "2026-11-02T08:40:00-06:00",
+            "channel": "web_form"
+        },
+        "volunteer": {
+            "status": "active",
+            "skills": [
+                "editing",
+                "proofreading"
+            ],
+            "interests": [
+                "newsletter",
+                "grant copy"
+            ],
+            "availability": {
+                "minutes_per_week": 15,
+                "when": "weekday evenings",
+                "reason": "started a new job"
+            },
+            "tasks": {
+                "newsletter-proofread-december": {
+                    "title": "Proofread the December newsletter",
+                    "estimated_minutes": 30,
+                    "due": "2026-11-18",
+                    "offered_at": "2026-11-10T10:05:00-06:00",
+                    "status": "done",
+                    "accepted_at": "2026-11-10T19:22:00-06:00",
+                    "completed_at": "2026-11-17T20:48:00-06:00",
+                    "actual_minutes": 35,
+                    "thanked_at": "2026-11-18T09:30:00-06:00"
+                }
+            },
+            "first_contribution_at": "2026-11-17T20:48:00-06:00"
+        },
+        "contact": {
+            "preferred_channel": "email",
+            "preferences": {
+                "fundraising_appeals": {
+                    "status": "paused",
+                    "channel": "email",
+                    "since": "2026-12-08T07:50:00-06:00",
+                    "change_id": "CP-01721"
+                },
+                "program_updates": {
+                    "status": "opted_in",
+                    "channel": "email",
+                    "since": "2026-11-02T08:40:00-06:00",
+                    "change_id": "CP-01645"
+                },
+                "volunteer_asks": {
+                    "status": "opted_in",
+                    "channel": "email",
+                    "since": "2026-11-02T08:40:00-06:00",
+                    "change_id": "CP-01646"
+                },
+                "event_invites": {
+                    "status": "no_record",
+                    "channel": null,
+                    "since": null,
+                    "change_id": null
+                }
+            }
+        },
+        "giving": {
+            "platform": "ActBlue for Charities",
+            "recurring_monthly_usd": 25,
+            "gifts": {
+                "DEMO-AX-1103": {
+                    "gift_ref": "DEMO-AX-1103",
+                    "date": "2026-11-03",
+                    "amount_usd": 25,
+                    "recurring": "monthly",
+                    "platform": "ActBlue for Charities",
+                    "receipt": "sent automatically by the platform"
+                },
+                "DEMO-AX-1201": {
+                    "gift_ref": "DEMO-AX-1201",
+                    "date": "2026-12-01",
+                    "amount_usd": 25,
+                    "recurring": "monthly",
+                    "platform": "ActBlue for Charities",
+                    "receipt": "sent automatically by the platform",
+                    "note": "Listed twice in the platform export. It is one gift."
+                }
+            },
+            "gift_count": 2,
+            "total_given_usd": 50,
+            "capacity": {
+                "category": "interest_in_larger_gift",
+                "stated_amount": null,
+                "evidence": "Said on Dec 3 they might be able to give more at the end of the year. No amount given."
+            }
+        }
+    },
+    "privacy": "Alex wrote on Dec 10 that they filled out the GREATER wellbeing survey. Nothing else about it is recorded here or anywhere in the pack: no response id, date, ZIP or answer. Alex's record and the survey data can't be joined."
+}
