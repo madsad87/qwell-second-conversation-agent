@@ -34,7 +34,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
 - [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 API key in `.env.local` (server-only, never committed); credits claimed to personal Console org
-- [ ] 📚 Post the 5 guardrail rules that matter most in Slack; team reads track brief
+- [x] 📚 5 guardrail rules posted + pinned in #qwell-claude (welcome message); team reads track brief
 - [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
 ## Minimum demo (6:20–6:55)
