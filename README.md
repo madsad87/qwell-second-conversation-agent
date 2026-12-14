@@ -19,6 +19,7 @@
 - 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft approval, pipeline diagrams (open in a browser)
 - 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, brand tone
 - 🤖 **Claude starter prompts by role:** [PROMPTS.md](PROMPTS.md) — paste yours into Claude Code first
+- ⚠️ **Edge cases:** [EDGE_CASES.md](EDGE_CASES.md)
 - 📐 **Contracts:** [CLAUDE.md](CLAUDE.md) · [CONTRACT.md](CONTRACT.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [OWNERSHIP.md](OWNERSHIP.md) · [MCP_ROADMAP.md](MCP_ROADMAP.md) · [SCALE.md](SCALE.md)
 - 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) 
 - 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
@@ -70,4 +71,4 @@ Memory loop: every opt-out, pause, reply and approval writes back to the record.
 - API keys in `.env.local` only (see `.env.example`), never committed, never `NEXT_PUBLIC_`
 
 ## Status
-Prep complete before doors: brief, roles, role-tagged tasks, mockups, design guidelines, Slack + canvas, MIT license. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked. Everything built tonight is open source and donated to QWELL Community Foundation (MIT).
+Judging: day-one impact 40% · technical execution 20% · feasibility/handoff 20% · responsible AI 20%. Prep complete before doors: brief, roles, role-tagged tasks, mockups, design guidelines, Slack + canvas, MIT license. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked. Everything built tonight is open source and donated to QWELL Community Foundation (MIT).

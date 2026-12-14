@@ -39,14 +39,16 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Minimum demo (6:20–6:55)
 - [x] 📚 Juniper / Blue Lantern / Cedar notes pulled; exact evidence quotes ready (in mockups)
-- [ ] 📚 Public-source pages for the three businesses checked (PS008/PS009/PS010)
+- [ ] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data
 - [ ] 🧠 Routing rules in code: ready-to-approve vs. needs-judgment vs. suppressed (terms→human, opt-out→suppress, sponsor-tier check)
 - [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
 - [ ] 🎨 Queue UI: three piles, cards with quoted evidence + source + date
 - [ ] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
 - [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; no jargon/scores
 - [ ] ✏️ Tone QA (Vanessa): every draft sounds like a person, not a fundraising robot; scorecard readable in 30 seconds
-- [ ] 🔧 Test all three cases end-to-end; confirm Cedar produces no message and opt-out is recorded by the system
+- [ ] 🔧 Test all three cases end-to-end; Cedar opt-out persisted locally (outbox won't enforce it)
+- [ ] 🧠 Permissions checked before drafting AND again before approval; prospect notes filtered by scenario clock
+- [ ] 🔧 Reprocess same dataset: zero duplicate messages/gifts/approvals/tasks (idempotency)
 - [ ] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18)
 
 ## Alex second act (6:55–7:30)
@@ -64,6 +66,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
 - [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions)
 - [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
+- [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy
 - [ ] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight)
 
 ## Ship (7:30–8:00)

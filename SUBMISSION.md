@@ -15,8 +15,11 @@ _One paragraph: ED queue (ready / needs judgment / suppressed), relationship sco
 3. Advance scenario clock before Alex demo: `POST /clock/advance`
 4. API key via `.env.local` (see `.env.example`)
 
-## How to pause / stop it
-_Exact steps a volunteer can follow without us._
+## Pause / resume
+_Exact steps a volunteer can follow without us. Proposed QWELL owner + backup: name them._
+
+## Without AI credits
+_What still works if credits run out (queue, suppression, preferences, export are deterministic)._
 
 ## What a person must decide
 - Sponsorship terms / naming / pricing (e.g. Blue Lantern)
@@ -36,8 +39,8 @@ _paste tools/score_dedupe.py output_
 ## Cost
 - Model(s): _ · Tokens per run: _ · Cost per run: _ · Estimated weekly/monthly: _
 
-## January measure of success
-_One number QWELL can check in January (e.g. follow-ups completed within 7 days, zero asks after opt-out)._
+## January success measures (align with QWELL)
+Relevant replies · qualified conversations · suppressed duplicates · volunteer minutes per relationship advanced · preference violations (target zero) · director review workload. The 15–20 min/prospect figure is a planning estimate — do not present unverified savings as measured results.
 
 ## Export / handoff
 _Relationship record format + how another volunteer runs this Monday._

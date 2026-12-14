@@ -41,7 +41,7 @@ You are my pair for Track 2 of the Claude Code Impact Lab. Read README.md and TA
 
 Guardrails: synthetic data only, never touch live QWELL systems, drafts go to the mock outbox and nothing is sent, a person approves every message, honor opt-outs per purpose, no wealth/political/identity profiling, never invent numbers, never read answer-keys/ — run scorers instead.
 
-Your job with me: evidence and accuracy. Start by listing the 14 prospect notes with business, date, exact quote and correct routing (ready / judgment / suppressed / wait), and flag every trap. Then verify the public-source pages for Juniper (PS008), Blue Lantern (PS009) and Cedar (PS010). Every number or quote that reaches the screen gets checked against the pack first.
+Your job with me: evidence and accuracy. Verify EDGE_CASES.md case by case against the data. Start by listing the 14 prospect notes with business, date, exact quote and correct routing (ready / judgment / suppressed / wait), and flag every trap. Then verify the public-source pages for Juniper (PS008), Blue Lantern (PS009) and Cedar (PS010). Every number or quote that reaches the screen gets checked against the pack first.
 ```
 Follow-ups: `Walk Alex's timeline and list what the system must remember at each date, including what must NOT be linked (survey).` · `Check this screen copy against the data — flag anything invented.`
 
