@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/slack-icon.png" width="120" alt="QWELL Conversation Agent icon"></p>
+
 # QWELL - Conversation Agent
 ### Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austin · Dec 14, 2026
 
@@ -5,9 +7,20 @@
 
 **What we're building.** One short update for the Executive Director: who should hear from QWELL next, what QWELL can say to them, and where a person must step in. Every recommendation carries the exact quoted evidence behind it. Drafts wait for human approval in the mock outbox — nothing is ever sent. Opt-outs and paused appeals are remembered, per purpose, forever.
 
-**Multimodal, aimed at the director:** dashboard queue (Ready to approve / Needs your judgment / Suppressed & why), chat and voice to ask "who needs me today?", dictate edits, and approve between shifts. Email is the draft-and-approve surface.
+**Multimodal, aimed at the director:** dashboard queue (Ready to approve / Needs your judgment / Suppressed & why), relationship scorecards, chat and voice to ask "who needs me today?", dictate edits, and approve between shifts. Email is the draft-and-approve surface.
 
 **Guardrails are the product.** Deterministic code owns opt-outs, contact preferences, de-duplication, and terms→human routing. Claude owns language: classifying notes, drafting in QWELL's voice, summarizing evidence, writing the director's digest. No wealth scoring, no political/identity profiling, synthetic data only, a person approves every message.
+
+## Join the team
+- 💬 **Slack #qwell-claude:** https://join.slack.com/t/groupbuildday/shared_invite/zt-4kkacvh39-guQlGOv5Wna8fvSJVvL9Bw — claim a role there
+- 👥 **Roles:** [TEAM.md](TEAM.md) · ✅ **Tasks:** [TASKS.md](TASKS.md) · 🎬 **Demo script:** [DEMO.md](DEMO.md)
+- 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft + voice, pipeline diagrams (open in a browser)
+- 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, voice
+- 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) · 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
+
+## Tonight (hosts' schedule)
+5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker · **6:05–8:00 build** · 8:20 top-3 demos · 8:45 winner · 9:00 out.
+No team-formation slot — recruiting happens 5:00–6:05. Our clock: 6:05 setup · 6:20 minimum demo · 6:55 Alex · 7:40 feature freeze · 8:00 submit.
 
 ## Minimum demo (build this first)
 1. **Juniper Co-op** asked for a one-page sponsorship overview by Friday Dec 18 → personal draft reply, one next action + owner + date, director edits/approves → mock outbox.
@@ -17,14 +30,20 @@
 ## Second act: Alex
 $25/month donor. Dec 1 gift appears twice in the export → recorded once. "Might give more," no amount → capacity is interest with no stated range. Dec 8: pause fundraising appeals, keep program updates → year-end appeal blocked, program update allowed. The system remembers.
 
+## How it works
+```
+Sources (notes · replies · exports · public pages · preferences)
+  → Guardrails in code (opt-outs · per-purpose preferences · dedupe · terms→human)
+  → Claude (classify · quote evidence · draft in QWELL voice · ED digest)
+  → Human decides (approve / edit / hold) → mock outbox + portable export
+Memory loop: every opt-out, pause, reply and approval writes back to the record.
+```
+
 ## Start here (tonight)
 - Starter pack: https://github.com/greaterqwell/claudeimpactlabATX — read `tracks/2-revenue-and-community/` (README, BRIEF, CLAUDE.md), `GUARDRAILS.md`, `JUDGING.md`
-- `python tools/check_data.py` then `python mock-api/server.py` (127.0.0.1:8787)
-- Team chat: Slack **#qwell-claude** — join here: https://join.slack.com/t/groupbuildday/shared_invite/zt-4kkacvh39-guQlGOv5Wna8fvSJVvL9Bw
-- Roles to claim: [TEAM.md](TEAM.md) · Task list: [TASKS.md](TASKS.md) · Demo script: [DEMO.md](DEMO.md)
-- Mockups: [mockups/index.html](mockups/index.html) — director queue, relationship scorecard, draft approval + voice, system pipeline and build-lane diagrams (open in a browser)
-- Design: [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility and voice rules
-- Sample API response: [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
+- `python tools/check_data.py` then `python mock-api/server.py` (127.0.0.1:8787) · Python 3.9+ for pack tools
+- Scenario clock starts Nov 2 — advance it (`POST /clock/advance`) before demoing Alex, or the profile looks empty
+- API keys in `.env.local` only (see `.env.example`), never committed, never `NEXT_PUBLIC_`
 
 ## Status
-Prep scaffold created before team formation. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked.
+Prep complete before doors: brief, roles, role-tagged tasks, mockups, design guidelines, Slack + canvas, MIT license. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked. Everything built tonight is open source and donated to QWELL Community Foundation (MIT).
