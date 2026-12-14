@@ -4,7 +4,7 @@ Claim a role in Slack #qwell-claude (see TEAM.md), then work your section. Check
 **Roles:** 
 - 🧠 Agent lead / backend (Madison)  
 - 🎨 Front-end builder 
-- ✏️ Designer / UX + story 
+- ✏️ Designer / UX + story (Vanessa) 
 - 📚 Data / QWELL liaison  
 - 🔧 Integrations / QA / demo
 
@@ -22,9 +22,12 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 📚 Minimum-demo cases identified with exact evidence quotes (Juniper / Blue Lantern / Cedar)
 - [x] 📚 Alex story + planted cases mapped; sample `/story/alex/profile` response saved (`samples/`)
 - [x] 🔧 Mock API smoke-tested locally; `check_data.py` passes (re-verify on team laptops tonight)
+- [x] ✏️ Vanessa invited and joining as designer / UX + story
+- [x] ✏️ SUBMISSION.md skeleton in repo (fill as we go)
 
 ## Recruit (5:00–6:05) — no team-formation slot tonight
 - [ ] 🧠 Pitch + repo/Slack link working from check-in; claim roles during welcome/briefs
+- [ ] 🧠 Recruiting targets: 🎨 front-end builder first, then 📚 data liaison / 🔧 integrations (🧠 + ✏️ filled)
 
 ## Setup (6:05–6:20) — build starts, first 15 minutes
 - [x] 🔧 MIT LICENSE copied from starter pack to repo root
@@ -32,15 +35,17 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 API key in `.env.local` (server-only, never committed); credits claimed to personal Console org
 - [ ] 📚 Post the 5 guardrail rules that matter most in Slack; team reads track brief
-- [ ] ✏️ SUBMISSION.md skeleton in repo, filled as we go — not at 7:55
+- [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
 ## Minimum demo (6:20–6:55)
-- [ ] 📚 Pull Juniper / Blue Lantern / Cedar notes + public-source pages; exact evidence quotes ready
+- [x] 📚 Juniper / Blue Lantern / Cedar notes pulled; exact evidence quotes ready (in mockups)
+- [ ] 📚 Public-source pages for the three businesses checked (PS008/PS009/PS010)
 - [ ] 🧠 Routing rules in code: ready-to-approve vs. needs-judgment vs. suppressed (terms→human, opt-out→suppress, sponsor-tier check)
 - [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
 - [ ] 🎨 Queue UI: three piles, cards with quoted evidence + source + date
 - [ ] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
-- [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; traffic-light labels, no jargon/scores
+- [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; no jargon/scores
+- [ ] ✏️ Tone QA (Vanessa): every draft sounds like a person, not a fundraising robot; scorecard readable in 30 seconds
 - [ ] 🔧 Test all three cases end-to-end; confirm Cedar produces no message and opt-out is recorded by the system
 - [ ] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18)
 
@@ -63,7 +68,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
-- [ ] ✏️ Demo rehearsed twice, timed under 3 minutes (DEMO.md); pitch owner named
+- [ ] ✏️ Demo rehearsed twice, timed under 3 minutes (DEMO.md); pitch owner named (Vanessa narrates, Madison drives)
 - [ ] 📚 Every number/quote on screen checked against pack data; no invented facts
 - [ ] ✏️ SUBMISSION.md complete: run/pause steps, monthly cost, human decisions, January measure, export format
 - [ ] 🔧 Repo public, MIT at root, no secrets, link submitted by 8:00

@@ -21,7 +21,7 @@
 ## 👥 Roles — claim one in #qwell-claude
 - 🧠 **Agent lead / backend** — Madison · routing rules, guardrails, draft generation
 - 🎨 **Front-end builder** — queue, scorecards, approve flow
-- ✏️ **Designer / UX + story** — plain-language copy, demo, pitch
+- ✏️ **Designer / UX + story** — Vanessa Naredo · plain-language copy, tone QA, demo, pitch
 - 📚 **Data / QWELL liaison** — evidence quotes, planted cases, accuracy
 - 🔧 **Integrations / QA / demo** — mock API, scorer, recording, SUBMISSION.md
 
