@@ -25,16 +25,16 @@
 - 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 
 ## Tonight (hosts' schedule)
-- 5:00 doors
-- 5:30 welcome
-- 5:40 QWELL briefs
-- 5:50 guest speaker
+- 5:00 check-in, food, credits QR scan
+- 5:20 welcome + QWELL briefs (Brad Hayden)
+- 5:40 teams form (max five)
+- 5:50 Ben from Anthropic (15 min)
 - **6:05–8:00 build**
 - 8:20 top-3 demos
 - 8:45 winner
 - 9:00 out.
 
-No team-formation slot — recruiting happens 5:00–6:05.
+Recruiting window 5:00–6:05. Mentors: Damon, Ian, Brad. ED Clayton Gibson joins remotely.
 
 Our clock:
 - 6:05 setup
