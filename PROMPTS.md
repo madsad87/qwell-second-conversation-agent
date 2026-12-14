@@ -11,7 +11,7 @@ You are my pair for Track 2 of the Claude Code Impact Lab. Read README.md, TASKS
 
 Guardrails: synthetic data only, never touch live QWELL systems, drafts go to the mock outbox and nothing is sent, a person approves every message, honor opt-outs per purpose, no wealth/political/identity profiling, never invent numbers, never read answer-keys/, keys in .env.local only.
 
-Build order: minimum demo first (Juniper draft+approve, Blue Lantern needs-judgment with no draft, Cedar suppressed), then Alex (dedupe, capacity evidence, paused appeals), voice last. Deterministic code owns guardrails; Claude owns language. Start by proposing the routing rules and data model in 10 lines, then wait for my go.
+Build order: minimum demo first (Juniper draft+approve, Blue Lantern needs-judgment with no draft, Cedar suppressed), then Alex (dedupe, capacity evidence, paused appeals), scale table last. No voice features — text chat only. Read CLAUDE.md and CONTRACT.md first; consume the canonical decision object. Deterministic code owns guardrails; Claude owns language. Start by proposing the routing rules and data model in 10 lines, then wait for my go.
 ```
 Follow-ups: `Now write the Juniper draft prompt: evidence-quoted, QWELL voice, opt-out line, no invented facts.` · `Show me the guardrail checks as tests: Cedar produces no message; Alex appeal blocked, program update allowed.`
 

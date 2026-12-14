@@ -17,7 +17,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🧠 Personal Anthropic Console org set up (separate from work account)
 - [x] 🔧 Public team repo created with brief, roles, tasks, demo script
 - [x] 🔧 Slack workspace + #qwell-claude channel; invite link in README
-- [x] ✏️ Frontend mockups: director queue, relationship scorecard, draft + voice (`mockups/index.html`)
+- [x] ✏️ Frontend mockups: director queue, relationship scorecard, draft approval (`mockups/index.html`)
 - [x] ✏️ Design guidelines from QWELL brand notes (DESIGN.md)
 - [x] 📚 Minimum-demo cases identified with exact evidence quotes (Juniper / Blue Lantern / Cedar)
 - [x] 📚 Alex story + planted cases mapped; sample `/story/alex/profile` response saved (`samples/`)
@@ -59,12 +59,12 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
 - [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown
 
-## Multimodal layer (only if above is solid)
-- [ ] 🧠 Chat endpoint: "Who needs me today?" answers from live queue state
-- [ ] 🎨 Chat panel + push-to-talk button in dashboard
-- [ ] ✏️ Voice script: spoken brief under 30 seconds; dictate-an-edit and approve-by-voice phrasing
-- [ ] 🔧 Browser voice tested in the actual room noise; typed fallback rehearsed
-- [ ] 🔧 ElevenLabs TTS only if time and voice quality matters (key server-side)
+## Text briefing + scale (only if core is solid)
+- [ ] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?")
+- [ ] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
+- [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions)
+- [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
+- [ ] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight)
 
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
@@ -78,6 +78,6 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## If you finish your section early
 - 📚 Extra traps from the 14 prospect notes (reward-redemption privacy ask, do-not-contact retry suggestion, therapy-practice data question) as bonus cards
 - 🎨 Empty states, loading states, reset button for demo reruns
-- ✏️ One-slide "production path": real email, CRM export, Gateway observability, phone voice agent
+- ✏️ One-slide "production path": real email, CRM export, Gateway observability, MCP access for external assistants
 - 🧠 Cost guardrails: cheaper model test, per-run token display
 - 🔧 Fresh-clone test: can a volunteer run it from the README alone?

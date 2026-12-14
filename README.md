@@ -7,7 +7,7 @@
 
 **What we're building.** One short update for the Executive Director: who should hear from QWELL next, what QWELL can say to them, and where a person must step in. Every recommendation carries the exact quoted evidence behind it. Drafts wait for human approval in the mock outbox — nothing is ever sent. Opt-outs and paused appeals are remembered, per purpose, forever.
 
-**Multimodal, aimed at the director:** dashboard queue (Ready to approve / Needs your judgment / Suppressed & why), relationship scorecards, chat and voice to ask "who needs me today?", dictate edits, and approve between shifts. Email is the draft-and-approve surface.
+**Autonomous relationship stewardship:** the agent researches, remembers, monitors, recommends, prepares communications, and escalates exceptions — the director retains authority over communications, commitments, and sensitive decisions. Dashboard queue (Ready for review / Needs your judgment / Scheduled for later / Suppressed, plus Completed automatically), relationship scorecards, all-relationships scale view, and a text chat to ask "who needs me today?" Email is the draft-and-approve surface. Principles: every relationship remembered · every boundary respected · every recommendation explainable · every important decision human-owned.
 
 **Guardrails are the product.** Deterministic code owns opt-outs, contact preferences, de-duplication, and terms→human routing. Claude owns language: classifying notes, drafting in QWELL's voice, summarizing evidence, writing the director's digest. No wealth scoring, no political/identity profiling, synthetic data only, a person approves every message.
 
@@ -16,9 +16,10 @@
 - 👥 **Roles:** [TEAM.md](TEAM.md) 
 - ✅ **Tasks:** [TASKS.md](TASKS.md) 
 - 🎬 **Demo script:** [DEMO.md](DEMO.md)
-- 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft + voice, pipeline diagrams (open in a browser)
-- 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, voice
+- 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft approval, pipeline diagrams (open in a browser)
+- 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, brand tone
 - 🤖 **Claude starter prompts by role:** [PROMPTS.md](PROMPTS.md) — paste yours into Claude Code first
+- 📐 **Contracts:** [CLAUDE.md](CLAUDE.md) · [CONTRACT.md](CONTRACT.md) · [ARCHITECTURE.md](ARCHITECTURE.md) · [OWNERSHIP.md](OWNERSHIP.md) · [MCP_ROADMAP.md](MCP_ROADMAP.md) · [SCALE.md](SCALE.md)
 - 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) 
 - 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 

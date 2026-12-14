@@ -8,7 +8,7 @@
 ## 🔗 Links
 - **Team repo:** https://github.com/madsad87/qwell-second-conversation-agent
 - **Starter pack:** https://github.com/greaterqwell/claudeimpactlabATX
-- **Mockups:** `mockups/index.html` in the repo (queue · scorecard · draft + voice · diagrams)
+- **Mockups:** `mockups/index.html` in the repo (queue · scorecard · draft approval · diagrams)
 - **Design:** DESIGN.md · **Tasks:** TASKS.md · **Roles:** TEAM.md · **Demo:** DEMO.md · **Claude prompts by role:** PROMPTS.md
 
 ## 🎯 Minimum demo (build first)
@@ -27,7 +27,7 @@
 
 ## 🕐 Tonight
 - 5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker — **recruit during this hour, no team-formation slot**
-- **6:05–8:00 build (115 min)** · 6:05 setup · 6:20 minimum demo · 6:55 Alex · voice only if core is solid
+- **6:05–8:00 build (115 min)** · 6:05 setup · 6:20 minimum demo · 6:55 Alex · text chat briefing
 - **7:40 feature freeze** · rehearse twice · **8:00 submissions due** · 8:20 demos
 
 ## 🛡 Guardrails (the product)

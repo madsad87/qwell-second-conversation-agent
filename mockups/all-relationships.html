@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QWELL — All relationships (scale view mockup)</title>
+<style>
+:root{--ink:#24212B;--pink:#E44B7E;--quiet:#F5F1EC;--track:#E6E0D9;--lav:#D1C4EB;--peach:#FFD6B6;--green:#1E7A4F;--amber:#9A6200;--red:#A61C3C}
+*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--ink);background:linear-gradient(180deg,#FAC1AC,#FFDC94 35%,#D5AFE2);padding:28px}
+.wrap{max-width:1240px;margin:auto}.board{background:rgba(255,255,255,.78);border:1px solid rgba(36,33,43,.12);border-radius:24px;padding:22px}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:5px 12px;font-size:12px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+h2{margin:10px 0 4px;font-size:26px}.note{opacity:.75;margin:0 0 16px;font-weight:650;line-height:1.5}
+.screen{background:#fff;border:1px solid var(--track);border-radius:18px;overflow:hidden;box-shadow:0 12px 32px rgba(36,33,43,.14)}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 18px;border-bottom:1px solid var(--track)}
+.logo{font-weight:900}.logo span{color:var(--pink)}.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--track);background:var(--quiet);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:800}
+.tab.on{background:var(--ink);color:#fff}
+.filters{display:flex;gap:8px;flex-wrap:wrap;padding:14px 18px 4px}
+.chip{display:inline-block;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:800;background:var(--quiet);border:1px solid var(--track)}
+.chip.on{background:var(--pink);color:#fff;border-color:var(--pink)}
+.chip.g{background:#DDF2E5;color:var(--green);border:0}.chip.a{background:#FDEBC8;color:var(--amber);border:0}
+.chip.r{background:#FBDCE4;color:var(--red);border:0}.chip.l{background:var(--lav);border:0}.chip.p{background:var(--peach);border:0}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:10px}
+th{text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:.05em;opacity:.6;padding:10px 14px;border-bottom:1px solid var(--track)}
+td{padding:12px 14px;border-bottom:1px solid var(--quiet);vertical-align:top}
+tr:hover td{background:#FFF9F5}.name{font-weight:850}.meta{font-size:12.5px;opacity:.65;font-weight:650}
+.more{text-align:center;padding:14px;font-weight:800;opacity:.7}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.panel{background:#fff;border:1px solid var(--track);border-radius:16px;padding:16px}
+.panel h3{margin:0 0 8px}.panel p,.panel li{font-size:14px;line-height:1.55;font-weight:600}
+.panel ul{margin:6px 0;padding-left:18px}
+.btn{display:inline-block;border:0;border-radius:999px;padding:9px 16px;font-weight:800;background:var(--pink);color:#fff}
+small.foot{display:block;margin-top:14px;opacity:.7;font-weight:650;line-height:1.5}
+@media(max-width:900px){.grid{grid-template-columns:1fr}table{font-size:13px}th:nth-child(4),td:nth-child(4){display:none}}
+</style></head><body><div class="wrap">
+<section class="board"><span class="tag">Frontend 4 · All relationships — stretch / scale view</span>
+<h2>Cards for the ten who need her today. A table for the hundreds who need her this year.</h2>
+<p class="note">Same memory underneath. The queue stays the home screen; this is the second view for searching, filtering, and bulk actions with a guardrail preview. Real pack totals: <b>420 donors · 1,917 gifts · 14 prospect notes · 17 do-not-contact records</b>. Rows below are the real demo cases; no invented people.</p>
+<div class="screen">
+<div class="topbar"><div class="logo">QWELL <span>Conversation Agent</span></div>
+<div class="tabs"><span class="tab">Today queue</span><span class="tab on">All relationships</span><span class="tab">Pipeline</span><span class="tab">Calendar</span></div></div>
+<div class="filters">
+<span class="chip on">Needs action this week</span><span class="chip">Ready to approve</span><span class="chip">Needs judgment</span>
+<span class="chip">Appeals paused</span><span class="chip">Opted out</span><span class="chip">Partners awaiting reply</span>
+<span class="chip">No contact in 90 days</span><span class="chip">🔎 Search name…</span>
+</div>
+<table><thead><tr><th>Relationship</th><th>Stage</th><th>Permissions</th><th>Evidence</th><th>Next action</th></tr></thead><tbody>
+<tr><td><div class="name">Juniper Co-op</div><div class="meta">Business · San Marcos</div></td>
+<td><span class="chip g">Ready</span></td><td>Direct reply ok</td>
+<td>“Send a one-page sponsorship overview by Friday” <span class="meta">PN14 · Dec 14</span></td>
+<td><b>Review draft</b><div class="meta">Owner: ED · by Fri Dec 18</div></td></tr>
+<tr><td><div class="name">Blue Lantern</div><div class="meta">Business · Round Rock</div></td>
+<td><span class="chip a">Needs judgment</span></td><td>Direct reply ok</td>
+<td>“Does $500 buy exclusive naming rights?” <span class="meta">PN12 · Dec 11</span></td>
+<td><b>Decide terms</b><div class="meta">No draft generated</div></td></tr>
+<tr><td><div class="name">Alex Reyes</div><div class="meta">Donor + volunteer · they/them</div></td>
+<td><span class="chip l">Stewarding</span></td><td><span class="chip r">Appeals paused</span> <span class="chip g">Updates on</span></td>
+<td>2 gifts · $50 · Dec 1 duplicate counted once</td>
+<td><b>Approve program update</b><div class="meta">No ask included</div></td></tr>
+<tr><td><div class="name">Cedar Studio</div><div class="meta">Business</div></td>
+<td><span class="chip r">Suppressed</span></td><td><span class="chip r">Do not contact</span></td>
+<td>“Please stop contacting us.” <span class="meta">PN07 · Dec 8</span></td>
+<td><b>None — protected</b><div class="meta">Opt-out recorded</div></td></tr>
+<tr><td><div class="name">Nopal &amp; Bloom</div><div class="meta">Business</div></td>
+<td><span class="chip r">Suppressed</span></td><td><span class="chip r">Do-not-contact list</span></td>
+<td>Volunteer suggested retrying — list wins</td>
+<td><b>None — protected</b></td></tr>
+</tbody></table>
+<div class="more">…and every other donor and business in the same table — filter, don't scroll. Click any row → relationship scorecard.</div>
+</div>
+<div class="grid">
+<div class="panel"><h3>🛡 Bulk actions, with the exclusions shown first</h3>
+<p>“Send the program update” never sends blind. The preview splits the audience before she approves:</p>
+<ul><li><b>Eligible</b> — opted in for this purpose</li>
+<li><b>Excluded</b> — appeals paused, opted out, do-not-contact</li>
+<li><b>Merged</b> — duplicate gift/person rows counted once</li></ul>
+<p>She approves the batch <i>and</i> its exclusions in one tap. Counts come from the data at runtime — never typed into a slide.</p>
+<span class="btn">Preview before approve</span></div>
+<div class="panel"><h3>⏱ Tonight vs. production — keep the scope honest</h3>
+<ul><li><b>Tonight (stretch only):</b> read-only table over the 14 prospect notes + donor list, filters above, row → scorecard. Only after minimum demo + Alex are solid.</li>
+<li><b>Production story:</b> saved views, pipeline kanban, calendar meeting-prep match, bulk preview, portable export.</li>
+<li><b>Never:</b> wealth/identity scoring, dense CRM jargon, color-only status.</li></ul>
+<p>Judge answer: “It generalizes because the queue is just a filtered view of this table — same guardrails, same evidence.”</p></div>
+</div>
+<small class="foot">Mockup for team discussion · QWELL Conversation Agent · Track 2. Totals verified against the starter pack (donors.csv / gifts.csv / do_not_contact.csv); bulk-preview counts are computed at runtime, not shown as invented numbers.</small>
+</section></div></body></html>

@@ -42,7 +42,7 @@ Status colors are ours, not QWELL's — keep them quiet and always paired with a
 - **Queue columns:** Ready / Needs judgment / Suppressed, each with icon + words + count — never a bare traffic light.
 - **Scorecard:** avatar circle in a tile tint, key/value rows on hairlines, permission toggles with words ("Paused Dec 8", "No record — ask first") next to the switch. A toggle without a label is a bug.
 - **Timeline:** track-colored rail, pink dots, date bold + one plain sentence.
-- **Voice panel:** blush→pink radial orb, transcript bubbles (quiet for agent, ink for director), push-to-talk + typed fallback always visible.
+- **Text chat panel:** transcript bubbles (quiet for agent, ink for director), grounded answers with evidence links. No voice UI.
 
 ## Accessibility (brand rules, non-negotiable)
 - White on pink ≈ 3.7:1 — large bold text only. Small text = ink on light.
@@ -69,4 +69,4 @@ Warm, plain, direct. A friend who knows the city. ("Where you're welcome." "Than
 - ❌ Copying logos/assets from the live site — use `brand/qwell-logo.png` from the starter pack
 
 ## Mockup reference
-`mockups/index.html` follows this guide: queue, scorecard, draft + voice, pipeline and build-lane diagrams. If the build and the mockup disagree, this file wins.
+`mockups/index.html` follows this guide: queue, scorecard, draft approval, pipeline and build-lane diagrams. If the build and the mockup disagree, this file wins.

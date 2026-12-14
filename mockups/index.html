@@ -51,7 +51,7 @@ small.foot{display:block;margin-top:12px;opacity:.65;font-weight:650}
 <section class="board"><span class="tag">Frontend 1 · Director queue</span>
 <h2>Who needs you today?</h2><p class="note">The home screen. Three piles, quoted evidence on every card, one next action each. A non-technical staffer reads this in 30 seconds.</p>
 <div class="screen">
-<div class="topbar"><div class="logo">QWELL <span>Conversation Agent</span></div><div><span class="pill">Mon Dec 14 · Event day</span> <span class="pill">🎙 Ask by voice</span></div></div>
+<div class="topbar"><div class="logo">QWELL <span>Conversation Agent</span></div><div><span class="pill">Mon Dec 14 · Event day</span> <span class="pill">💬 Ask in chat</span></div></div>
 <div class="digest">☀️ <b>Good morning.</b> 1 reply ready to approve · 1 decision only you can make · 1 person protected from another ask. Alex's appeals stay paused; program updates continue.</div>
 <div class="cols">
 <div class="col"><h3 style="color:var(--green)">● Ready to approve</h3>
@@ -108,8 +108,8 @@ small.foot{display:block;margin-top:12px;opacity:.65;font-weight:650}
 </div></div></div>
 <small class="foot">Design rule: this card shows what Alex said and did. It never scores wealth, politics, or identity.</small></section>
 
-<section class="board"><span class="tag">Frontend 3 · Draft approval + voice</span>
-<h2>Approve in one tap, edit by talking</h2><p class="note">Email is a draft surface. The director edits or dictates, approves, and the message lands in the mock outbox — recorded, never sent.</p>
+<section class="board"><span class="tag">Frontend 3 · Draft approval + text chat</span>
+<h2>Approve in one tap, ask in chat</h2><p class="note">Email is a draft surface. The director edits, approves, and the message lands in the mock outbox — recorded, never sent.</p>
 <div class="grid2">
 <div class="panel email"><div class="meta">DRAFT · To Juniper Co-op · From QWELL</div>
 <p><b>Subject:</b> Sponsorship overview for your committee</p>
@@ -122,8 +122,8 @@ small.foot{display:block;margin-top:12px;opacity:.65;font-weight:650}
 <div class="panel voice"><div class="orb"></div><b>“Who needs me today?”</b>
 <div class="bubble">One approval (Juniper, due Friday), one decision (Blue Lantern's naming question), one protected opt-out (Cedar). Alex's update is ready with no ask in it.</div>
 <div class="bubble me">Make the Juniper reply shorter and mention the committee deadline.</div>
-<div class="bubble">Done. Shorter draft is on screen — say “approve” or tap the button.</div>
-<button class="btn dark">🎙 Push to talk</button> <button class="btn ghost">Type instead</button></div>
+<div class="bubble">Done. Shorter draft is on screen — tap Approve when ready.</div>
+<button class="btn dark">Ask</button></div>
 </div></section>
 
 <section class="board"><span class="tag">Diagram · System pipeline</span>
@@ -137,7 +137,7 @@ small.foot{display:block;margin-top:12px;opacity:.65;font-weight:650}
 <small class="foot">Memory loop: every opt-out, pause, reply, and approval writes back to the relationship record, so tomorrow's queue already knows.</small></section>
 
 <section class="board"><span class="tag">Diagram · Build lanes</span>
-<h2>Who builds what, in what order</h2><p class="note">Minimum demo first (three businesses), Alex second, voice only if the core is solid. Feature freeze 7:40.</p>
+<h2>Who builds what, in what order</h2><p class="note">Minimum demo first (three businesses), Alex second, scale table only if the core is solid. Feature freeze 7:40.</p>
 <div class="grid3">
 <div class="lane" style="background:var(--lav)"><h4>🧠 Agent lead</h4><ul><li>Routing rules + guardrails</li><li>Draft generation prompt</li><li>Dedupe + preferences logic</li><li>Chat endpoint</li></ul></div>
 <div class="lane" style="background:var(--rose)"><h4>🎨 Front-end + ✏️ Design</h4><ul><li>Queue + scorecards</li><li>Approve/edit flow</li><li>Plain-language copy</li><li>Demo script + pitch</li></ul></div>

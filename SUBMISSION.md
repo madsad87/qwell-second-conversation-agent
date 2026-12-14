@@ -7,7 +7,7 @@ Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austi
 - _add teammates + roles_
 
 ## What we built
-_One paragraph: ED queue (ready / needs judgment / suppressed), relationship scorecards, draft approval to mock outbox, Alex memory (dedupe, capacity evidence, per-purpose preferences), chat/voice if shipped._
+_One paragraph: ED queue (ready / needs judgment / suppressed), relationship scorecards, draft approval to mock outbox, Alex memory (dedupe, capacity evidence, per-purpose preferences), text chat briefing._
 
 ## How to run it
 1. Clone starter pack; `python tools/check_data.py`; `python mock-api/server.py` (127.0.0.1:8787)
