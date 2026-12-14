@@ -26,8 +26,8 @@
 - 🔧 **Integrations / QA / demo** — mock API, scorer, recording, SUBMISSION.md
 
 ## 🕐 Tonight
-- 5:00 check-in · 5:20 QWELL briefs · 5:40 team formation
-- 5:50 setup · 6:10 minimum demo · 6:45 Alex · voice only if core is solid
+- 5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker — **recruit during this hour, no team-formation slot**
+- **6:05–8:00 build (115 min)** · 6:05 setup · 6:20 minimum demo · 6:55 Alex · voice only if core is solid
 - **7:40 feature freeze** · rehearse twice · **8:00 submissions due** · 8:20 demos
 
 ## 🛡 Guardrails (the product)

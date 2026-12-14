@@ -23,7 +23,10 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 📚 Alex story + planted cases mapped; sample `/story/alex/profile` response saved (`samples/`)
 - [x] 🔧 Mock API smoke-tested locally; `check_data.py` passes (re-verify on team laptops tonight)
 
-## Setup (5:50–6:10) — everyone, first 20 minutes
+## Recruit (5:00–6:05) — no team-formation slot tonight
+- [ ] 🧠 Pitch + repo/Slack link working from check-in; claim roles during welcome/briefs
+
+## Setup (6:05–6:20) — build starts, first 15 minutes
 - [x] 🔧 MIT LICENSE copied from starter pack to repo root
 - [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
 - [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
@@ -31,7 +34,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 📚 Post the 5 guardrail rules that matter most in Slack; team reads track brief
 - [ ] ✏️ SUBMISSION.md skeleton in repo, filled as we go — not at 7:55
 
-## Minimum demo (6:10–6:45)
+## Minimum demo (6:20–6:55)
 - [ ] 📚 Pull Juniper / Blue Lantern / Cedar notes + public-source pages; exact evidence quotes ready
 - [ ] 🧠 Routing rules in code: ready-to-approve vs. needs-judgment vs. suppressed (terms→human, opt-out→suppress, sponsor-tier check)
 - [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
@@ -41,7 +44,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 Test all three cases end-to-end; confirm Cedar produces no message and opt-out is recorded by the system
 - [ ] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18)
 
-## Alex second act (6:45–7:25)
+## Alex second act (6:55–7:30)
 - [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack
 - [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once)
 - [ ] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md
@@ -58,7 +61,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 Browser voice tested in the actual room noise; typed fallback rehearsed
 - [ ] 🔧 ElevenLabs TTS only if time and voice quality matters (key server-side)
 
-## Ship (7:25–8:00)
+## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
 - [ ] ✏️ Demo rehearsed twice, timed under 3 minutes (DEMO.md); pitch owner named
 - [ ] 📚 Every number/quote on screen checked against pack data; no invented facts
