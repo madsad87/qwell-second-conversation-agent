@@ -24,7 +24,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🔧 Mock API smoke-tested locally; `check_data.py` passes (re-verify on team laptops tonight)
 
 ## Setup (5:50–6:10) — everyone, first 20 minutes
-- [ ] 🔧 MIT LICENSE copied from starter pack to repo root
+- [x] 🔧 MIT LICENSE copied from starter pack to repo root
 - [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
 - [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 API key in `.env.local` (server-only, never committed); credits claimed to personal Console org
