@@ -1,4 +1,4 @@
-# QWELL Second-Conversation Agent
+# QWELL - Conversation Agent
 ### Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austin · Dec 14, 2026
 
 **The problem.** QWELL's Executive Director owns donor and business-partner relationships, but follow-up goes quiet between volunteer shifts. A receipt closes a transaction; nobody earns the second conversation. And a repeated ask after someone declined damages the relationship.
