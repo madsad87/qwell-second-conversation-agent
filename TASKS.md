@@ -12,12 +12,23 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ---
 
+## ✅ Done before the event (prep)
+- [x] 🧠 Track chosen (Track 2), starter pack read: track README + BRIEF + GUARDRAILS + JUDGING
+- [x] 🧠 Personal Anthropic Console org set up (separate from work account)
+- [x] 🔧 Public team repo created with brief, roles, tasks, demo script
+- [x] 🔧 Slack workspace + #qwell-claude channel; invite link in README
+- [x] ✏️ Frontend mockups: director queue, relationship scorecard, draft + voice (`mockups/index.html`)
+- [x] ✏️ Design guidelines from QWELL brand notes (DESIGN.md)
+- [x] 📚 Minimum-demo cases identified with exact evidence quotes (Juniper / Blue Lantern / Cedar)
+- [x] 📚 Alex story + planted cases mapped; sample `/story/alex/profile` response saved (`samples/`)
+- [x] 🔧 Mock API smoke-tested locally; `check_data.py` passes (re-verify on team laptops tonight)
+
 ## Setup (5:50–6:10) — everyone, first 20 minutes
-- [ ] 🔧 Team repo ready; MIT LICENSE copied from starter pack to root
-- [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787
-- [ ] 🎨 App scaffold runs locally; brand colors/type from `brand/BRAND.md` (ink #24212B, pink #E44B7E, Plus Jakarta Sans)
+- [ ] 🔧 MIT LICENSE copied from starter pack to repo root
+- [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
+- [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 API key in `.env.local` (server-only, never committed); credits claimed to personal Console org
-- [ ] 📚 Read track README + BRIEF + GUARDRAILS; post the 5 rules that matter most in Slack
+- [ ] 📚 Post the 5 guardrail rules that matter most in Slack; team reads track brief
 - [ ] ✏️ SUBMISSION.md skeleton in repo, filled as we go — not at 7:55
 
 ## Minimum demo (6:10–6:45)
