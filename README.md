@@ -50,7 +50,9 @@ Our clock:
 $25/month donor. Dec 1 gift appears twice in the export → recorded once. "Might give more," no amount → capacity is interest with no stated range. Dec 8: pause fundraising appeals, keep program updates → year-end appeal blocked, program update allowed. The system remembers.
 
 ## How it works
-![Project architecture](assets/architecture.png)
+![Example architecture sketch](assets/architecture.png)
+
+*Example only — a layered mind dump of how this could fit together, not concrete architecture. Stack, pages and scope are the team's to ratify or change at kickoff; the guardrails and the mock-API data flow are the parts we hold firm.*
 
 ```
 Sources (notes · replies · exports · public pages · preferences)
