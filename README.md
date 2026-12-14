@@ -23,6 +23,7 @@ $25/month donor. Dec 1 gift appears twice in the export → recorded once. "Migh
 - Team chat: Slack **#qwell-claude** — join here: https://join.slack.com/t/groupbuildday/shared_invite/zt-4kkacvh39-guQlGOv5Wna8fvSJVvL9Bw
 - Roles to claim: see TEAM.md · Task list: TASKS.md · Demo script: DEMO.md
 - Mockups: open `mockups/index.html` in a browser — director queue, relationship scorecard, draft approval + voice, system pipeline and build-lane diagrams
+- Design: DESIGN.md — QWELL app palette, type, components, accessibility and voice rules
 
 ## Status
 Prep scaffold created before team formation. Architecture and scope are proposals for the team to ratify or change at kickoff — nothing here is locked.
