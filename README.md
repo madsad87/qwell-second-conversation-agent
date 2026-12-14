@@ -13,10 +13,13 @@
 
 ## Join the team
 - 💬 **Slack #qwell-claude:** https://join.slack.com/t/groupbuildday/shared_invite/zt-4kkacvh39-guQlGOv5Wna8fvSJVvL9Bw — claim a role there
-- 👥 **Roles:** [TEAM.md](TEAM.md) · ✅ **Tasks:** [TASKS.md](TASKS.md) · 🎬 **Demo script:** [DEMO.md](DEMO.md)
+- 👥 **Roles:** [TEAM.md](TEAM.md) 
+- ✅ **Tasks:** [TASKS.md](TASKS.md) 
+- 🎬 **Demo script:** [DEMO.md](DEMO.md)
 - 🖼 **Mockups:** [mockups/index.html](mockups/index.html) — queue, scorecard, draft + voice, pipeline diagrams (open in a browser)
 - 🎨 **Design:** [DESIGN.md](DESIGN.md) — QWELL app palette, type, components, accessibility, voice
-- 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) · 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
+- 📋 **Slack canvas:** [SLACK-CANVAS.md](SLACK-CANVAS.md) 
+- 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 
 ## Tonight (hosts' schedule)
 5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker · **6:05–8:00 build** · 8:20 top-3 demos · 8:45 winner · 9:00 out.
