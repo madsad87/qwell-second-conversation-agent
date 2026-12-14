@@ -22,8 +22,21 @@
 - 🧪 **Sample API response:** [samples/alex-profile-2026-12-14.json](samples/alex-profile-2026-12-14.json)
 
 ## Tonight (hosts' schedule)
-5:00 doors · 5:30 welcome · 5:40 QWELL briefs · 5:50 guest speaker · **6:05–8:00 build** · 8:20 top-3 demos · 8:45 winner · 9:00 out.
-No team-formation slot — recruiting happens 5:00–6:05. Our clock: 6:05 setup · 6:20 minimum demo · 6:55 Alex · 7:40 feature freeze · 8:00 submit.
+- 5:00 doors
+- 5:30 welcome
+- 5:40 QWELL briefs
+- 5:50 guest speaker
+- **6:05–8:00 build**
+- 8:20 top-3 demos
+- 8:45 winner
+- 9:00 out.
+No team-formation slot — recruiting happens 5:00–6:05.
+Our clock:
+- 6:05 setup
+- 6:20 minimum demo
+- 6:55 Alex
+- 7:40 feature freeze
+- 8:00 submit.
 
 ## Minimum demo (build this first)
 1. **Juniper Co-op** asked for a one-page sponsorship overview by Friday Dec 18 → personal draft reply, one next action + owner + date, director edits/approves → mock outbox.
