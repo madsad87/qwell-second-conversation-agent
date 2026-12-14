@@ -2,8 +2,8 @@
 Claim a role in Slack #qwell-claude (see TEAM.md), then work your section. Check items off here as you go — this file is the team's shared memory for the night.
 
 **Roles:** 
-🧠 Agent lead / backend (Madison)  
-🎨 Front-end builder 
+- 🧠 Agent lead / backend (Madison)  
+- 🎨 Front-end builder 
 ✏️ Designer / UX + story 
 📚 Data / QWELL liaison  
 🔧 Integrations / QA / demo
