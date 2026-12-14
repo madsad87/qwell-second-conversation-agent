@@ -30,6 +30,7 @@
 - 8:20 top-3 demos
 - 8:45 winner
 - 9:00 out.
+
 No team-formation slot — recruiting happens 5:00–6:05.
 Our clock:
 - 6:05 setup
