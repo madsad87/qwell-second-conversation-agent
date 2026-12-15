@@ -33,16 +33,18 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🔧 MIT LICENSE copied from starter pack to repo root
 - [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
 - [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
-- [ ] 🧠 API key in `.env.local` (server-only, never committed); credits claimed to personal Console org
+- [ ] 🧠 Credits claimed via QR to personal Console Org ID (not Claude.ai user ID); balance visible in Billing → Credits
+- [ ] 🧠 `/status` verified personal org before first prompt; Sonnet default / Opus guardrails+audit / Haiku app runtime
+- [ ] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile)
 - [x] 📚 5 guardrail rules posted + pinned in #qwell-claude (welcome message); team reads track brief
 - [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
 ## Minimum demo (6:20–6:55)
 - [x] 📚 Juniper / Blue Lantern / Cedar notes pulled; exact evidence quotes ready (in mockups)
 - [ ] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data
-- [ ] 🧠 Routing rules in code: ready-to-approve vs. needs-judgment vs. suppressed (terms→human, opt-out→suppress, sponsor-tier check)
+- [ ] 🧠 Routing rules in code: Ready for review / Needs your judgment / Scheduled for later / Suppressed (terms→human, opt-out→suppress, sponsor-tier check, absence/check-back→scheduled)
 - [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
-- [ ] 🎨 Queue UI: three piles, cards with quoted evidence + source + date
+- [ ] 🎨 Queue UI: four states + Completed automatically feed, cards with quoted evidence + source + date
 - [ ] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
 - [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; no jargon/scores
 - [ ] ✏️ Tone QA (Vanessa): every draft sounds like a person, not a fundraising robot; scorecard readable in 30 seconds
@@ -71,9 +73,10 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
-- [ ] ✏️ Demo rehearsed twice, timed under 3 minutes (DEMO.md); pitch owner named (Vanessa narrates, Madison drives)
+- [ ] ✏️ Demo rehearsed twice (DEMO.md): 4-min top-3 cut + 2-min recording cut; Vanessa narrates, Madison drives; Clayton named; roadmap labeled as roadmap
 - [ ] 📚 Every number/quote on screen checked against pack data; no invented facts
-- [ ] ✏️ SUBMISSION.md complete: run/pause steps, monthly cost, human decisions, January measure, export format
+- [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup
+- [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 
 ---
@@ -82,5 +85,5 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - 📚 Extra traps from the 14 prospect notes (reward-redemption privacy ask, do-not-contact retry suggestion, therapy-practice data question) as bonus cards
 - 🎨 Empty states, loading states, reset button for demo reruns
 - ✏️ One-slide "production path": real email, CRM export, Gateway observability, MCP access for external assistants
-- 🧠 Cost guardrails: cheaper model test, per-run token display
+- 🧠 Cost guardrails: Haiku runtime test, per-run token/cost display, monthly estimate at stated volume
 - 🔧 Fresh-clone test: can a volunteer run it from the README alone?
