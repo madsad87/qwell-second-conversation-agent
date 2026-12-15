@@ -20,6 +20,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from . import chat as chat_mod
 from . import people
 from .drafting import make_drafter
+from .claude_chat import make_chat
 from .pipeline import approve_draft, process_business
 from .routing import notes_as_of, route_business
 
@@ -34,9 +35,10 @@ PAUSED = {"refused": True, "reason": "paused",
 
 
 class Service:
-    def __init__(self, data, drafter=None):
+    def __init__(self, data, drafter=None, chat=None):
         self.data = data
         self.drafter = drafter or make_drafter()
+        self.claude_chat = chat if chat is not None else make_chat()  # None = rule-based answers
         self.lock = threading.RLock()
 
     # -- reads
@@ -118,7 +120,9 @@ class Service:
         with self.lock:
             result = self.decisions()
             notes = notes_as_of(self.data.list_notes(result["as_of"]), result["as_of"])
-            return chat_mod.answer(body.get("question", ""), result["decisions"], notes=notes, clock=result["as_of"])
+        # Claude is called outside the lock so a slow answer never blocks the queue.
+        return chat_mod.answer(body.get("question", ""), result["decisions"], notes=notes, clock=result["as_of"],
+                               claude=self.claude_chat)
 
     def reset(self):
         with self.lock:

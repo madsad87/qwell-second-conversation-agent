@@ -127,7 +127,18 @@ def what_changed_for_alex(decisions):
     return {"answer": text, "evidence": list(reversed(ev[-5:])), "relationship_id": ALEX_ID}
 
 
-def answer(question: str, decisions: list, notes: list = None, clock: str = None) -> dict:
+def answer(question: str, decisions: list, notes: list = None, clock: str = None, claude=None) -> dict:
+    """Policy and the rule-based answer first; Claude (when available) only rephrases a grounded answer."""
+    ruled = rule_answer(question, decisions, notes, clock)
+    if ruled.get("policy") or claude is None:
+        return dict(ruled, generated_by="rules")
+    try:
+        return claude.answer(question, decisions, clock, ruled)
+    except Exception as exc:  # fail closed to the rules, and say why
+        return dict(ruled, generated_by="rules", fallback_reason=type(exc).__name__)
+
+
+def rule_answer(question: str, decisions: list, notes: list = None, clock: str = None) -> dict:
     q = question.lower()
     named = [d for d in decisions if _mentions(q, d)]
 
@@ -140,7 +151,7 @@ def answer(question: str, decisions: list, notes: list = None, clock: str = None
                    "needs_judgment": "this needs your decision first, so no draft exists",
                    "scheduled_later": f"it is scheduled for {d.get('due_date') or 'later'}"}[d["routing"]]
             return {"answer": f"I can't do that for {d['name']}: {why}. Chat can't override contact rules.",
-                    "evidence": d["evidence"][:2], "relationship_id": d["relationship_id"]}
+                    "evidence": d["evidence"][:2], "relationship_id": d["relationship_id"], "policy": True}
 
     if ALEX_RE.search(q):
         return what_changed_for_alex(decisions)
