@@ -211,6 +211,14 @@ class App:
         """Fixture people (Alex) the agent service doesn't serve yet; the dashboard keeps handling them."""
         return {d["relationship_id"] for d in self.store.fixture() if not d.get("business")}
 
+    def handled_locally(self, rid: str) -> bool:
+        """A fixture person stays on the dashboard only while the agent service doesn't serve them."""
+        if rid not in self.local_people_ids():
+            return False
+        status, body = self.backend.request("GET", "/decisions")
+        served = body.get("decisions") if status == 200 and isinstance(body, dict) else None
+        return not (isinstance(served, list) and any(d.get("relationship_id") == rid for d in served))
+
     def list_decisions(self):
         if self.backend:
             status, body = self.backend.request("GET", "/decisions")
@@ -238,7 +246,7 @@ class App:
 
     # -- writes --------------------------------------------------------------
     def approve(self, rid: str, body: dict):
-        if self.backend and rid not in self.local_people_ids():
+        if self.backend and not self.handled_locally(rid):
             return self.backend.request("POST", f"/decisions/{rid}/approve", body)
         with self.store.lock:
             return self._approve_locked(rid, body)
@@ -320,7 +328,7 @@ class App:
         return status, result
 
     def hold(self, rid: str, body: dict):
-        if self.backend and rid not in self.local_people_ids():
+        if self.backend and not self.handled_locally(rid):
             return self.backend.request("POST", f"/decisions/{rid}/hold", body)
         if not self.store.find(rid):
             return 404, {"error": "not_found"}

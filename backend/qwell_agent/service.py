@@ -12,6 +12,7 @@ import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chat as chat_mod
+from . import people
 from .drafting import make_drafter
 from .pipeline import approve_draft, process_business
 from .routing import notes_as_of
@@ -36,7 +37,12 @@ class Service:
             for bid in sorted({n["business_id"] for n in visible}):
                 process_business(self.data, bid, self.drafter)
                 out.append(self._present(bid, visible))
-            return {"source": "agent", "as_of": clock, "mock_api_reachable": True, "decisions": out}
+            if people.supported(self.data):  # Alex (P-ALEX) needs the data layer's gifts, preferences and story
+                out.extend(people.present_all(self.data, clock))
+            payload = {"source": "agent", "as_of": clock, "mock_api_reachable": True, "decisions": out}
+            if hasattr(self.data, "get_operational_metrics"):
+                payload["metrics"] = self.data.get_operational_metrics(clock)
+            return payload
 
     def _present(self, bid, visible_notes):
         d = dict(self.data.get_relationship(bid))
@@ -58,6 +64,8 @@ class Service:
     # -- writes
     def approve(self, rid, body):
         with self.lock:
+            if rid in people.PEOPLE and people.supported(self.data):
+                return people.approve(self.data, rid, body)
             draft = self.data.latest_draft(rid)
             if not draft:
                 return 409, {"refused": True, "reason": "not_draft_eligible",

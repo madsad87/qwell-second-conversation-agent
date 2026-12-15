@@ -16,7 +16,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - **Merged to main:** agent layer (PR #2), React dashboard + dashboard API (PR #1), data checks + agent-synced approval + reset wiring (PR #5), task progress (PR #3).
 - **Open — PR #4, agent service layer:** the HTTP service `app/server.py` forwards to when `QWELL_BACKEND_URL` is set. Cross-checked against current `main`: clean merge, 22 backend + 39 app + 29 web tests pass, and a live run (approve Juniper → reset from the dashboard → agent state clears) works. **OK to merge.**
 - **How to run the whole stack:** see `backend/README.md` (mock API :8787 → `python3 backend/service.py --port 8090` → `QWELL_BACKEND_URL=http://127.0.0.1:8090 python3 app/server.py` → `cd web && npm run dev:web`). Set `STARTER_PACK_DIR` if the pack is not at `../starter-pack`. Jump the scenario clock to Dec 14 **after 09:40** (PN14 arrives then) or Juniper is not ready yet.
-- **Not wired yet:** Anil's data layer (the stopgap adapter is standing in), Alex through the agent (the dashboard computes Alex from the mock API directly), any real Claude call (every draft so far is the labeled template).
+- **Not wired yet:** any real Claude call (Alex's drafts are templates too) (every draft so far is the labeled template).
 
 ---
 
@@ -63,10 +63,10 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Alex second act (6:55–7:30)
 - [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack — list written in `DATA_CHECKS.md`, ready to paste into Slack
-- [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once) — **owner: Anil** (data layer; see `AGENT_INTERFACE.md` §3). Agent side waits on `list_gifts(donor_id, as_of)`.
+- [x] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once) — `DataLayer.list_gifts(donor_id, as_of)` in `backend/qwell_agent/data_layer.py`, using the same rules as `tools/export_duplicates.py` (loaded from it); Dec 1 `AB44484415` counted once with both export lines kept, `DEMO-AX-0103` hidden until Jan 3, Jan 12 summary = 2 × $25 = $50 for 2026 (`backend/tests/test_people.py`)
 - [x] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md — `tools/export_duplicates.py` → `exports/duplicates.csv`; scorer PASS (2 of 2 flagged once, 0 wrong), output in SUBMISSION.md
-- [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
-- [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed — guardrail helper exists (`guardrails.contact_blocked`), but no Alex decision object goes through the agent yet. Two data issues from PR #5 to settle first: D0138's unsubscribe (DR025) is missing from the preference history, and PU08 is `approved_public`, not `approved_for_donors` (check whether donors may be told).
+- [x] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown — `people.capacity_view` on `get_capacity_evidence`; Alex reads "Interest in a larger gift, no stated range" from Dec 3, and that routes to a person with no ask drafted
+- [x] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed — Alex (`P-ALEX`) now comes from the agent (`GET /decisions`, `backend/qwell_agent/people.py`) via `guardrails.contact_blocked` per purpose; after Dec 8 the year-end appeal (C02) is blocked and a program update is ready for review. Opt-outs/pauses written in donor replies (DR003, DR014, DR019, DR024, DR025, DR030) aren't in the preference lists, so the data layer records them itself (D0138 ends up opted out everywhere; the pack data is untouched). PU08 (`approved_public`) is never put in a donor draft: it is flagged on Alex's card, and if it is the only new update a person decides.
 - [x] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
 - [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
 - [x] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown — reset clears the agent's state too; real Claude runs measured by `app/measure_cost.py` (Haiku 5.5 $0.00039/run, Sonnet 5.5 $0.0040/run), shown in the dashboard's Done for you panel
@@ -74,7 +74,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Text briefing + scale (only if core is solid)
 - [x] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?") — `POST /api/chat` in `app/server.py` (PR #1)
 - [x] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
-- [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions) — the dashboard computes counts from decisions + outbox (`web/src/lib/measure.ts`); duplicates prevented and preferences reconciled need Anil's data layer
+- [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions) — the dashboard computes counts from decisions + outbox (`web/src/lib/measure.ts`); duplicates prevented and preferences reconciled are now measured by the data layer and returned as `metrics` on `GET /decisions` (`get_operational_metrics`), but the dashboard doesn't read them yet
 - [ ] 🧠 `POST /process` (returns created vs. already-existing drafts/approvals/tasks, for the live "run it again, zero duplicates" demo step) and `GET /export` (JSON/CSV: relationship, stage, evidence source, contact permissions, next action)
 - [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
 - [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy — agent chat (`backend/qwell_agent/chat.py`, PR #4) answers "who needs me today", "why was X suppressed", and refuses to send for suppressed/needs-judgment relationships; **not yet**: "before Friday", "going cold", Alex questions
@@ -93,7 +93,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Open follow-ups from reviews and integration
 - [ ] 🧠 Merge PR #4 (agent service layer) — verified against current `main`
 - [ ] 🎨 PR #5 review follow-ups (comment is on the merged PR): (1) `list_decisions` skips the agent re-check when the mock clock is unreachable, so fixture decisions stay draft-eligible — mark them `draft_eligible=false` with `agent_check.unavailable`; (2) drop `draft`/`outreach` when `reconcile` makes routing suppressed or needs-judgment; (3) return a 503 "couldn't re-check" instead of `not_draft_eligible` when the re-check itself fails; (4) `ROUTING[c.routing]?.label ?? c.routing` in `DetailPane.tsx`; (5) `test_server.py` should not fail at import if `backend/tests/fixtures/notes.json` moves
-- [ ] 🧠 Anil: implement the functions in `AGENT_INTERFACE.md` and swap `StopgapData` for his layer in `backend/service.py` (one line); run `python3 -I -m unittest discover -s backend/tests` against it
+- [x] 🧠 Anil: implement the functions in `AGENT_INTERFACE.md` and swap `StopgapData` for his layer in `backend/service.py` (one line); run `python3 -I -m unittest discover -s backend/tests` against it — `backend/qwell_agent/data_layer.py` (`DataLayer`) is now the default (`--stopgap` for the old adapter); `test_people.py` runs the service (Juniper / Blue Lantern / Cedar + Alex) on it. Needs `STARTER_PACK_DIR`.
 - [ ] 🧠 Note classification is regex rules tuned on the 14 pack notes; unrecognized inbound notes fail closed, but unseen phrasings will be missed. Optional: a Claude second opinion that can only escalate, never relax
 - [ ] 🔧 `web/tsconfig.tsbuildinfo` is committed but is a generated file; stop tracking it (`.gitignore`) so `npm run typecheck` does not dirty the tree
 
