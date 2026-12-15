@@ -77,6 +77,10 @@ export interface DecisionsPayload {
   as_of?: string | null;
   mock_api_reachable?: boolean;
   agent_checked?: boolean;
+  /** True while the agent service is paused (POST /pause). */
+  paused?: boolean;
+  /** Measured by the agent's data layer at the scenario clock. */
+  metrics?: { duplicates_prevented?: number; preferences_reconciled?: number };
   decisions: Decision[];
   error?: string;
 }

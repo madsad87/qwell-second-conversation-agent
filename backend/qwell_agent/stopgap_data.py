@@ -102,6 +102,18 @@ class StopgapData:
     def outbox_record(self, rid):
         return self.s["outbox"].get(rid)
 
+    def count_records(self):
+        return {k: len(self.s[k]) for k in ("drafts", "approvals", "tasks", "opt_outs", "audit", "decisions")}
+
+    # --- pause flag, kept in the state file so it survives a restart; reset_state clears it
+    def get_paused(self):
+        return bool(self.s.get("paused"))
+
+    def set_paused(self, value):
+        with self.lock:
+            self.s["paused"] = bool(value)
+            self._save()
+
     # --- idempotent writes
     def record_opt_out(self, bid, source_id, quote, noted_at, by):
         with self.lock:
@@ -160,14 +172,14 @@ class StopgapData:
                 self.s["audit"][key] = {"rid": rid, "at": self.get_clock()["now"], "event": event, "by": by, "detail": detail}
                 self._save()
 
-    def post_outbox(self, draft_id):
+    def post_outbox(self, draft_id, purpose="direct_reply"):
         with self.lock:
             d = self.s["drafts"][str(draft_id)]
             rid = d["relationship_id"]
             if d["status"] == "approved" and rid in self.s["outbox"]:  # never record the same draft twice
                 o = self.s["outbox"][rid]
                 return {"status": o["status"], "outbox_id": o["id"], "warnings": o.get("warnings", [])}
-            status, res = _http("POST", "/outbox", {"to": d["to"], "channel": "email", "purpose": "direct_reply",
+            status, res = _http("POST", "/outbox", {"to": d["to"], "channel": "email", "purpose": purpose,
                                                     "related_id": d["trigger_source_id"], "subject": d["subject"], "body": d["body"]})
             if status == 201:
                 self.s["outbox"][rid] = {"id": res["id"], "status": res["status"], "at": res.get("at"), "warnings": res.get("warnings", [])}

@@ -21,10 +21,13 @@ def load_env_local():
 
 load_env_local()
 
+from qwell_agent.data_layer import DataLayer  # noqa: E402
 from qwell_agent.service import Service, serve  # noqa: E402
-from qwell_agent.stopgap_data import StopgapData  # noqa: E402
+from qwell_agent.stopgap_data import StopgapData  # noqa: E402  (fallback: --stopgap)
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--port", type=int, default=8090)
-    serve(Service(StopgapData()), ap.parse_args().port)
+    ap.add_argument("--stopgap", action="store_true", help="use the old stopgap adapter instead of the data layer")
+    args = ap.parse_args()
+    serve(Service(StopgapData() if args.stopgap else DataLayer()), args.port)

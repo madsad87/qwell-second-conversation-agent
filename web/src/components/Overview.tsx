@@ -3,6 +3,8 @@ import { api } from "../api";
 import { useDashboard } from "../lib/store";
 import type { CostReport } from "../types";
 import { measure } from "../lib/measure";
+import { digest } from "../lib/digest";
+import { OpsControls } from "./OpsControls";
 import { dayDate, dueWords, greeting, scenarioTime } from "../lib/format";
 import type { Routing } from "../types";
 
@@ -24,6 +26,10 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
     { label: "Approved into the outbox", value: m.outboxRecorded, hint: "Recorded, never sent" },
     { label: "Refused by the outbox", value: m.outboxRefused },
   ];
+  if (payload?.metrics?.duplicates_prevented != null)
+    stats.push({ label: "Duplicate gifts caught", value: payload.metrics.duplicates_prevented, hint: "Counted once" });
+  if (payload?.metrics?.preferences_reconciled != null)
+    stats.push({ label: "Preferences reconciled", value: payload.metrics.preferences_reconciled });
 
   return (
     <section className="overview" aria-labelledby="overview-title">
@@ -62,6 +68,24 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
         </p>
       )}
 
+      <details className="digest">
+        <summary>
+          <span className="t-label">Read-aloud digest</span>
+        </summary>
+        <div className="digest-body">
+          {digest(decisions).map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <button
+            type="button"
+            className="link-button t-small"
+            onClick={() => navigator.clipboard?.writeText(digest(decisions).join(" "))}
+          >
+            Copy digest
+          </button>
+        </div>
+      </details>
+
       <details className="done">
         <summary>
           <span className="t-label">Done for you</span>
@@ -84,6 +108,7 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
         </dl>
         <CostNote />
       </details>
+      <OpsControls />
     </section>
   );
 }

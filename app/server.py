@@ -207,9 +207,22 @@ class App:
             return decision
         return agent_sync.reconcile(decision, agent_sync.agent_route(self.agent, decision, notes, now))
 
+    def backend_paused(self) -> bool:
+        """The agent's pause also covers the people the dashboard handles itself. Unknown counts as paused."""
+        status, body = self.backend.request("GET", "/health")
+        return status != 200 or not isinstance(body, dict) or bool(body.get("paused"))
+
     def local_people_ids(self) -> set[str]:
         """Fixture people (Alex) the agent service doesn't serve yet; the dashboard keeps handling them."""
         return {d["relationship_id"] for d in self.store.fixture() if not d.get("business")}
+
+    def handled_locally(self, rid: str) -> bool:
+        """A fixture person stays on the dashboard only while the agent service doesn't serve them."""
+        if rid not in self.local_people_ids():
+            return False
+        status, body = self.backend.request("GET", "/decisions")
+        served = body.get("decisions") if status == 200 and isinstance(body, dict) else None
+        return not (isinstance(served, list) and any(d.get("relationship_id") == rid for d in served))
 
     def list_decisions(self):
         if self.backend:
@@ -228,6 +241,8 @@ class App:
             notes = self.prospect_notes()
             decisions = [self.check_with_agent(d, notes, now) for d in decisions]
             agent_checked = notes is not None and self.agent is not None
+        else:  # no clock means no re-check: nothing stays approvable (fail closed)
+            decisions = [self.check_with_agent(d, None, "") for d in decisions]
         return 200, {
             "source": "fixture",
             "as_of": now,
@@ -238,8 +253,11 @@ class App:
 
     # -- writes --------------------------------------------------------------
     def approve(self, rid: str, body: dict):
-        if self.backend and rid not in self.local_people_ids():
+        if self.backend and not self.handled_locally(rid):
             return self.backend.request("POST", f"/decisions/{rid}/approve", body)
+        if self.backend and self.backend_paused():
+            return 409, {"refused": True, "reason": "paused",
+                         "message": "The agent is paused, so nothing was recorded. Resume it first."}
         with self.store.lock:
             return self._approve_locked(rid, body)
 
@@ -260,6 +278,9 @@ class App:
                          "message": "Already approved. Nothing new was recorded."}
         # Recompute routing from fresh notes right before approval (EDGE_CASES.md).
         base = self.check_with_agent(copy.deepcopy(base), self.prospect_notes(), now)
+        if (base.get("agent_check") or {}).get("unavailable"):
+            return 503, {"error": "recheck_unavailable",
+                         "message": "Couldn't re-check this relationship just now, so nothing was recorded. Try again."}
         if base.get("routing") != "ready_for_review" or not base.get("draft_eligible"):
             return 409, {"refused": True, "reason": "not_draft_eligible",
                          "message": "This relationship has no draft to approve. A person decides first."}
@@ -320,7 +341,7 @@ class App:
         return status, result
 
     def hold(self, rid: str, body: dict):
-        if self.backend and rid not in self.local_people_ids():
+        if self.backend and not self.handled_locally(rid):
             return self.backend.request("POST", f"/decisions/{rid}/hold", body)
         if not self.store.find(rid):
             return 404, {"error": "not_found"}
@@ -347,6 +368,24 @@ class App:
             return self.backend.request("POST", "/chat", body)
         _, payload = self.list_decisions()
         return 200, grounded_answer(body.get("question", ""), payload.get("decisions", []))
+
+    NO_BACKEND = {"error": "no_backend", "message": "Set QWELL_BACKEND_URL to the agent service to use this."}
+
+    def forward(self, method: str, path: str, body: dict | None = None):
+        """Agent-service-only routes (/process, /pause, /resume)."""
+        return self.backend.request(method, path, body) if self.backend else (503, self.NO_BACKEND)
+
+    def export(self, query: str):
+        """GET /export on the agent service, passed through as-is (JSON or CSV). Returns (status, ctype, bytes)."""
+        if not self.backend:
+            return 503, "application/json", json.dumps(self.NO_BACKEND).encode("utf-8")
+        fmt = (urllib.parse.parse_qs(query).get("format") or ["json"])[0]
+        req = urllib.request.Request(self.backend.base + "/export?" + urllib.parse.urlencode({"format": fmt}))
+        try:
+            with urllib.request.urlopen(req, timeout=self.backend.timeout) as resp:
+                return resp.status, resp.headers.get("Content-Type", "application/json"), resp.read()
+        except urllib.error.HTTPError as err:
+            return err.code, err.headers.get("Content-Type", "application/json"), err.read()
 
 
 def blocking_reason(prefs: dict, purpose: str) -> str | None:
@@ -490,6 +529,18 @@ def make_handler(app: App, static_dir: Path):
                 return self._send_json(*app.chat(body))
             if path == "/api/reset" and method == "POST":
                 return self._send_json(*app.reset())
+            if path in ("/api/process", "/api/pause", "/api/resume") and method == "POST":
+                return self._send_json(*app.forward("POST", path[len("/api"):], body))
+            if path == "/api/export" and method == "GET":
+                status, ctype, raw = app.export(parsed.query)
+                self.send_response(status)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "no-store")
+                if ctype.startswith("text/csv"):
+                    self.send_header("Content-Disposition", 'attachment; filename="qwell-relationships.csv"')
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                return self.wfile.write(raw)
             if path == "/api/cost" and method == "GET":
                 if not COST_REPORT_PATH.is_file():
                     return self._send_json(404, {"error": "not_measured",

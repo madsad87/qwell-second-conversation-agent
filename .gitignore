@@ -13,3 +13,5 @@ web/dist/
 .venv/
 backend/.venv/
 backend/state.json
+
+web/tsconfig.tsbuildinfo
