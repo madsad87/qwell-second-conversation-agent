@@ -3,6 +3,7 @@ import { api } from "../api";
 import { useDashboard } from "../lib/store";
 import type { CostReport } from "../types";
 import { measure } from "../lib/measure";
+import { OpsControls } from "./OpsControls";
 import { dayDate, dueWords, greeting, scenarioTime } from "../lib/format";
 import type { Routing } from "../types";
 
@@ -84,6 +85,7 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
         </dl>
         <CostNote />
       </details>
+      <OpsControls />
     </section>
   );
 }

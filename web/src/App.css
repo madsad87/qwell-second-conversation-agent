@@ -184,3 +184,8 @@
   margin: 6px 0;
   padding-left: 18px;
 }
+
+.ops { margin: 12px 0 4px; }
+.ops-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ops-buttons .btn { text-decoration: none; }
+.ops-paused { color: var(--suppressed); background: var(--suppressed-bg); padding: 6px 10px; border-radius: 8px; margin: 6px 0; }
