@@ -1,0 +1,3 @@
+platform,platform_id,file_line,duplicate_of_platform,duplicate_of_id,duplicate_of_line,rule
+actblue,AB44484415,161,actblue,AB44484415,124,same_platform_id
+betterunite,BU-6992618,36,actblue,AB64482470,51,cross_platform_email_date_amount

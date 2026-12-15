@@ -74,6 +74,9 @@ class FakeMock:
                     return self._json(200, {"as_of": fake.now, "entities": [entity]})
                 if parts.path == "/outbox":
                     return self._json(200, {"items": list(fake.outbox_posts)})
+                if parts.path == "/decisions":  # the agent service, when this fake also plays the backend
+                    return self._json(200, {"source": "agent", "decisions": [
+                        {"relationship_id": "BX01", "name": "Juniper Co-op", "routing": "ready_for_review"}]})
                 if parts.path == "/fundraising/prospect-notes":
                     if fake.notes is None:
                         return self._json(503, {"error": "unavailable"})
@@ -220,6 +223,31 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(status, 409, body)
         self.assertIn("claims_attachment_that_does_not_exist", body["problems"])
         self.assertEqual(self.outbox_count(), 0)
+
+    def test_backend_mode_keeps_alex_and_approves_alex_locally(self):
+        self.mock.set_alex("opted_in")
+        httpd = server.build_server(0, self.mock.url, self.mock.url, state_path=Path(self.tmp) / "c.json")
+        t = threading.Thread(target=httpd.serve_forever, daemon=True)
+        t.start()
+        try:
+            def call(method, path, body=None):
+                conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+                conn.request(method, path, body=json.dumps(body).encode() if body is not None else None,
+                             headers={"Content-Type": "application/json"})
+                resp = conn.getresponse()
+                out = resp.status, json.loads(resp.read())
+                conn.close()
+                return out
+            _, payload = call("GET", "/api/decisions")
+            ids = {d["relationship_id"]: d for d in payload["decisions"]}
+            self.assertEqual(ids["BX01"]["name"], "Juniper Co-op")
+            self.assertEqual(ids["P-ALEX"]["source"], "dashboard")
+            status, body = call("POST", "/api/decisions/P-ALEX/approve", {})
+            self.assertEqual(status, 201, body)
+            self.assertNotIn(("POST", "/decisions/P-ALEX/approve"), self.mock.calls)
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
 
     def test_reset_also_resets_the_agent_backend(self):
         httpd = server.build_server(0, self.mock.url, self.mock.url, state_path=Path(self.tmp) / "b.json")

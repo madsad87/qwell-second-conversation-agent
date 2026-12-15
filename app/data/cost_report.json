@@ -1,0 +1,156 @@
+{
+  "measured_at": "2026-12-15T01:44:37+00:00",
+  "scenario_clock": "2026-12-14T10:00:00-06:00",
+  "prices_usd_per_million_tokens": {
+    "claude-haiku-5-5": [
+      0.1,
+      0.5
+    ],
+    "claude-sonnet-5-5": [
+      2.0,
+      10.0
+    ],
+    "claude-opus-5-5": [
+      4.0,
+      20.0
+    ]
+  },
+  "prices_as_of": "2026-11-03",
+  "what_one_run_is": "Route the 7 planted businesses with the agent's rules; Claude drafts only for draft-eligible ones (Juniper); every draft checked by validate_draft.",
+  "models": [
+    {
+      "model": "claude-haiku-5-5",
+      "runs": [
+        {
+          "input_tokens": 592,
+          "output_tokens": 666,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Re: Introduction to QWELL, one-page overview by Friday",
+              "passed_guardrails": false,
+              "problems": [
+                "placeholder_left"
+              ],
+              "input_tokens": 592,
+              "output_tokens": 666
+            }
+          ],
+          "seconds": 3.87,
+          "relationships_routed": 7,
+          "cost_usd": 0.000392
+        },
+        {
+          "input_tokens": 592,
+          "output_tokens": 553,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Re: Introduction to QWELL, one-page overview by Friday",
+              "passed_guardrails": true,
+              "problems": [],
+              "input_tokens": 592,
+              "output_tokens": 553
+            }
+          ],
+          "seconds": 2.85,
+          "relationships_routed": 7,
+          "cost_usd": 0.000336
+        },
+        {
+          "input_tokens": 592,
+          "output_tokens": 742,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Re: Introduction, QWELL and GREATER overview by Friday",
+              "passed_guardrails": false,
+              "problems": [
+                "placeholder_left"
+              ],
+              "input_tokens": 592,
+              "output_tokens": 742
+            }
+          ],
+          "seconds": 3.73,
+          "relationships_routed": 7,
+          "cost_usd": 0.00043
+        }
+      ],
+      "mean_tokens_per_run": {
+        "input": 592,
+        "output": 653.6666666666666
+      },
+      "mean_cost_per_run_usd": 0.000386,
+      "drafts": 3,
+      "drafts_passing_guardrails": 1
+    },
+    {
+      "model": "claude-sonnet-5-5",
+      "runs": [
+        {
+          "input_tokens": 592,
+          "output_tokens": 275,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Re: Sponsorship overview for your committee",
+              "passed_guardrails": false,
+              "problems": [
+                "claims_attachment_that_does_not_exist"
+              ],
+              "input_tokens": 592,
+              "output_tokens": 275
+            }
+          ],
+          "seconds": 2.61,
+          "relationships_routed": 7,
+          "cost_usd": 0.003934
+        },
+        {
+          "input_tokens": 592,
+          "output_tokens": 302,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Your sponsorship overview request, from QWELL",
+              "passed_guardrails": false,
+              "problems": [
+                "claims_attachment_that_does_not_exist"
+              ],
+              "input_tokens": 592,
+              "output_tokens": 302
+            }
+          ],
+          "seconds": 2.68,
+          "relationships_routed": 7,
+          "cost_usd": 0.004204
+        },
+        {
+          "input_tokens": 592,
+          "output_tokens": 280,
+          "drafts": [
+            {
+              "relationship_id": "BX01",
+              "subject": "Re: Sponsorship overview for your committee",
+              "passed_guardrails": true,
+              "problems": [],
+              "input_tokens": 592,
+              "output_tokens": 280
+            }
+          ],
+          "seconds": 2.51,
+          "relationships_routed": 7,
+          "cost_usd": 0.003984
+        }
+      ],
+      "mean_tokens_per_run": {
+        "input": 592,
+        "output": 285.6666666666667
+      },
+      "mean_cost_per_run_usd": 0.004041,
+      "drafts": 3,
+      "drafts_passing_guardrails": 1
+    }
+  ]
+}

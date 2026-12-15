@@ -64,12 +64,12 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Alex second act (6:55–7:30)
 - [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack — list written in `DATA_CHECKS.md`, ready to paste into Slack
 - [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once) — **owner: Anil** (data layer; see `AGENT_INTERFACE.md` §3). Agent side waits on `list_gifts(donor_id, as_of)`.
-- [ ] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md
+- [x] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md — `tools/export_duplicates.py` → `exports/duplicates.csv`; scorer PASS (2 of 2 flagged once, 0 wrong), output in SUBMISSION.md
 - [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
 - [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed — guardrail helper exists (`guardrails.contact_blocked`), but no Alex decision object goes through the agent yet. Two data issues from PR #5 to settle first: D0138's unsubscribe (DR025) is missing from the preference history, and PU08 is `approved_public`, not `approved_for_donors` (check whether donors may be told).
 - [x] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
 - [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
-- [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown — reset works end to end (dashboard reset also clears the agent's state, verified on merged code); **tokens + cost still unmeasured** (needs a real Claude call)
+- [x] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown — reset clears the agent's state too; real Claude runs measured by `app/measure_cost.py` (Haiku 5.5 $0.00039/run, Sonnet 5.5 $0.0040/run), shown in the dashboard's Done for you panel
 
 ## Text briefing + scale (only if core is solid)
 - [x] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?") — `POST /api/chat` in `app/server.py` (PR #1)
@@ -84,7 +84,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
 - [ ] ✏️ Demo rehearsed twice (DEMO.md): 4-min top-3 cut + 2-min recording cut; Vanessa narrates, Madison drives; Clayton named; roadmap labeled as roadmap
 - [x] 📚 Every number/quote on screen checked against pack data; no invented facts — `app/tests/test_data_accuracy.py`
-- [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup
+- [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup — filled in with measured numbers; only the demo link is left
 - [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 

@@ -1,6 +1,6 @@
 // Every read and write goes through the dashboard API (app/server.py).
 // The browser never talks to the mock API or Claude directly, and never sees a key.
-import type { ChatAnswer, Clock, DecisionsPayload, OutboxListing, OutboxRecord } from "./types";
+import type { ChatAnswer, Clock, CostReport, DecisionsPayload, OutboxListing, OutboxRecord } from "./types";
 
 export interface ApiResult<T> {
   ok: boolean;
@@ -48,6 +48,7 @@ export const api = {
   alexProfile: () => call<any>("GET", "/api/mock/story/alex/profile"),
   alexStory: () => call<any>("GET", "/api/mock/story/alex"),
   outbox: () => call<OutboxListing & ErrorBody>("GET", "/api/mock/outbox"),
+  cost: () => call<CostReport & ErrorBody>("GET", "/api/cost"),
   publicSource: (id: string) =>
     call<{ title?: string; published?: string; source_type?: string } & ErrorBody>(
       "GET",
