@@ -1,8 +1,9 @@
 # Agent layer (Madison)
 
 Routing, guardrails and language for the QWELL Conversation Agent. Pure Python standard library; runs on Python 3.9+.
-Claude drafting is optional (`ClaudeDrafter` needs the `anthropic` SDK on Python 3.10+ and `ANTHROPIC_API_KEY` in `.env.local`);
-without a key everything runs with a labeled template drafter.
+Claude drafting and chat are optional: they need the `anthropic` SDK on Python 3.10+ and `ANTHROPIC_API_KEY` in `.env.local` or `.env`.
+Run the service with that Python (for example a venv: `.venv\Scripts\python backend/service.py`); it prints whether drafts and chat use Claude.
+Without a key or the SDK everything runs with a labeled template drafter and rule-based chat. Chat policy refusals are always decided in code.
 
 - `qwell_agent/classify.py` deterministic note classification (fails closed)
 - `qwell_agent/routing.py` notes -> CONTRACT.md decision object

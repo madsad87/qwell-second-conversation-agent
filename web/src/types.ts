@@ -111,6 +111,9 @@ export interface ChatAnswer {
   answer: string;
   evidence: Evidence[];
   relationship_id?: string;
+  /** "claude" when Claude wrote the answer; "rules" for the built-in answer (no key, a policy refusal, or a fallback). */
+  generated_by?: "claude" | "rules";
+  fallback_reason?: string;
 }
 
 /** Written by app/measure_cost.py from real Claude API calls. */

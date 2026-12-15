@@ -15,7 +15,7 @@ const NARROW = "(max-width: 720px)";
 
 type Message =
   | { id: number; kind: "me"; text: string }
-  | { id: number; kind: "agent"; text: string; evidence: Evidence[]; relationshipId?: string }
+  | { id: number; kind: "agent"; text: string; evidence: Evidence[]; relationshipId?: string; source?: string }
   | { id: number; kind: "error"; text: string };
 type NewMessage = Message extends infer M ? (M extends Message ? Omit<M, "id"> : never) : never;
 
@@ -89,6 +89,7 @@ export function ChatDrawer({ open, onClose }: { open: boolean; onClose: () => vo
         text: data.answer || "I don't have an answer for that from today's queue.",
         evidence: Array.isArray(data.evidence) ? data.evidence : [],
         relationshipId: data.relationship_id || undefined,
+        source: answerSource(data.generated_by, data.fallback_reason),
       });
     } else {
       const why = res.status ? `The server answered ${res.status}.` : "The dashboard server didn't answer.";
@@ -197,6 +198,7 @@ export function ChatDrawer({ open, onClose }: { open: boolean; onClose: () => vo
               <div key={m.id} className="chat-msg chat-msg-agent">
                 <div className="chat-bubble chat-bubble-agent">
                   <p className="chat-answer">{m.text}</p>
+                  {m.source && <p className="t-small faint chat-source">{m.source}</p>}
                   {m.evidence.length > 0 && (
                     <div className="chat-evidence">
                       <p className="t-eyebrow">Evidence</p>
@@ -259,4 +261,12 @@ export function ChatDrawer({ open, onClose }: { open: boolean; onClose: () => vo
       </aside>
     </>
   );
+}
+
+/** Says who wrote an answer, so nobody mistakes the built-in rules for Claude. */
+export function answerSource(generatedBy?: string, fallbackReason?: string): string | undefined {
+  if (generatedBy === "claude") return "Answered by Claude from today's evidence";
+  if (generatedBy === "rules")
+    return fallbackReason ? "Built-in answer (Claude couldn't answer this time)" : "Built-in answer";
+  return undefined;
 }

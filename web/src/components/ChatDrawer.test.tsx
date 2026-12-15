@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
-import { ChatDrawer } from "./ChatDrawer";
+import { ChatDrawer, answerSource } from "./ChatDrawer";
 
 const chat = vi.fn();
 const select = vi.fn();
@@ -106,5 +106,14 @@ describe("ChatDrawer", () => {
     const drawer = container.querySelector(".chat-drawer")!;
     expect(drawer).toHaveAttribute("hidden");
     expect(drawer).toHaveAttribute("inert");
+  });
+});
+
+describe("answer source label", () => {
+  it("says whether Claude or the built-in rules answered", () => {
+    expect(answerSource("claude")).toBe("Answered by Claude from today's evidence");
+    expect(answerSource("rules")).toBe("Built-in answer");
+    expect(answerSource("rules", "ValueError")).toBe("Built-in answer (Claude couldn't answer this time)");
+    expect(answerSource(undefined)).toBeUndefined();
   });
 });
