@@ -1,6 +1,6 @@
 # Agent ↔ data layer interface (draft for Anil)
 
-Owner of this doc: Madison (agent lead). Owner of the data layer: Anil. Change by agreement in Slack #qwell-claude.
+Owner of this doc: Madison (agent lead). Owner of the data layer: Anil. Change by team agreement.
 
 **Split.** Anil's layer ingests the mock API and owns storage. The agent layer (routing, guardrails, drafting, briefing, chat) never calls the mock API or SQLite directly. It calls the functions below, so we can build in parallel and swap in fakes for tests.
 

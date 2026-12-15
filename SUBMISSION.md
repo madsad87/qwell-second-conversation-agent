@@ -4,7 +4,7 @@ Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austi
 
 ## 1. Team and track
 
-- **Team name:** **[TEAM NAME: fill in before submitting]**
+- **Team name:** QWELL Conversation Agent
 - **Team members:** Madison Sadler (agent lead, `backend/qwell_agent/`) · Anil (backend data layer: ingest, dedupe, filtering) · Godwyn (`@goodguygoddy`; front end in `web/` and `app/`, plus data / QWELL liaison) · Vanessa Naredo (designer / UX and story)
 - **Track:** Revenue and Community Manager Agents
 - **How far we got:** the full minimum demo (Juniper Co-op draft and approval, Blue Lantern routed to the director with no draft, Cedar Studio suppressed with the opt-out persisted locally). From the full brief: gift de-duplication with a passing scorer, per-purpose contact permissions, capacity shown as evidence kinds, a director digest, a text chat, an all-relationships table, "run it again", export and pause. Alex is routed by the agent itself (gifts counted once through the data layer, per-purpose preferences, capacity as evidence). **Not done:** there is no crisis-message detector (see section 5).
@@ -36,7 +36,7 @@ Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austi
   Separate gifts wrongly flagged as duplicates: 0.
   PASS
   ```
-- **What is simulated:** sending (the mock outbox records only), time (the scenario clock), and the data feeds (the pack's synthetic data). The hosted Vercel build runs on sample decisions with an in-process stand-in for the mock API; the live agent runs locally.
+- **What is simulated:** sending (the mock outbox records only), time (the scenario clock), and the data feeds (the pack's synthetic data). The agent runs locally against the starter pack's mock API.
 
 ## 3. How another volunteer runs it
 
@@ -73,7 +73,7 @@ Track 2 · Revenue and Community Manager Agents · Claude Code Impact Lab, Austi
   - Draft (earlier prompt, `app/measure_cost.py`, 3 runs each): Haiku 5.5 592 in / 654 out, $0.00039; Sonnet 5.5 592 in / 286 out, $0.0040. At that time only 1 of 3 drafts per model passed the rules (a `[placeholder]` or a false attachment mention); the pipeline replaced the failures with the template. The prompt was fixed afterwards.
   - Chat question (Sonnet 5.5): about 3,560 in / 150 to 300 out, roughly $0.008 to $0.010. On Haiku 5.5 the same question is under $0.001.
 - **AI cost per month at the example volume:** about **$2.40 on Sonnet 5.5** (120 drafts ≈ $0.45 plus 200 questions ≈ $1.95) or about **$0.20 on Haiku 5.5**. These are estimates from the measured runs; list prices are the first-party rates as of 2026-11-03.
-- **Hosting and software per month:** $0. It runs on a laptop or any machine with Python and Node, keeps its state in a JSON file, and uses open-source packages. A hosted option exists (`vercel.json`) but isn't needed.
+- **Hosting and software per month:** $0. It runs on a laptop or any machine with Python and Node, keeps its state in a JSON file, and uses open-source packages.
 - **Volunteer minutes per month:** the brief's planning estimate is 15 to 20 minutes per prospect for the director to read, check and decide. The agent aims to cut the reading and drafting. We have not measured savings; measure in January.
 - **If the AI budget is zero:** routing, suppression, per-purpose preferences, de-duplication, the queue, approvals, export and pause all keep working. Drafts fall back to a labeled template and chat to rule-based answers.
 

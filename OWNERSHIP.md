@@ -8,5 +8,5 @@
 | 📚 Data / QWELL liaison | _open_ | evidence verification, seed cases, accuracy checks, planted-case list | routing rules |
 | 🔧 Integrations / QA / demo | _open_ | mock API run, tests, dedupe scorer, metrics counts, recording, submission | product copy |
 
-Shared, change by agreement in Slack: CONTRACT.md (decision object), CLAUDE.md, TASKS.md checkboxes, README.
+Shared, change by team agreement: CONTRACT.md (decision object), CLAUDE.md, TASKS.md checkboxes, README.
 Claim a file in #qwell-claude before editing it. Small commits, push often, pull before you start.

@@ -1,5 +1,5 @@
 # Task list — by role
-Claim a role in Slack #qwell-claude (see TEAM.md), paste your role's prompt from PROMPTS.md into Claude Code, then work your section. Check items off here as you go — this file is the team's shared memory for the night.
+Paste your role's prompt from PROMPTS.md into Claude Code, then work your section. Check items off here as you go — this file is the team's shared memory for the night.
 
 **Roles:** 
 - 🧠 Agent lead / backend (Madison)  
@@ -24,7 +24,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🧠 Track chosen (Track 2), starter pack read: track README + BRIEF + GUARDRAILS + JUDGING
 - [x] 🧠 Personal Anthropic Console org set up (separate from work account)
 - [x] 🔧 Public team repo created with brief, roles, tasks, demo script
-- [x] 🔧 Slack workspace + #qwell-claude channel; invite link in README
+- [x] 🔧 Team coordination channel set up
 - [x] ✏️ Frontend mockups: director queue, relationship scorecard, draft approval (`mockups/index.html`)
 - [x] ✏️ Design guidelines from QWELL brand notes (DESIGN.md)
 - [x] 📚 Minimum-demo cases identified with exact evidence quotes (Juniper / Blue Lantern / Cedar)
@@ -34,7 +34,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] ✏️ SUBMISSION.md skeleton in repo (fill as we go)
 
 ## Recruit (5:00–6:05) — teams form 5:40, max five
-- [ ] 🧠 Pitch + repo/Slack link working from check-in; claim roles during welcome/briefs
+- [ ] 🧠 Pitch + repo link working from check-in; claim roles during welcome/briefs
 - [x] 🧠 Recruiting targets: 🎨 front-end builder first, then 📚 data liaison / 🔧 integrations (🧠 + ✏️ filled) — front-end builder and data liaison filled by Godwyn; integrations covered by Anil and Madison (team list in `SUBMISSION.md` §1)
 
 ## Setup (6:05–6:20) — build starts, first 15 minutes
@@ -44,7 +44,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🧠 Credits claimed via QR to personal Console Org ID (not Claude.ai user ID); balance visible in Billing → Credits
 - [ ] 🧠 `/status` verified personal org before first prompt; Sonnet default / Opus guardrails+audit / Haiku app runtime
 - [x] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile) — key is in `.env.local` or `.env` (both gitignored; `backend/service.py` loads both). `ClaudeDrafter` and Claude chat run live on Python 3.11 with `anthropic` (startup prints `Drafts: claude. Chat: Claude (claude-sonnet-5-5).`); measured cost in `app/data/cost_report.json`. Without a key, drafts fall back to the labeled template
-- [x] 📚 5 guardrail rules posted + pinned in #qwell-claude (welcome message); team reads track brief
+- [x] 📚 5 guardrail rules posted + pinned for the team; team reads track brief
 - [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
 ## Minimum demo (6:20–6:55)
@@ -62,7 +62,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18) — `test_every_decision_has_contract_fields`, `test_juniper_ready_with_draft_due_friday`
 
 ## Alex second act (6:55–7:30)
-- [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack — list written in `DATA_CHECKS.md`, ready to paste into Slack
+- [ ] 📚 Alex timeline + platform exports understood; planted cases listed for the team — list written in `DATA_CHECKS.md`, ready to share with the team
 - [x] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once) — `DataLayer.list_gifts(donor_id, as_of)` in `backend/qwell_agent/data_layer.py`, using the same rules as `tools/export_duplicates.py` (loaded from it); Dec 1 `AB44484415` counted once with both export lines kept, `DEMO-AX-0103` hidden until Jan 3, Jan 12 summary = 2 × $25 = $50 for 2026 (`backend/tests/test_people.py`)
 - [x] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md — `tools/export_duplicates.py` → `exports/duplicates.csv`; scorer PASS (2 of 2 flagged once, 0 wrong), output in SUBMISSION.md
 - [x] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown — `people.capacity_view` on `get_capacity_evidence`; Alex reads "Interest in a larger gift, no stated range" from Dec 3, and that routes to a person with no ask drafted

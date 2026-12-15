@@ -19,6 +19,6 @@ Minimum demo first (Juniper / Blue Lantern / Cedar), then Alex, then scale table
 
 ## Working agreements
 - Consume the CONTRACT.md decision object; do not invent parallel state.
-- Stay in your OWNERSHIP.md lane; announce file claims in Slack #qwell-claude.
-- Check your TASKS.md box and announce in Slack when done.
+- Stay in your OWNERSHIP.md lane; announce file claims to the team.
+- Check your TASKS.md box and announce to the team when done.
 - Counts shown to judges are measured from app state, never hard-coded.

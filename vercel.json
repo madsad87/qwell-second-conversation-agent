@@ -1,8 +1,0 @@
-{
-  "buildCommand": "cd web && npm install && npm run build",
-  "outputDirectory": "web/dist",
-  "functions": {
-    "api/index.py": { "includeFiles": "{app,backend,samples}/**" }
-  },
-  "rewrites": [{ "source": "/api/(.*)", "destination": "/api/index.py" }]
-}

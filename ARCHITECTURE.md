@@ -6,7 +6,7 @@ An autonomous relationship stewardship system: researching, remembering, monitor
 Principles: every relationship remembered · every boundary respected · every recommendation explainable · every important decision human-owned.
 
 ## Layers
-1. **People** — Executive Director (browser dashboard + text chat), team (Slack/GitHub)
+1. **People** — Executive Director (browser dashboard + text chat), team (GitHub)
 2. **Frontend** — browser dashboard, 3 pages: home queue/scorecards → person detail → settings/outbox; all-relationships table as scale view (SCALE.md)
 3. **Service layer** — business logic separate from UI/chat; functions listed in MCP_ROADMAP.md; consumes/produces CONTRACT.md decision objects
 4. **Guardrails engine (deterministic code)** — opt-outs, preferences, dedupe, suppression, approval enforcement, sponsorship restrictions, claim/number validation, persistent state, escalation
@@ -17,4 +17,4 @@ Principles: every relationship remembered · every boundary respected · every r
 Answers: what happened since last review · what was handled automatically · what needs attention · what is due next · what outreach was prevented and why. Grounded in decision objects + measured counts, with evidence.
 
 ## Out of scope tonight
-Voice input/dictation/TTS/ElevenLabs/voice approval (removed) · full MCP server · live QWELL systems · sending real messages · native app.
+Full MCP server · live QWELL systems · sending real messages · native app.

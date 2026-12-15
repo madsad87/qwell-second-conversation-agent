@@ -1,5 +1,5 @@
 # Claude starter prompts — by role
-New teammate? Clone this repo, open Claude Code in it, claim a role in Slack #qwell-claude, then paste your role's prompt. Every prompt starts with the same guardrails — keep them.
+New teammate? Clone this repo, open Claude Code in it, paste your role's prompt. Every prompt starts with the same guardrails — keep them.
 
 **Model routing (token-conscious):** Sonnet 5.5 default for building · Opus only for guardrails first pass, stuck bugs, 7:40 audit · Haiku for app runtime drafts/briefing. Verify `/status` shows your personal Console org before first prompt.
 
@@ -61,5 +61,5 @@ Follow-ups: `Build the duplicates CSV export (platform, platform_id, file_line) 
 
 ## Everyone: the 6:05 kickoff prompt
 ```
-We have 115 minutes (6:05–8:00). Sonnet default, Opus for guardrails/audit, Haiku at app runtime. Minimum demo working before full-brief features; scale/MCP only after core. Feature freeze 7:40, then Opus audit against EDGE_CASES.md. If you're about to build something not in TASKS.md, stop and ask in Slack first. When you finish a task, check its box in TASKS.md and say so in #qwell-claude.
+We have 115 minutes (6:05–8:00). Sonnet default, Opus for guardrails/audit, Haiku at app runtime. Minimum demo working before full-brief features; scale/MCP only after core. Feature freeze 7:40, then Opus audit against EDGE_CASES.md. If you're about to build something not in TASKS.md, stop and ask the team first. When you finish a task, check its box in TASKS.md and say so to the team.
 ```
