@@ -10,6 +10,14 @@ Claim a role in Slack #qwell-claude (see TEAM.md), paste your role's prompt from
 
 Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
+**Who is on what right now:** Madison = agent layer (`backend/qwell_agent/`) · Anil = backend data layer (ingest from the mock API, dedupe, filtering; replaces `backend/qwell_agent/stopgap_data.py`) · Godwyn = React dashboard (`web/`, `app/`) + 📚 data checks · Vanessa = UI/UX, copy, demo story.
+
+## Where we are (integration status)
+- **Merged to main:** agent layer (PR #2), React dashboard + dashboard API (PR #1), data checks + agent-synced approval + reset wiring (PR #5), task progress (PR #3).
+- **Open — PR #4, agent service layer:** the HTTP service `app/server.py` forwards to when `QWELL_BACKEND_URL` is set. Cross-checked against current `main`: clean merge, 22 backend + 39 app + 29 web tests pass, and a live run (approve Juniper → reset from the dashboard → agent state clears) works. **OK to merge.**
+- **How to run the whole stack:** see `backend/README.md` (mock API :8787 → `python3 backend/service.py --port 8090` → `QWELL_BACKEND_URL=http://127.0.0.1:8090 python3 app/server.py` → `cd web && npm run dev:web`). Set `STARTER_PACK_DIR` if the pack is not at `../starter-pack`. Jump the scenario clock to Dec 14 **after 09:40** (PN14 arrives then) or Juniper is not ready yet.
+- **Not wired yet:** Anil's data layer (the stopgap adapter is standing in), Alex through the agent (the dashboard computes Alex from the mock API directly), any real Claude call (every draft so far is the labeled template).
+
 ---
 
 ## ✅ Done before the event (prep)
@@ -35,7 +43,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 Credits claimed via QR to personal Console Org ID (not Claude.ai user ID); balance visible in Billing → Credits
 - [ ] 🧠 `/status` verified personal org before first prompt; Sonnet default / Opus guardrails+audit / Haiku app runtime
-- [ ] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile)
+- [ ] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile) — **blocks the Claude drafter**: `ClaudeDrafter` (`backend/qwell_agent/drafting.py`) is written but has never been run; needs `anthropic` on Python 3.10+ (`python3.14` is installed) and a key. Until then drafts are the template, labeled `generated_by="template"`.
 - [x] 📚 5 guardrail rules posted + pinned in #qwell-claude (welcome message); team reads track brief
 - [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
@@ -55,21 +63,22 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Alex second act (6:55–7:30)
 - [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack — list written in `DATA_CHECKS.md`, ready to paste into Slack
-- [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once)
+- [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once) — **owner: Anil** (data layer; see `AGENT_INTERFACE.md` §3). Agent side waits on `list_gifts(donor_id, as_of)`.
 - [ ] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md
 - [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
-- [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed
+- [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed — guardrail helper exists (`guardrails.contact_blocked`), but no Alex decision object goes through the agent yet. Two data issues from PR #5 to settle first: D0138's unsubscribe (DR025) is missing from the preference history, and PU08 is `approved_public`, not `approved_for_donors` (check whether donors may be told).
 - [x] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
 - [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
-- [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown
+- [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown — reset works end to end (dashboard reset also clears the agent's state, verified on merged code); **tokens + cost still unmeasured** (needs a real Claude call)
 
 ## Text briefing + scale (only if core is solid)
 - [x] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?") — `POST /api/chat` in `app/server.py` (PR #1)
 - [x] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
-- [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions)
+- [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions) — the dashboard computes counts from decisions + outbox (`web/src/lib/measure.ts`); duplicates prevented and preferences reconciled need Anil's data layer
+- [ ] 🧠 `POST /process` (returns created vs. already-existing drafts/approvals/tasks, for the live "run it again, zero duplicates" demo step) and `GET /export` (JSON/CSV: relationship, stage, evidence source, contact permissions, next action)
 - [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
-- [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy
-- [ ] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight)
+- [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy — agent chat (`backend/qwell_agent/chat.py`, PR #4) answers "who needs me today", "why was X suppressed", and refuses to send for suppressed/needs-judgment relationships; **not yet**: "before Friday", "going cold", Alex questions
+- [ ] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight) — the HTTP routes exist (`GET /decisions`, approve, hold, chat, reset); the MCP-named wrappers (`get_relationship`, `explain_suppression`, …) do not
 
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
@@ -80,6 +89,13 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 
 ---
+
+## Open follow-ups from reviews and integration
+- [ ] 🧠 Merge PR #4 (agent service layer) — verified against current `main`
+- [ ] 🎨 PR #5 review follow-ups (comment is on the merged PR): (1) `list_decisions` skips the agent re-check when the mock clock is unreachable, so fixture decisions stay draft-eligible — mark them `draft_eligible=false` with `agent_check.unavailable`; (2) drop `draft`/`outreach` when `reconcile` makes routing suppressed or needs-judgment; (3) return a 503 "couldn't re-check" instead of `not_draft_eligible` when the re-check itself fails; (4) `ROUTING[c.routing]?.label ?? c.routing` in `DetailPane.tsx`; (5) `test_server.py` should not fail at import if `backend/tests/fixtures/notes.json` moves
+- [ ] 🧠 Anil: implement the functions in `AGENT_INTERFACE.md` and swap `StopgapData` for his layer in `backend/service.py` (one line); run `python3 -I -m unittest discover -s backend/tests` against it
+- [ ] 🧠 Note classification is regex rules tuned on the 14 pack notes; unrecognized inbound notes fail closed, but unseen phrasings will be missed. Optional: a Claude second opinion that can only escalate, never relax
+- [ ] 🔧 `web/tsconfig.tsbuildinfo` is committed but is a generated file; stop tracking it (`.gitignore`) so `npm run typecheck` does not dirty the tree
 
 ## If you finish your section early
 - 📚 Extra traps from the 14 prospect notes (reward-redemption privacy ask, do-not-contact retry suggestion, therapy-practice data question) as bonus cards
