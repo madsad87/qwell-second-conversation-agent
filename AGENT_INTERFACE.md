@@ -58,6 +58,18 @@ post_outbox(draft_id) -> {status, outbox_id, warnings}         # POST /outbox; m
 save_task(relationship_id, source_id, action, owner, due_date) -> None
 append_audit(relationship_id, event, by, detail=None, dedupe_key=None) -> None
 
+# donor path (Alex) — implemented in backend/qwell_agent/data_layer.py
+get_person(person_id) -> {person_id, name, pronouns, email, ids}       # P-ALEX / D-ALEX / V-ALEX / SU-ALEX
+list_story_events(as_of) -> [timeline event]                            # /story/alex as of clock
+list_campaigns() -> [campaign]
+on_do_not_contact(entity_id=None, email=None) -> bool
+list_duplicates(as_of) -> [{platform, platform_id, file_line, duplicate_of_*, rule}]   # score_dedupe.py format
+reconciled_preferences(as_of) -> [{entity_id, purpose, from, to, source_id, quote, at}]  # changes we recorded ourselves
+
+# service housekeeping (PR 11)
+count_records() -> {drafts, approvals, tasks, opt_outs, audit, decisions}   # POST /process created-vs-existing
+get_paused() -> bool ; set_paused(value) -> None                           # persisted; reset_state clears it
+
 # measured metrics (SQL over stored state, never hard-coded)
 get_operational_metrics() -> {records_processed, relationships_researched, duplicates_prevented,
                               preferences_reconciled, outreach_suppressed, drafts_prepared, decisions_needing_human}
@@ -66,9 +78,11 @@ list_relationships(routing=None) -> [decision_object]
 get_audit_history(relationship_id) -> [{at, event, by}]
 ```
 
-## 3. De-duplication (needs a decision: Anil or agent?)
+## 3. De-duplication (done in the data layer)
 
-Since Anil is ingesting the exports, the simplest split is **Anil dedupes at ingest** into one canonical gift table and the agent only reads it. Rules:
+**Status:** implemented in `backend/qwell_agent/data_layer.py` (`DataLayer`, now the default in `backend/service.py`; `--stopgap` falls back to `StopgapData`). It loads the rules from `tools/export_duplicates.py` by path, so the agent's `list_gifts` and the scored duplicates CSV always agree. Pack files are read directly (the same files the mock API serves) so every row keeps its `file_line`; dated feeds are filtered by the mock API's clock with the mock's own rule. Contact preferences per purpose come from `contact_preferences_history.csv` as of the clock, plus `do_not_contact.csv`, plus opt-outs and appeal pauses donors wrote in replies that the lists don't have yet (we record those ourselves and count them as `preferences_reconciled`).
+
+The data layer dedupes at ingest into one canonical gift table and the agent only reads it. Rules:
 
 - Same `receipt_id` twice in one export is one gift (Alex's `DEMO-AX-1201`).
 - Same donor email + date + amount on both platforms is one gift (`D0060`, 2026-10-09, $20: ActBlue `AB64482470` and BetterUnite `BU-6992618`).
