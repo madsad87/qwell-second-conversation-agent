@@ -32,7 +32,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Setup (6:05–6:20) — build starts, first 15 minutes
 - [x] 🔧 MIT LICENSE copied from starter pack to repo root
 - [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
-- [ ] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
+- [x] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 Credits claimed via QR to personal Console Org ID (not Claude.ai user ID); balance visible in Billing → Credits
 - [ ] 🧠 `/status` verified personal org before first prompt; Sonnet default / Opus guardrails+audit / Haiku app runtime
 - [ ] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile)
@@ -44,8 +44,8 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data
 - [ ] 🧠 Routing rules in code: Ready for review / Needs your judgment / Scheduled for later / Suppressed (terms→human, opt-out→suppress, sponsor-tier check, absence/check-back→scheduled)
 - [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
-- [ ] 🎨 Queue UI: four states + Completed automatically feed, cards with quoted evidence + source + date
-- [ ] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
+- [x] 🎨 Queue UI: four states + Completed automatically feed, cards with quoted evidence + source + date
+- [x] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
 - [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; no jargon/scores
 - [ ] ✏️ Tone QA (Vanessa): every draft sounds like a person, not a fundraising robot; scorecard readable in 30 seconds
 - [ ] 🔧 Test all three cases end-to-end; Cedar opt-out persisted locally (outbox won't enforce it)
@@ -59,13 +59,13 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md
 - [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
 - [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed
-- [ ] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
+- [x] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
 - [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
 - [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown
 
 ## Text briefing + scale (only if core is solid)
 - [ ] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?")
-- [ ] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
+- [x] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
 - [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions)
 - [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
 - [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy

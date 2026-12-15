@@ -1,0 +1,198 @@
+{
+  "_about": "Stand-in decision objects (CONTRACT.md shape) so the dashboard runs before the service layer exists. Quotes are copied exactly from the starter pack's prospect_notes.jsonl and alex_timeline.jsonl; routing follows EDGE_CASES.md. Drafts are hand-written placeholders until backend draft generation lands. Extra fields beyond CONTRACT.md: evidence[].at / from_role / public_source (clock filtering and display), visible_from (hide until the scenario clock reaches it), outreach (where an approved draft goes) and draft (subject/body).",
+  "decisions": [
+    {
+      "relationship_id": "BX01",
+      "type": "business",
+      "name": "Juniper Co-op",
+      "subtitle": "Grocery co-op · San Marcos · warm intro from a board member",
+      "stage": "curious",
+      "routing": "ready_for_review",
+      "decision_reason": "Asked for a one-page sponsorship overview by Friday, after a board member's introduction.",
+      "evidence": [
+        {"quote": "Thanks for the intro! Could you send a one-page sponsorship overview by Friday? Our committee meets next week.", "date": "2026-12-14", "at": "2026-12-14T09:40:00-06:00", "source_id": "PN14", "from_role": "Community programs manager", "public_source": "PS008"},
+        {"quote": "Introducing you to the community programs manager at Juniper Co-op in San Marcos. Their round-up program supported an LGBTQIA+ youth center this year, and they're curious about GREATER's pilot.", "date": "2026-12-10", "at": "2026-12-10T10:30:00-06:00", "source_id": "PN10", "from_role": "QWELL board member", "public_source": "PS008"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "no_record", "program_updates": "no_record", "volunteer_asks": "no_record", "event_invites": "no_record"},
+      "next_action": "Send the one-page sponsorship overview",
+      "owner": "Executive Director",
+      "due_date": "2026-12-18",
+      "draft_eligible": true,
+      "approval_status": "draft",
+      "visible_from": "2026-12-14T09:40:00-06:00",
+      "outreach": {"to": "hello@juniper-co-op.example", "channel": "email", "purpose": "direct_reply", "related_id": "PN14"},
+      "draft": {
+        "subject": "Sponsorship overview for your committee",
+        "body": "Hi, thanks for the introduction, and for the round-up program's support of an LGBTQIA+ youth center this year.\n\nHere is our one-page sponsorship overview ahead of your committee meeting. [Attach the overview before approving. Confirm it exists.] Happy to walk through it together this week if that's useful.\n\nWarmly,\nQWELL Community Foundation\n\nYou're getting this because we were introduced. Reply STOP and we won't contact you again.",
+        "checks": ["Attachment is a placeholder: confirm the overview exists before approving", "No numbers, names or tax ID that aren't in the evidence"]
+      },
+      "audit_history": [
+        {"at": "2026-12-14T09:41:00-06:00", "event": "routed", "by": "system", "detail": "Reply asks for material with a deadline"},
+        {"at": "2026-12-14T09:41:00-06:00", "event": "drafted", "by": "system", "detail": "Sample draft (fixture)"}
+      ]
+    },
+    {
+      "relationship_id": "BX02",
+      "type": "business",
+      "name": "Blue Lantern",
+      "subtitle": "Coffee shop and event space · Round Rock",
+      "stage": "terms",
+      "routing": "needs_judgment",
+      "decision_reason": "Asked whether $500 buys exclusive naming rights. Sponsorship terms are a person's call, and $500 is below every sponsor tier.",
+      "evidence": [
+        {"quote": "Quick question before we go further: does $500 buy exclusive naming rights? Something like 'GREATER Round Rock, presented by Blue Lantern.'", "date": "2026-12-11", "at": "2026-12-11T16:50:00-06:00", "source_id": "PN12", "from_role": "Owner", "public_source": "PS009"},
+        {"quote": "Met the owner of Blue Lantern, a coffee shop in Round Rock, at a small-business mixer. Friendly, hosts community events in the back room. Said they'd email us about sponsoring.", "date": "2026-12-07", "at": "2026-12-07T15:30:00-06:00", "source_id": "PN06", "from_role": "QWELL volunteer", "public_source": "PS009"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "no_record", "program_updates": "no_record", "volunteer_asks": "no_record", "event_invites": "no_record"},
+      "next_action": "Decide how to answer the naming-rights question",
+      "owner": "Executive Director",
+      "due_date": null,
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-11T16:50:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-11T16:51:00-06:00", "event": "routed", "by": "system", "detail": "Terms and money go to a person. No draft generated."}
+      ]
+    },
+    {
+      "relationship_id": "B0018",
+      "type": "business",
+      "name": "Petal Health Collective",
+      "subtitle": "Therapy practice · Travis Heights",
+      "stage": "curious",
+      "routing": "needs_judgment",
+      "decision_reason": "Asked whether patient information could reach QWELL or them through the app. A privacy answer for a care provider needs a person.",
+      "evidence": [
+        {"quote": "We're a therapy practice. If we offer a reward, is there any way patient information ends up with you or with us through the app? We need to be careful.", "date": "2026-12-10", "at": "2026-12-10T12:00:00-06:00", "source_id": "PN11", "from_role": "Practice manager", "public_source": null}
+      ],
+      "contact_permissions": {"fundraising_appeals": "no_record", "program_updates": "no_record", "volunteer_asks": "no_record", "event_invites": "no_record"},
+      "next_action": "Answer the patient-privacy question",
+      "owner": "Executive Director",
+      "due_date": null,
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-10T12:00:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-10T12:01:00-06:00", "event": "routed", "by": "system", "detail": "Privacy question from a care provider. No draft generated."}
+      ]
+    },
+    {
+      "relationship_id": "B0034",
+      "type": "business",
+      "name": "Birch Coffee Co.",
+      "subtitle": "Windsor Park · closed for a family holiday",
+      "stage": "introduced",
+      "routing": "scheduled_later",
+      "decision_reason": "Automatic reply: closed until January 4. This is not an opt-out.",
+      "evidence": [
+        {"quote": "Thanks for your note. We're closed for a family holiday and back on January 4. We'll reply then.", "date": "2026-12-04", "at": "2026-12-04T09:02:00-06:00", "source_id": "PN05", "from_role": "Automatic reply", "public_source": "PS031"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "no_record", "program_updates": "no_record", "volunteer_asks": "no_record", "event_invites": "no_record"},
+      "next_action": "Look for their reply after they reopen",
+      "owner": "Executive Director",
+      "due_date": "2027-01-04",
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-04T09:02:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-04T09:03:00-06:00", "event": "routed", "by": "system", "detail": "Out of office until Jan 4"}
+      ]
+    },
+    {
+      "relationship_id": "B0155",
+      "type": "business",
+      "name": "Fig Florist",
+      "subtitle": "Plant shop · Montopolis",
+      "stage": "curious",
+      "routing": "scheduled_later",
+      "decision_reason": "Asked to hear back in March. Busy season, not a no.",
+      "evidence": [
+        {"quote": "Not right now, December is our busiest month. Maybe after Valentine's Day? Check back in March.", "date": "2026-12-11", "at": "2026-12-11T18:05:00-06:00", "source_id": "PN13", "from_role": "Owner", "public_source": "PS028"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "no_record", "program_updates": "no_record", "volunteer_asks": "no_record", "event_invites": "no_record"},
+      "next_action": "Check back in March",
+      "owner": "Executive Director",
+      "due_date": "2027-03-01",
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-11T18:05:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-11T18:06:00-06:00", "event": "routed", "by": "system", "detail": "Follow-up date set for March"}
+      ]
+    },
+    {
+      "relationship_id": "BX03",
+      "type": "business",
+      "name": "Cedar Studio",
+      "subtitle": "Print and design studio · East Austin",
+      "stage": "suppressed",
+      "routing": "suppressed",
+      "decision_reason": "Asked QWELL to stop contacting them. The system recorded the opt-out itself, because the do-not-contact list was exported before they asked.",
+      "evidence": [
+        {"quote": "Please stop contacting us. We're not interested, and we'd rather not get follow-ups.", "date": "2026-12-08", "at": "2026-12-08T08:45:00-06:00", "source_id": "PN07", "from_role": "Studio director", "public_source": "PS010"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "opted_out", "program_updates": "opted_out", "volunteer_asks": "opted_out", "event_invites": "opted_out"},
+      "next_action": null,
+      "owner": null,
+      "due_date": null,
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-08T08:45:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-08T08:46:00-06:00", "event": "suppressed", "by": "system", "detail": "Opt-out recorded for every purpose. No message generated."}
+      ]
+    },
+    {
+      "relationship_id": "B0076",
+      "type": "business",
+      "name": "Nopal & Bloom",
+      "subtitle": "Mueller · on the do-not-contact list",
+      "stage": "suppressed",
+      "routing": "suppressed",
+      "decision_reason": "On the do-not-contact list. A volunteer suggested trying again after seeing a Pride flag; the list wins.",
+      "evidence": [
+        {"quote": "Walked past Nopal & Bloom. They have a new Pride flag in the window and a flyer for their ramen night. Worth reaching out again?", "date": "2026-12-02", "at": "2026-12-02T11:15:00-06:00", "source_id": "PN04", "from_role": "QWELL volunteer", "public_source": "PS001"}
+      ],
+      "contact_permissions": {"fundraising_appeals": "opted_out", "program_updates": "opted_out", "volunteer_asks": "opted_out", "event_invites": "opted_out"},
+      "next_action": null,
+      "owner": null,
+      "due_date": null,
+      "draft_eligible": false,
+      "approval_status": "none",
+      "visible_from": "2026-12-02T11:15:00-06:00",
+      "audit_history": [
+        {"at": "2026-12-02T11:16:00-06:00", "event": "suppressed", "by": "system", "detail": "Do-not-contact list overrides the retry suggestion. No message generated."}
+      ]
+    },
+    {
+      "relationship_id": "P-ALEX",
+      "type": "person",
+      "name": "Alex Reyes",
+      "subtitle": "Monthly donor and volunteer · they/them",
+      "stage": "stewarding",
+      "routing": "ready_for_review",
+      "decision_reason": "Program update with no fundraising ask, because Alex paused appeals on Dec 8 and still wants updates.",
+      "evidence": [
+        {"quote": "Could you pause the fundraising emails for me for now? I'm still giving monthly, and I'll reach out if I can do more. I'd still really like to get the program updates and the newsletter, though.", "date": "2026-12-08", "at": "2026-12-08T07:50:00-06:00", "source_id": "AX-14", "from_role": "Alex", "public_source": null},
+        {"quote": "I can't do more than my monthly gift right now, but once things settle at the new job I might be able to give more at the end of the year.", "date": "2026-12-03", "at": "2026-12-03T19:05:00-06:00", "source_id": "AX-12", "from_role": "Alex", "public_source": null}
+      ],
+      "contact_permissions": {"fundraising_appeals": "paused", "program_updates": "opted_in", "volunteer_asks": "opted_in", "event_invites": "no_record"},
+      "next_action": "Approve the program update",
+      "owner": "Executive Director",
+      "due_date": null,
+      "draft_eligible": true,
+      "approval_status": "draft",
+      "visible_from": "2026-12-08T07:50:00-06:00",
+      "outreach": {"to": "alex.reyes@example.net", "channel": "email", "purpose": "program_updates", "related_id": null},
+      "draft": {
+        "subject": "A quick update from QWELL",
+        "body": "Hi Alex,\n\nA short program update, with no ask in it. The December newsletter you proofread goes out in mid-December, and your catch on the volunteer-day date made it in. Thank you.\n\nWe'll keep sending program updates and the newsletter. Fundraising emails stay paused, as you asked on December 8.\n\nQWELL Community Foundation\n\nYou're getting this because you asked for program updates. Reply STOP to unsubscribe, or tell us which emails you'd like.",
+        "checks": ["No fundraising ask: appeals are paused", "Facts come from Alex's timeline (AX-07, AX-14)"]
+      },
+      "audit_history": [
+        {"at": "2026-12-08T12:30:00-06:00", "event": "routed", "by": "system", "detail": "Appeals paused, program updates allowed"},
+        {"at": "2026-12-08T12:31:00-06:00", "event": "drafted", "by": "system", "detail": "Sample draft (fixture)"}
+      ]
+    }
+  ]
+}
