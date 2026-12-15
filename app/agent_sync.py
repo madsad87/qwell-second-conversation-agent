@@ -63,6 +63,9 @@ def reconcile(decision: dict, routed: dict | None) -> dict:
             due_date=routed.get("due_date"),
             draft_eligible=False,
         )
+        if STRICTNESS.get(theirs, 2) >= 2:  # suppressed or needs judgment: no message exists
+            decision.pop("draft", None)
+            decision.pop("outreach", None)
     elif not routed.get("draft_eligible"):
         decision["draft_eligible"] = False
     return decision

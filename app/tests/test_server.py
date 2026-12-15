@@ -28,7 +28,8 @@ JUNIPER_CLEAN = {
             "QWELL Community Foundation\n\nReply STOP and we won't contact you again.",
 }
 # The real synthetic prospect notes, as the agent layer's own tests use them.
-PACK_NOTES = json.loads((APP_DIR.parent / "backend" / "tests" / "fixtures" / "notes.json").read_text(encoding="utf-8"))
+_NOTES_FILE = APP_DIR.parent / "backend" / "tests" / "fixtures" / "notes.json"
+PACK_NOTES = json.loads(_NOTES_FILE.read_text(encoding="utf-8")) if _NOTES_FILE.is_file() else None
 
 
 class FakeMock:
@@ -38,8 +39,9 @@ class FakeMock:
         self.now = EVENT_DAY
         self.prefs: dict[str, dict] = {}  # email -> entity
         self.outbox_posts: list[dict] = []
-        self.notes: list[dict] | None = [dict(n) for n in PACK_NOTES]  # None = endpoint down
+        self.notes: list[dict] | None = [dict(n) for n in PACK_NOTES or []]  # None = endpoint down
         self.calls: list[tuple[str, str]] = []
+        self.clock_down = False
         self.lock = threading.Lock()
         fake = self
 
@@ -64,6 +66,8 @@ class FakeMock:
                 with fake.lock:
                     fake.calls.append(("GET", self.path))
                 if parts.path == "/clock":
+                    if fake.clock_down:
+                        return self._json(503, {"error": "down"})
                     return self._json(200, {"now": fake.now})
                 if parts.path == "/contact-preferences":
                     q = urllib.parse.parse_qs(parts.query)
@@ -128,6 +132,7 @@ class FakeMock:
         }
 
 
+@unittest.skipIf(PACK_NOTES is None, "backend/tests/fixtures/notes.json not found")
 class DashboardTest(unittest.TestCase):
     def setUp(self):
         self.mock = FakeMock()
@@ -280,6 +285,8 @@ class DashboardTest(unittest.TestCase):
         d = self.decisions()["BX01"]
         self.assertEqual(d["routing"], "suppressed")
         self.assertFalse(d["draft_eligible"])
+        self.assertNotIn("draft", d)  # suppressed = no message generated
+        self.assertNotIn("outreach", d)
         status, body = self.request("POST", "/api/decisions/BX01/approve", JUNIPER_CLEAN)
         self.assertEqual(status, 409, body)
         self.assertEqual(self.outbox_count(), 0)
@@ -290,8 +297,17 @@ class DashboardTest(unittest.TestCase):
         self.assertFalse(payload["agent_checked"])
         self.assertFalse({d["relationship_id"]: d for d in payload["decisions"]}["BX01"]["draft_eligible"])
         status, body = self.request("POST", "/api/decisions/BX01/approve", JUNIPER_CLEAN)
-        self.assertEqual(status, 409, body)
+        self.assertEqual(status, 503, body)
+        self.assertEqual(body["error"], "recheck_unavailable")
         self.assertEqual(self.outbox_count(), 0)
+
+    def test_decisions_without_clock_are_not_approvable(self):
+        self.mock.clock_down = True
+        status, payload = self.request("GET", "/api/decisions")
+        self.assertFalse(payload["mock_api_reachable"])
+        for d in payload["decisions"]:
+            if d.get("business"):
+                self.assertFalse(d["draft_eligible"], d["relationship_id"])
 
     def test_approve_juniper_is_idempotent(self):
         status, body = self.request("POST", "/api/decisions/BX01/approve", JUNIPER_CLEAN)

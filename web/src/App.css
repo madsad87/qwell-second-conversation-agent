@@ -184,3 +184,17 @@
   margin: 6px 0;
   padding-left: 18px;
 }
+
+.view-switch { display: flex; gap: 8px; margin: 0 0 16px; }
+.chip { border: 1px solid var(--track); background: var(--white); border-radius: 999px; padding: 4px 12px; font: inherit; font-size: 13px; cursor: pointer; color: inherit; }
+.chip.is-on { background: var(--ink); color: var(--white); border-color: transparent; }
+.chip.is-on .faint { color: inherit; opacity: 0.7; }
+.all-rel-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin: 12px 0; }
+.all-rel-filters { display: flex; flex-wrap: wrap; gap: 6px; }
+.all-rel-search { padding: 6px 10px; border: 1px solid var(--track); border-radius: 8px; font: inherit; min-width: 240px; }
+.all-rel-scroll { overflow-x: auto; }
+.all-rel-table { width: 100%; border-collapse: collapse; }
+.all-rel-table th { text-align: left; font-size: 12px; font-weight: 600; padding: 8px; border-bottom: 1px solid var(--track); }
+.all-rel-table td { vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--track); }
+.all-rel-row { cursor: pointer; }
+.all-rel-row:hover { background: rgba(0, 0, 0, 0.03); }

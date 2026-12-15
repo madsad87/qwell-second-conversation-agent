@@ -228,6 +228,8 @@ class App:
             notes = self.prospect_notes()
             decisions = [self.check_with_agent(d, notes, now) for d in decisions]
             agent_checked = notes is not None and self.agent is not None
+        else:  # no clock means no re-check: nothing stays approvable (fail closed)
+            decisions = [self.check_with_agent(d, None, "") for d in decisions]
         return 200, {
             "source": "fixture",
             "as_of": now,
@@ -260,6 +262,9 @@ class App:
                          "message": "Already approved. Nothing new was recorded."}
         # Recompute routing from fresh notes right before approval (EDGE_CASES.md).
         base = self.check_with_agent(copy.deepcopy(base), self.prospect_notes(), now)
+        if (base.get("agent_check") or {}).get("unavailable"):
+            return 503, {"error": "recheck_unavailable",
+                         "message": "Couldn't re-check this relationship just now, so nothing was recorded. Try again."}
         if base.get("routing") != "ready_for_review" or not base.get("draft_eligible"):
             return 409, {"refused": True, "reason": "not_draft_eligible",
                          "message": "This relationship has no draft to approve. A person decides first."}
