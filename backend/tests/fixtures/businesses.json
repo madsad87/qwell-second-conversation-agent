@@ -1,0 +1,90 @@
+{
+  "B0011": {
+    "business_id": "B0011",
+    "name": "Wisteria & Bloom",
+    "public_email": "hello@wisteria-and-bloom.example",
+    "city": null,
+    "partner_status": "contacted",
+    "on_dnc_list": false
+  },
+  "B0018": {
+    "business_id": "B0018",
+    "name": "Petal Health Collective",
+    "public_email": "hello@petal-health-collective.example",
+    "city": null,
+    "partner_status": "contacted",
+    "on_dnc_list": false
+  },
+  "B0034": {
+    "business_id": "B0034",
+    "name": "Birch Coffee Co.",
+    "public_email": "hello@birch-coffee-co.example",
+    "city": null,
+    "partner_status": "contacted",
+    "on_dnc_list": false
+  },
+  "B0044": {
+    "business_id": "B0044",
+    "name": "Lantern & Stem",
+    "public_email": "hello@lantern-and-stem.example",
+    "city": null,
+    "partner_status": "in_conversation",
+    "on_dnc_list": false
+  },
+  "B0076": {
+    "business_id": "B0076",
+    "name": "Nopal & Bloom",
+    "public_email": "hello@nopal-and-bloom.example",
+    "city": null,
+    "partner_status": "declined",
+    "on_dnc_list": true
+  },
+  "B0097": {
+    "business_id": "B0097",
+    "name": "Hibiscus Dance Co.",
+    "public_email": "hello@hibiscus-dance-co.example",
+    "city": null,
+    "partner_status": "in_conversation",
+    "on_dnc_list": false
+  },
+  "B0098": {
+    "business_id": "B0098",
+    "name": "The Tidepool Goods",
+    "public_email": "hello@the-tidepool-goods.example",
+    "city": null,
+    "partner_status": "in_conversation",
+    "on_dnc_list": false
+  },
+  "B0155": {
+    "business_id": "B0155",
+    "name": "Fig Florist",
+    "public_email": "hello@fig-florist.example",
+    "city": null,
+    "partner_status": "contacted",
+    "on_dnc_list": false
+  },
+  "BX01": {
+    "business_id": "BX01",
+    "name": "Juniper Co-op",
+    "public_email": "hello@juniper-co-op.example",
+    "city": "San Marcos",
+    "partner_status": "in_conversation",
+    "on_dnc_list": false
+  },
+  "BX02": {
+    "business_id": "BX02",
+    "name": "Blue Lantern",
+    "public_email": "hello@blue-lantern-rr.example",
+    "city": "Round Rock",
+    "partner_status": "in_conversation",
+    "on_dnc_list": false
+  },
+  "BX03": {
+    "business_id": "BX03",
+    "name": "Cedar Studio",
+    "public_email": "hello@cedar-studio-atx.example",
+    "city": "Austin",
+    "partner_status": "declined",
+    "on_dnc_list": false
+  }
+}

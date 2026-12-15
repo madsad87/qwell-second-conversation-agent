@@ -8,3 +8,7 @@ __pycache__/
 .DS_Store
 app/.state/
 web/dist/
+*.sqlite3
+*.db
+.venv/
+backend/.venv/
