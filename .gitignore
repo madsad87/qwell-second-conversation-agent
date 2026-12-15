@@ -6,6 +6,8 @@ node_modules/
 __pycache__/
 *.pyc
 .DS_Store
+app/.state/
+web/dist/
 *.sqlite3
 *.db
 .venv/
