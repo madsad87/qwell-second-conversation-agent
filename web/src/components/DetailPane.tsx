@@ -168,7 +168,7 @@ function ActionBlock({ d }: { d: Decision }) {
           <div>
             <p className="t-label">
               Comes back {d.due_date ? dayDate(d.due_date) : "later"}
-              {d.due_date && clock ? ` Â· ${dueWords(d.due_date, clock.now)}` : ""}
+              {d.due_date && clock ? ` · ${dueWords(d.due_date, clock.now)}` : ""}
             </p>
             <p className="t-small">Not now, and not a no. Nothing is sent until then.</p>
           </div>
@@ -207,11 +207,11 @@ function EvidenceItem({ ev }: { ev: Evidence }) {
   const [source, setSource] = useState<string | null>(null);
   const load = async () => {
     if (!ev.public_source) return;
-    setSource("Loadingâ€¦");
+    setSource("Loading…");
     const r = await api.publicSource(ev.public_source);
     setSource(
       r.ok
-        ? [r.data.title, r.data.published && shortDate(r.data.published), r.data.source_type].filter(Boolean).join(" Â· ")
+        ? [r.data.title, r.data.published && shortDate(r.data.published), r.data.source_type].filter(Boolean).join(" · ")
         : "Couldn't load this source.",
     );
   };
@@ -219,7 +219,7 @@ function EvidenceItem({ ev }: { ev: Evidence }) {
     <Quote ev={ev}>
       {ev.public_source && (
         <>
-          {" Â· "}
+          {" · "}
           {source ? (
             <span>
               {ev.public_source}: {source}
@@ -248,7 +248,7 @@ function NextSteps({ d }: { d: Decision }) {
         </div>
         <div>
           <dt>Owner</dt>
-          <dd>{d.owner ?? "â€”"}</dd>
+          <dd>{d.owner ?? "—"}</dd>
         </div>
         <div>
           <dt>Due</dt>

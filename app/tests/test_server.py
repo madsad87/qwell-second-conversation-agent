@@ -97,6 +97,8 @@ class FakeMock:
                     return self._json(200, {"ok": True})
                 if parts.path == "/clock/reset":
                     return self._json(200, {"now": fake.now})
+                if parts.path == "/reset":  # the agent service's reset, when used as a backend
+                    return self._json(200, {"ok": True})
                 return self._json(404, {"error": "not_found"})
 
         self.httpd = ThreadingHTTPServer(("127.0.0.1", 0), Handler)
@@ -218,6 +220,21 @@ class DashboardTest(unittest.TestCase):
         self.assertEqual(status, 409, body)
         self.assertIn("claims_attachment_that_does_not_exist", body["problems"])
         self.assertEqual(self.outbox_count(), 0)
+
+    def test_reset_also_resets_the_agent_backend(self):
+        httpd = server.build_server(0, self.mock.url, self.mock.url, state_path=Path(self.tmp) / "b.json")
+        t = threading.Thread(target=httpd.serve_forever, daemon=True)
+        t.start()
+        try:
+            conn = http.client.HTTPConnection("127.0.0.1", httpd.server_address[1], timeout=10)
+            conn.request("POST", "/api/reset", body=b"{}", headers={"Content-Type": "application/json"})
+            payload = json.loads(conn.getresponse().read())
+            conn.close()
+        finally:
+            httpd.shutdown()
+            httpd.server_close()
+        self.assertTrue(payload["backend_reset"])
+        self.assertIn(("POST", "/reset"), self.mock.calls)
 
     # -- agent sync ----------------------------------------------------------
     def test_agent_agrees_with_every_business_on_event_day(self):

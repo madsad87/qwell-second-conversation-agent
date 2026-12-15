@@ -325,7 +325,10 @@ class App:
         self.store.reset()
         outbox = self.mock.request("POST", "/outbox/reset", {})
         clock = self.mock.request("POST", "/clock/reset", {})
-        return 200, {"ok": True, "outbox_reset": outbox[0] == 200, "clock_reset": clock[0] == 200}
+        result = {"ok": True, "outbox_reset": outbox[0] == 200, "clock_reset": clock[0] == 200}
+        if self.backend:  # the agent keeps its own drafts, approvals and opt-outs
+            result["backend_reset"] = self.backend.request("POST", "/reset", {})[0] == 200
+        return 200, result
 
     def chat(self, body: dict):
         if self.backend:
