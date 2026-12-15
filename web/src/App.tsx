@@ -7,10 +7,12 @@ import { Overview } from "./components/Overview";
 import { QueueList } from "./components/QueueList";
 import { DetailPane } from "./components/DetailPane";
 import { ChatDrawer } from "./components/ChatDrawer";
+import { AllRelationships } from "./components/AllRelationships";
 import { EmptyState, OfflineState, LoadingState } from "./components/States";
 
 export function App() {
-  const { loading, payload, decisions, selectedId, find, toastMessage } = useDashboard();
+  const { loading, payload, decisions, selectedId, find, select, toastMessage } = useDashboard();
+  const [view, setView] = useState<"today" | "all">("today");
   const [chatOpen, setChatOpen] = useState(false);
   const [tab, setTab] = useState<Routing>("ready_for_review");
   const selectedRouting = selectedId ? find(selectedId)?.routing : undefined;
@@ -31,6 +33,15 @@ export function App() {
   if (loading) body = <LoadingState />;
   else if (offline) body = <OfflineState detail={payload?.error} />;
   else if (!decisions.length) body = <EmptyState />;
+  else if (view === "all")
+    body = (
+      <AllRelationships
+        onOpen={(id) => {
+          select(id);
+          setView("today");
+        }}
+      />
+    );
   else
     body = (
       <div className={`workspace ${selectedId ? "has-selection" : ""}`}>
@@ -51,6 +62,16 @@ export function App() {
       </a>
       <TopBar chatOpen={chatOpen} onToggleChat={() => setChatOpen((o) => !o)} chatToggleRef={chatToggle} />
       <main id="main" tabIndex={-1} className="app-main">
+        {!loading && !offline && decisions.length > 0 && (
+          <div className="view-switch" role="group" aria-label="View">
+            <button type="button" className={`chip ${view === "today" ? "is-on" : ""}`} aria-pressed={view === "today"} onClick={() => setView("today")}>
+              Today
+            </button>
+            <button type="button" className={`chip ${view === "all" ? "is-on" : ""}`} aria-pressed={view === "all"} onClick={() => setView("all")}>
+              All relationships
+            </button>
+          </div>
+        )}
         {body}
       </main>
       <ChatDrawer open={chatOpen} onClose={closeChat} />

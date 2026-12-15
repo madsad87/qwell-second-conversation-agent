@@ -322,7 +322,7 @@ function AgentCheckLine({ d }: { d: Decision }) {
   } else if (c.agrees) {
     text = "Re-checked just now against the latest notes with the agent's rules: same result.";
   } else {
-    const theirs = c.routing ? ROUTING[c.routing].label : "a different state";
+    const theirs = c.routing ? ROUTING[c.routing]?.label ?? c.routing : "a different state";
     text = `The agent's rules say "${theirs}" (${c.decision_reason ?? "no reason given"}). The stricter of the two is shown.`;
   }
   return (
