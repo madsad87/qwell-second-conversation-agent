@@ -102,6 +102,18 @@ class StopgapData:
     def outbox_record(self, rid):
         return self.s["outbox"].get(rid)
 
+    def count_records(self):
+        return {k: len(self.s[k]) for k in ("drafts", "approvals", "tasks", "opt_outs", "audit", "decisions")}
+
+    # --- pause flag, kept in the state file so it survives a restart; reset_state clears it
+    def get_paused(self):
+        return bool(self.s.get("paused"))
+
+    def set_paused(self, value):
+        with self.lock:
+            self.s["paused"] = bool(value)
+            self._save()
+
     # --- idempotent writes
     def record_opt_out(self, bid, source_id, quote, noted_at, by):
         with self.lock:
