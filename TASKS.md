@@ -42,16 +42,16 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Minimum demo (6:20–6:55)
 - [x] 📚 Juniper / Blue Lantern / Cedar notes pulled; exact evidence quotes ready (in mockups)
 - [ ] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data
-- [ ] 🧠 Routing rules in code: Ready for review / Needs your judgment / Scheduled for later / Suppressed (terms→human, opt-out→suppress, sponsor-tier check, absence/check-back→scheduled)
-- [ ] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar
+- [x] 🧠 Routing rules in code: Ready for review / Needs your judgment / Scheduled for later / Suppressed (terms→human, opt-out→suppress, sponsor-tier check, absence/check-back→scheduled) — `backend/qwell_agent/routing.py` (PR #2)
+- [x] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar — `backend/qwell_agent/drafting.py` (PR #2)
 - [x] 🎨 Queue UI: four states + Completed automatically feed, cards with quoted evidence + source + date
 - [x] 🎨 Draft edit + approve flow → POST /outbox, shows `recorded_not_sent`
 - [ ] ✏️ Plain-language card copy a non-technical staffer understands at a glance; no jargon/scores
 - [ ] ✏️ Tone QA (Vanessa): every draft sounds like a person, not a fundraising robot; scorecard readable in 30 seconds
-- [ ] 🔧 Test all three cases end-to-end; Cedar opt-out persisted locally (outbox won't enforce it)
-- [ ] 🧠 Permissions checked before drafting AND again before approval; prospect notes filtered by scenario clock
-- [ ] 🔧 Reprocess same dataset: zero duplicate messages/gifts/approvals/tasks (idempotency)
-- [ ] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18)
+- [x] 🔧 Test all three cases end-to-end; Cedar opt-out persisted locally (outbox won't enforce it) — `backend/tests` + dashboard walkthrough
+- [x] 🧠 Permissions checked before drafting AND again before approval; prospect notes filtered by scenario clock — `guardrails.py` / `pipeline.py`, and the dashboard approve route re-checks too
+- [x] 🔧 Reprocess same dataset: zero duplicate messages/gifts/approvals/tasks (idempotency) — `test_reprocessing_*`, `test_approve_records_in_outbox_once`
+- [x] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18) — `test_every_decision_has_contract_fields`, `test_juniper_ready_with_draft_due_friday`
 
 ## Alex second act (6:55–7:30)
 - [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack
@@ -64,7 +64,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown
 
 ## Text briefing + scale (only if core is solid)
-- [ ] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?")
+- [x] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?") — `POST /api/chat` in `app/server.py` (PR #1)
 - [x] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
 - [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions)
 - [ ] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md
@@ -83,7 +83,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## If you finish your section early
 - 📚 Extra traps from the 14 prospect notes (reward-redemption privacy ask, do-not-contact retry suggestion, therapy-practice data question) as bonus cards
-- 🎨 Empty states, loading states, reset button for demo reruns
+- 🎨 Empty states, loading states, reset button for demo reruns — ✅ done (PR #1)
 - ✏️ One-slide "production path": real email, CRM export, Gateway observability, MCP access for external assistants
 - 🧠 Cost guardrails: Haiku runtime test, per-run token/cost display, monthly estimate at stated volume
 - 🔧 Fresh-clone test: can a volunteer run it from the README alone?
