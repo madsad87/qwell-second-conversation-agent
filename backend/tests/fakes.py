@@ -69,11 +69,11 @@ class FakeData:
     def append_audit(self, rid, event, by, detail=None, dedupe_key=None):
         self.audit.setdefault(dedupe_key or f"{rid}|{event}|{detail}", {"rid": rid, "event": event, "by": by, "detail": detail})
 
-    def post_outbox(self, draft_id):
+    def post_outbox(self, draft_id, purpose="direct_reply"):
         d = self.drafts[draft_id]
         if any(o["draft_id"] == draft_id for o in self.outbox):  # same draft never recorded twice
             return {"status": "recorded_not_sent", "outbox_id": "dup", "warnings": []}
-        self.outbox.append({"draft_id": draft_id, "to": d["to"]})
+        self.outbox.append({"draft_id": draft_id, "to": d["to"], "purpose": purpose})
         oid = f"OB-{len(self.outbox):04d}"
         self.records[d["relationship_id"]] = {"id": oid, "status": "recorded_not_sent", "warnings": []}
         d["status"] = "approved"

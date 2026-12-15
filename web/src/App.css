@@ -198,7 +198,10 @@
 .all-rel-table td { vertical-align: top; padding: 10px 8px; border-bottom: 1px solid var(--track); }
 .all-rel-row { cursor: pointer; }
 .all-rel-row:hover { background: rgba(0, 0, 0, 0.03); }
-
 .digest { margin: 12px 0; }
 .digest summary { cursor: pointer; }
 .digest-body p { margin: 6px 0; font-size: 16px; line-height: 24px; }
+.ops { margin: 12px 0 4px; }
+.ops-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.ops-buttons .btn { text-decoration: none; }
+.ops-paused { color: var(--suppressed); background: var(--suppressed-bg); padding: 6px 10px; border-radius: 8px; margin: 6px 0; }

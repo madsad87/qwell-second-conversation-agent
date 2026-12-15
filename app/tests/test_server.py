@@ -42,6 +42,7 @@ class FakeMock:
         self.notes: list[dict] | None = [dict(n) for n in PACK_NOTES or []]  # None = endpoint down
         self.calls: list[tuple[str, str]] = []
         self.clock_down = False
+        self.paused = False
         self.lock = threading.Lock()
         fake = self
 
@@ -78,6 +79,8 @@ class FakeMock:
                     return self._json(200, {"as_of": fake.now, "entities": [entity]})
                 if parts.path == "/outbox":
                     return self._json(200, {"items": list(fake.outbox_posts)})
+                if parts.path == "/health":  # the agent service's health, when this fake also plays the backend
+                    return self._json(200, {"ok": True, "paused": fake.paused})
                 if parts.path == "/decisions":  # the agent service, when this fake also plays the backend
                     return self._json(200, {"source": "agent", "decisions": [
                         {"relationship_id": "BX01", "name": "Juniper Co-op", "routing": "ready_for_review"}]})
@@ -250,6 +253,9 @@ class DashboardTest(unittest.TestCase):
             status, body = call("POST", "/api/decisions/P-ALEX/approve", {})
             self.assertEqual(status, 201, body)
             self.assertNotIn(("POST", "/decisions/P-ALEX/approve"), self.mock.calls)
+            self.mock.paused = True  # the agent's pause also covers Alex
+            status, body = call("POST", "/api/decisions/P-ALEX/approve", {})
+            self.assertEqual((status, body.get("reason")), (409, "paused"), body)
         finally:
             httpd.shutdown()
             httpd.server_close()

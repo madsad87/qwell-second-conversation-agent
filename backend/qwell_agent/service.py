@@ -18,6 +18,7 @@ from collections import Counter
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from . import chat as chat_mod
+from . import people
 from .drafting import make_drafter
 from .pipeline import approve_draft, process_business
 from .routing import notes_as_of, route_business
@@ -50,7 +51,12 @@ class Service:
             for bid in sorted({n["business_id"] for n in visible}):
                 process_business(self.data, bid, self.drafter)
                 out.append(self._present(bid, visible))
-            return {"source": "agent", "as_of": clock, "mock_api_reachable": True, "decisions": out}
+            if people.supported(self.data):  # Alex (P-ALEX) needs the data layer's gifts, preferences and story
+                out.extend(people.present_all(self.data, clock))
+            payload = {"source": "agent", "as_of": clock, "mock_api_reachable": True, "decisions": out}
+            if hasattr(self.data, "get_operational_metrics"):
+                payload["metrics"] = self.data.get_operational_metrics(clock)
+            return payload
 
     def _present(self, bid, visible_notes, decision=None):
         d = dict(decision or self.data.get_relationship(bid))
@@ -74,6 +80,8 @@ class Service:
         with self.lock:
             if self.is_paused():
                 return 409, dict(PAUSED)
+            if rid in people.PEOPLE and people.supported(self.data):
+                return people.approve(self.data, rid, body)
             draft = self.data.latest_draft(rid)
             if not draft:
                 return 409, {"refused": True, "reason": "not_draft_eligible",
@@ -154,6 +162,8 @@ class Service:
             decision = self.data.get_relationship(bid) or route_business(
                 self.data.get_business(bid), visible, clock, self.data.get_local_opt_out(bid))
             out.append(self._present(bid, visible, decision))
+        if people.supported(self.data):
+            out.extend(people.present_all(self.data, clock, write=False))
         return {"source": "agent", "as_of": clock, "mock_api_reachable": True, "paused": True, "decisions": out}
 
     # -- reprocess + export

@@ -20,8 +20,8 @@ A morning queue for QWELL's Executive Director, Clayton Gibson. The agent reads 
 Tests: `python -m unittest discover -s app/tests`, `python -m unittest discover -s backend/tests`, `python -m unittest discover -s tools/tests`, and `npm test` in `web/`.
 
 ## Pause / resume
-- **Pause:** stop the agent service and the dashboard (Ctrl+C in each window). Nothing runs on a schedule and nothing is sent, so stopping them stops everything. Drafts, approvals and opt-outs stay in `backend/state.json`.
-- **Resume:** start the same commands again. Reprocessing is idempotent: no duplicate drafts, approvals, tasks or opt-outs (tested).
+- **Pause:** press **Pause** in the dashboard (`POST /pause` on the agent service). While paused, nothing is processed or recorded, approvals are refused, and the pause survives a restart. Stopping both processes (Ctrl+C) also stops everything; nothing runs on a schedule and nothing is sent.
+- **Resume:** press **Resume** (`POST /resume`), or start the same commands again. Reprocessing is idempotent: **Run it again** (`POST /process`) reports what it created, and a second run creates nothing (tested).
 - **Owner:** QWELL's Executive Director approves every message. A backup owner is for QWELL to name.
 
 ## Without AI credits
@@ -68,7 +68,7 @@ Relevant replies · qualified conversations · suppressed duplicates · voluntee
 
 ## Export / handoff
 - Duplicates: `exports/duplicates.csv` (`platform, platform_id, file_line`, plus what it duplicates and which rule).
-- Relationships: `GET /decisions` on the agent service returns every decision object (CONTRACT.md shape) as JSON. A CSV/JSON `GET /export` is planned.
+- Relationships: **Export CSV / Export JSON** in the dashboard (`GET /export` on the agent service, `?format=csv` for CSV): one row per relationship with routing, reason, evidence sources, contact permissions, next action, owner and due date, all read from state.
 - Data checks: `DATA_CHECKS.md` lists what was verified against the starter pack, and `app/tests/test_data_accuracy.py` re-checks it.
 
 ## Demo
