@@ -42,6 +42,7 @@ class FakeMock:
         self.notes: list[dict] | None = [dict(n) for n in PACK_NOTES or []]  # None = endpoint down
         self.calls: list[tuple[str, str]] = []
         self.clock_down = False
+        self.paused = False
         self.lock = threading.Lock()
         fake = self
 
@@ -78,6 +79,8 @@ class FakeMock:
                     return self._json(200, {"as_of": fake.now, "entities": [entity]})
                 if parts.path == "/outbox":
                     return self._json(200, {"items": list(fake.outbox_posts)})
+                if parts.path == "/health":  # the agent service's health, when this fake also plays the backend
+                    return self._json(200, {"ok": True, "paused": fake.paused})
                 if parts.path == "/decisions":  # the agent service, when this fake also plays the backend
                     return self._json(200, {"source": "agent", "decisions": [
                         {"relationship_id": "BX01", "name": "Juniper Co-op", "routing": "ready_for_review"}]})
@@ -250,6 +253,9 @@ class DashboardTest(unittest.TestCase):
             status, body = call("POST", "/api/decisions/P-ALEX/approve", {})
             self.assertEqual(status, 201, body)
             self.assertNotIn(("POST", "/decisions/P-ALEX/approve"), self.mock.calls)
+            self.mock.paused = True  # the agent's pause also covers Alex
+            status, body = call("POST", "/api/decisions/P-ALEX/approve", {})
+            self.assertEqual((status, body.get("reason")), (409, "paused"), body)
         finally:
             httpd.shutdown()
             httpd.server_close()
@@ -498,6 +504,73 @@ class DashboardTest(unittest.TestCase):
                 self.assertNotIn(b"Guardrails", raw)
                 self.assertNotIn(b"relationship_id", raw)
                 self.assertIn(status, (200, 400, 404))
+
+
+class AgentOperationsProxyTest(unittest.TestCase):
+    """/api/process, /api/export, /api/pause, /api/resume forwarded to the real agent service (on fake data)."""
+
+    def setUp(self):
+        backend_dir = APP_DIR.parent / "backend"
+        for p in (str(backend_dir), str(backend_dir / "tests")):
+            if p not in sys.path:
+                sys.path.insert(0, p)
+        from fakes import FakeData
+        from qwell_agent.drafting import TemplateDrafter
+        from qwell_agent.service import Service, make_handler
+
+        self.mock = FakeMock()
+        self.mock.start()
+        self.agent = ThreadingHTTPServer(("127.0.0.1", 0), make_handler(Service(FakeData(EVENT_DAY), TemplateDrafter())))
+        threading.Thread(target=self.agent.serve_forever, daemon=True).start()
+        self.tmp = tempfile.mkdtemp(prefix="qwell-test-")
+        agent_url = f"http://127.0.0.1:{self.agent.server_address[1]}"
+        self.servers = [server.build_server(0, self.mock.url, agent_url, state_path=Path(self.tmp) / "a.json"),
+                        server.build_server(0, self.mock.url, None, state_path=Path(self.tmp) / "n.json")]
+        for s in self.servers:
+            threading.Thread(target=s.serve_forever, daemon=True).start()
+
+    def tearDown(self):
+        for s in self.servers + [self.agent]:
+            s.shutdown()
+            s.server_close()
+        self.mock.stop()
+        shutil.rmtree(self.tmp, ignore_errors=True)
+
+    def call(self, method, path, with_backend=True):
+        conn = http.client.HTTPConnection("127.0.0.1", self.servers[0 if with_backend else 1].server_address[1], timeout=10)
+        conn.request(method, path, body=b"{}" if method == "POST" else None, headers={"Content-Type": "application/json"})
+        resp = conn.getresponse()
+        out = resp.status, resp.getheader("Content-Type"), resp.read()
+        conn.close()
+        return out
+
+    def test_process_twice_creates_nothing_the_second_time(self):
+        status, _, raw = self.call("POST", "/api/process")
+        self.assertEqual((status, json.loads(raw)["created"]["drafts"]), (200, 1))
+        status, _, raw = self.call("POST", "/api/process")
+        self.assertEqual(json.loads(raw)["created"], {"drafts": 0, "approvals": 0, "tasks": 0, "opt_outs": 0})
+
+    def test_export_json_and_csv(self):
+        status, ctype, raw = self.call("GET", "/api/export")
+        self.assertEqual(status, 200)
+        rows = {r["relationship_id"]: r for r in json.loads(raw)["rows"]}
+        self.assertEqual(rows["BX01"]["due_date"], "2026-12-18")
+        status, ctype, raw = self.call("GET", "/api/export?format=csv")
+        self.assertTrue(ctype.startswith("text/csv"))
+        self.assertTrue(raw.decode("utf-8").startswith("relationship_id,"))
+        self.assertIn("BX03,Cedar Studio", raw.decode("utf-8"))
+
+    def test_pause_and_resume(self):
+        self.assertTrue(json.loads(self.call("POST", "/api/pause")[2])["paused"])
+        status, _, raw = self.call("POST", "/api/process")
+        self.assertEqual((status, json.loads(raw)["reason"]), (409, "paused"))
+        self.assertFalse(json.loads(self.call("POST", "/api/resume")[2])["paused"])
+        self.assertEqual(self.call("POST", "/api/process")[0], 200)
+
+    def test_without_backend_says_so(self):
+        for method, path in (("POST", "/api/process"), ("POST", "/api/pause"), ("GET", "/api/export")):
+            status, _, raw = self.call(method, path, with_backend=False)
+            self.assertEqual((status, json.loads(raw)["error"]), (503, "no_backend"))
 
 
 if __name__ == "__main__":

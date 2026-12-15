@@ -75,17 +75,17 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 🧠 Text chat endpoint: grounded answers from decision objects ("Who needs me today?", "Why was Cedar suppressed?") — `POST /api/chat` in `app/server.py` (PR #1)
 - [x] 🎨 Chat panel in dashboard; executive briefing (handled automatically / needs attention / due next / prevented + why)
 - [ ] 🔧 Completed-automatically counts measured from app state (processed, duplicates prevented, suppressed, drafts, human decisions) — the dashboard computes counts from decisions + outbox (`web/src/lib/measure.ts`); duplicates prevented and preferences reconciled need Anil's data layer
-- [ ] 🧠 `POST /process` (returns created vs. already-existing drafts/approvals/tasks, for the live "run it again, zero duplicates" demo step) and `GET /export` (JSON/CSV: relationship, stage, evidence source, contact permissions, next action)
+- [x] 🧠 `POST /process` (returns created vs. already-existing drafts/approvals/tasks, for the live "run it again, zero duplicates" demo step) and `GET /export` (JSON/CSV: relationship, stage, evidence source, contact permissions, next action) — agent service (`backend/qwell_agent/service.py`), proxied as `/api/process` and `/api/export[?format=csv]`; second run creates zero (`backend/tests/test_operations.py`)
 - [x] 🎨 All-relationships table (read-only, filterable) — stretch after minimum demo + Alex; see SCALE.md — `web/src/components/AllRelationships.tsx`: Today / All relationships switch, 7 decision filters with live counts, search, click a row to open its card
-- [ ] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy — agent chat (`backend/qwell_agent/chat.py`, PR #4) answers "who needs me today", "why was X suppressed", and refuses to send for suppressed/needs-judgment relationships; **not yet**: "before Friday", "going cold", Alex questions
-- [ ] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight) — the HTTP routes exist (`GET /decisions`, approve, hold, chat, reset); the MCP-named wrappers (`get_relationship`, `explain_suppression`, …) do not
+- [x] 🧠 Chat answers grounded questions with evidence (going cold? before Friday? why suppressed? what changed for Alex?) — chat cannot bypass policy — agent chat (`backend/qwell_agent/chat.py`) also answers "what's due before Friday" (next Friday from the clock) and "who's going cold" (rule stated in the answer: no message from them in 7+ days, not suppressed/scheduled/approved), quoting evidence with date + source; "what changed for Alex" summarizes a `P-ALEX` decision when the agent has one, and otherwise says honestly that Alex isn't handled by the agent yet
+- [x] 🧠 Service-layer functions named per MCP_ROADMAP.md (no MCP server tonight) — all 12 in `backend/qwell_agent/tools.py` (plain functions over `Service`; a test checks the names against MCP_ROADMAP.md); none approves or sends
 
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
 - [ ] ✏️ Demo rehearsed twice (DEMO.md): 4-min top-3 cut + 2-min recording cut; Vanessa narrates, Madison drives; Clayton named; roadmap labeled as roadmap
 - [x] 📚 Every number/quote on screen checked against pack data; no invented facts — `app/tests/test_data_accuracy.py`
 - [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup — filled in with measured numbers; only the demo link is left
-- [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified
+- [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified — pause control + export built and tested: `POST /pause` / `POST /resume` (`/api/pause`, `/api/resume`), paused state in `GET /health`, kept in the agent's state file across restarts, cleared by reset; while paused `/process` and approve return 409 `paused` and nothing is created. **Not yet**: live demo run, fresh-clone setup not verified
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 
 ---

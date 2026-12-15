@@ -77,6 +77,8 @@ export interface DecisionsPayload {
   as_of?: string | null;
   mock_api_reachable?: boolean;
   agent_checked?: boolean;
+  /** True while the agent service is paused (POST /pause). */
+  paused?: boolean;
   decisions: Decision[];
   error?: string;
 }

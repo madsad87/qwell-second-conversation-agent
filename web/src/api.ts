@@ -49,6 +49,9 @@ export const api = {
   alexStory: () => call<any>("GET", "/api/mock/story/alex"),
   outbox: () => call<OutboxListing & ErrorBody>("GET", "/api/mock/outbox"),
   cost: () => call<CostReport & ErrorBody>("GET", "/api/cost"),
+  process: () => call<{ created?: Record<string, number>; already_existing?: Record<string, number> } & ErrorBody>("POST", "/api/process", {}),
+  pause: () => call<{ paused?: boolean } & ErrorBody>("POST", "/api/pause", {}),
+  resume: () => call<{ paused?: boolean } & ErrorBody>("POST", "/api/resume", {}),
   publicSource: (id: string) =>
     call<{ title?: string; published?: string; source_type?: string } & ErrorBody>(
       "GET",

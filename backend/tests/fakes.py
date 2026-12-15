@@ -93,5 +93,16 @@ class FakeData:
     def outbox_record(self, rid):
         return self.records.get(rid)
 
+    def count_records(self):
+        return {"drafts": len(self.drafts), "approvals": len(self.approvals), "tasks": len(self.tasks),
+                "opt_outs": len(self.opt_outs), "audit": len(self.audit), "decisions": len(self.decisions)}
+
+    def get_paused(self):
+        return getattr(self, "paused", False)
+
+    def set_paused(self, value):
+        self.paused = bool(value)
+
     def reset_state(self):
         self.__init__(self.clock)
+        self.paused = False
