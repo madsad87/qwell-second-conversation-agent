@@ -35,15 +35,15 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Recruit (5:00–6:05) — teams form 5:40, max five
 - [ ] 🧠 Pitch + repo/Slack link working from check-in; claim roles during welcome/briefs
-- [ ] 🧠 Recruiting targets: 🎨 front-end builder first, then 📚 data liaison / 🔧 integrations (🧠 + ✏️ filled)
+- [x] 🧠 Recruiting targets: 🎨 front-end builder first, then 📚 data liaison / 🔧 integrations (🧠 + ✏️ filled) — front-end builder and data liaison filled by Godwyn; integrations covered by Anil and Madison (team list in `SUBMISSION.md` §1)
 
 ## Setup (6:05–6:20) — build starts, first 15 minutes
 - [x] 🔧 MIT LICENSE copied from starter pack to repo root
-- [ ] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop)
+- [x] 🔧 `python tools/check_data.py` passes; mock API running on 127.0.0.1:8787 (each laptop) — verified on Godwyn's laptop 2026-12-15: "All checks passed.", mock API answering `/clock`
 - [x] 🎨 App scaffold runs locally; brand colors/type per DESIGN.md
 - [ ] 🧠 Credits claimed via QR to personal Console Org ID (not Claude.ai user ID); balance visible in Billing → Credits
 - [ ] 🧠 `/status` verified personal org before first prompt; Sonnet default / Opus guardrails+audit / Haiku app runtime
-- [ ] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile) — **blocks the Claude drafter**: `ClaudeDrafter` (`backend/qwell_agent/drafting.py`) is written but has never been run; needs `anthropic` on Python 3.10+ (`python3.14` is installed) and a key. Until then drafts are the template, labeled `generated_by="template"`.
+- [x] 🧠 API key in `.env.local` (server-only, never committed, never exported in shell profile) — key is in `.env.local` or `.env` (both gitignored; `backend/service.py` loads both). `ClaudeDrafter` and Claude chat run live on Python 3.11 with `anthropic` (startup prints `Drafts: claude. Chat: Claude (claude-sonnet-5-5).`); measured cost in `app/data/cost_report.json`. Without a key, drafts fall back to the labeled template
 - [x] 📚 5 guardrail rules posted + pinned in #qwell-claude (welcome message); team reads track brief
 - [x] ✏️ SUBMISSION.md skeleton in repo — fill sections as features land
 
@@ -85,13 +85,13 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] ✏️ Demo rehearsed twice (DEMO.md): 4-min top-3 cut + 2-min recording cut; Vanessa narrates, Madison drives; Clayton named; roadmap labeled as roadmap
 - [x] 📚 Every number/quote on screen checked against pack data; no invented facts — `app/tests/test_data_accuracy.py`
 - [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup — filled in with measured numbers; only the demo link is left
-- [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified — pause control + export built and tested: `POST /pause` / `POST /resume` (`/api/pause`, `/api/resume`), paused state in `GET /health`, kept in the agent's state file across restarts, cleared by reset; while paused `/process` and approve return 409 `paused` and nothing is created. **Not yet**: live demo run, fresh-clone setup not verified — dashboard now has Pause/Resume, Run it again and Export CSV/JSON buttons (agent mode); fresh-clone setup still unverified
+- [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified — **done:** Pause/Resume, Run it again and Export CSV/JSON are dashboard buttons, demonstrated live in agent mode (pause blocks `/process` and approve with 409 `paused`; a second run creates nothing; CSV export downloads). Backed by `POST /pause` / `/resume` / `/process`, `GET /export`, tests in `backend/tests/test_operations.py` and `app/tests/test_server.py`. **Not yet:** fresh-clone setup not verified
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)
 
 ---
 
 ## Open follow-ups from reviews and integration
-- [ ] 🧠 Merge PR #4 (agent service layer) — verified against current `main`
+- [x] 🧠 Merge PR #4 (agent service layer) — verified against current `main` — merged 2026-12-15
 - [x] 🎨 PR #5 review follow-ups (comment is on the merged PR): (1) `list_decisions` skips the agent re-check when the mock clock is unreachable, so fixture decisions stay draft-eligible — mark them `draft_eligible=false` with `agent_check.unavailable`; (2) drop `draft`/`outreach` when `reconcile` makes routing suppressed or needs-judgment; (3) return a 503 "couldn't re-check" instead of `not_draft_eligible` when the re-check itself fails; (4) `ROUTING[c.routing]?.label ?? c.routing` in `DetailPane.tsx`; (5) `test_server.py` should not fail at import if `backend/tests/fixtures/notes.json` moves — all five done, with tests
 - [x] 🧠 Anil: implement the functions in `AGENT_INTERFACE.md` and swap `StopgapData` for his layer in `backend/service.py` (one line); run `python3 -I -m unittest discover -s backend/tests` against it — `backend/qwell_agent/data_layer.py` (`DataLayer`) is now the default (`--stopgap` for the old adapter); `test_people.py` runs the service (Juniper / Blue Lantern / Cedar + Alex) on it. Needs `STARTER_PACK_DIR`.
 - [ ] 🧠 Note classification is regex rules tuned on the 14 pack notes; unrecognized inbound notes fail closed, but unseen phrasings will be missed. Optional: a Claude second opinion that can only escalate, never relax
