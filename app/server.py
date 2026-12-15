@@ -50,6 +50,7 @@ APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
 STATIC_DIR = REPO_DIR / "web" / "dist"  # the React build (cd web; npm run build)
 FIXTURE_PATH = APP_DIR / "data" / "decisions.fixture.json"
+COST_REPORT_PATH = APP_DIR / "data" / "cost_report.json"  # written by app/measure_cost.py
 DEFAULT_STATE_PATH = APP_DIR / ".state" / "state.json"
 
 PURPOSES = {"fundraising_appeals", "program_updates", "volunteer_asks", "event_invites"}
@@ -206,9 +207,20 @@ class App:
             return decision
         return agent_sync.reconcile(decision, agent_sync.agent_route(self.agent, decision, notes, now))
 
+    def local_people_ids(self) -> set[str]:
+        """Fixture people (Alex) the agent service doesn't serve yet; the dashboard keeps handling them."""
+        return {d["relationship_id"] for d in self.store.fixture() if not d.get("business")}
+
     def list_decisions(self):
         if self.backend:
-            return self.backend.request("GET", "/decisions")
+            status, body = self.backend.request("GET", "/decisions")
+            if status == 200 and isinstance(body, dict) and isinstance(body.get("decisions"), list):
+                served = {d.get("relationship_id") for d in body["decisions"]}
+                now = self.clock_now()
+                extra = [dict(d, source="dashboard") for d in self.store.decisions(now)
+                         if d["relationship_id"] in self.local_people_ids() - served]
+                body = dict(body, decisions=body["decisions"] + extra)
+            return status, body
         now = self.clock_now()
         decisions = self.store.decisions(now)
         agent_checked = False
@@ -226,7 +238,7 @@ class App:
 
     # -- writes --------------------------------------------------------------
     def approve(self, rid: str, body: dict):
-        if self.backend:
+        if self.backend and rid not in self.local_people_ids():
             return self.backend.request("POST", f"/decisions/{rid}/approve", body)
         with self.store.lock:
             return self._approve_locked(rid, body)
@@ -308,7 +320,7 @@ class App:
         return status, result
 
     def hold(self, rid: str, body: dict):
-        if self.backend:
+        if self.backend and rid not in self.local_people_ids():
             return self.backend.request("POST", f"/decisions/{rid}/hold", body)
         if not self.store.find(rid):
             return 404, {"error": "not_found"}
@@ -478,6 +490,11 @@ def make_handler(app: App, static_dir: Path):
                 return self._send_json(*app.chat(body))
             if path == "/api/reset" and method == "POST":
                 return self._send_json(*app.reset())
+            if path == "/api/cost" and method == "GET":
+                if not COST_REPORT_PATH.is_file():
+                    return self._send_json(404, {"error": "not_measured",
+                                                 "message": "Run app/measure_cost.py to measure Claude drafting cost."})
+                return self._send_json(200, json.loads(COST_REPORT_PATH.read_text(encoding="utf-8")))
             if path == "/api/health":
                 return self._send_json(200, {"ok": True, "mock_api": app.mock.base,
                                              "backend": app.backend.base if app.backend else None})

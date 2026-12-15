@@ -108,3 +108,18 @@ export interface ChatAnswer {
   evidence: Evidence[];
   relationship_id?: string;
 }
+
+/** Written by app/measure_cost.py from real Claude API calls. */
+export interface CostReport {
+  measured_at: string;
+  prices_as_of: string;
+  what_one_run_is: string;
+  models: {
+    model: string;
+    mean_tokens_per_run: { input: number; output: number };
+    mean_cost_per_run_usd: number;
+    drafts: number;
+    drafts_passing_guardrails: number;
+    runs: unknown[];
+  }[];
+}

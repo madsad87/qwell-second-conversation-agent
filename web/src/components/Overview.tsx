@@ -1,4 +1,7 @@
+import { useEffect, useState } from "react";
+import { api } from "../api";
 import { useDashboard } from "../lib/store";
+import type { CostReport } from "../types";
 import { measure } from "../lib/measure";
 import { dayDate, dueWords, greeting, scenarioTime } from "../lib/format";
 import type { Routing } from "../types";
@@ -79,7 +82,49 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
             </div>
           ))}
         </dl>
+        <CostNote />
       </details>
     </section>
+  );
+}
+
+const MODEL_NAMES: Record<string, string> = {
+  "claude-haiku-5-5": "Claude Haiku 5.5",
+  "claude-sonnet-5-5": "Claude Sonnet 5.5",
+  "claude-opus-5-5": "Claude Opus 5.5",
+};
+
+/** What a real Claude drafting pass cost, from app/measure_cost.py. Shows nothing until it has been run. */
+function CostNote() {
+  const [report, setReport] = useState<CostReport | null>(null);
+  useEffect(() => {
+    let live = true;
+    api.cost().then((r) => {
+      if (live && r.ok && r.data.models) setReport(r.data);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!report) return null;
+  return (
+    <div className="done-cost" data-testid="cost-note">
+      <p className="t-label">What drafting costs with Claude</p>
+      <ul>
+        {report.models.map((m) => {
+          const tokens = Math.round(m.mean_tokens_per_run.input + m.mean_tokens_per_run.output);
+          return (
+            <li key={m.model} className="t-small">
+              <strong>{MODEL_NAMES[m.model] ?? m.model}</strong>: ${m.mean_cost_per_run_usd.toFixed(4)} per run, about{" "}
+              {tokens.toLocaleString()} tokens. {m.drafts_passing_guardrails} of {m.drafts} drafts passed the rules; the
+              rest fall back to the plain template.
+            </li>
+          );
+        })}
+      </ul>
+      <p className="t-small faint">
+        Measured {new Date(report.measured_at).toLocaleDateString()} with real API calls. One run: {report.what_one_run_is}
+      </p>
+    </div>
   );
 }

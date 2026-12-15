@@ -1,0 +1,4 @@
+﻿Gifts listed more than once: 2. Flagged exactly once: 2.
+Flagged on every copy (the gift would vanish): 0.
+Separate gifts wrongly flagged as duplicates: 0.
+PASS
