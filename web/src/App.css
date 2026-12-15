@@ -184,3 +184,7 @@
   margin: 6px 0;
   padding-left: 18px;
 }
+
+.digest { margin: 12px 0; }
+.digest summary { cursor: pointer; }
+.digest-body p { margin: 6px 0; font-size: 16px; line-height: 24px; }

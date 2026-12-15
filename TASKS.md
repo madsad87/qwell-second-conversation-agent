@@ -68,7 +68,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
 - [ ] 🧠 Contact preferences per purpose: appeals paused ≠ program updates paused; appeal attempt blocked, update allowed — guardrail helper exists (`guardrails.contact_blocked`), but no Alex decision object goes through the agent yet. Two data issues from PR #5 to settle first: D0138's unsubscribe (DR025) is missing from the preference history, and PU08 is `approved_public`, not `approved_for_donors` (check whether donors may be told).
 - [x] 🎨 Alex card + scenario-clock advance control in UI; before/after state visible
-- [ ] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud
+- [x] ✏️ Director digest copy: progress, next action, needs-judgment — short enough to read aloud — `web/src/lib/digest.ts`: a read-aloud digest built from the decisions, in the Overview with a copy button
 - [x] 🔧 Clock reset + clean rerun works; tokens + cost per run measured and shown — reset clears the agent's state too; real Claude runs measured by `app/measure_cost.py` (Haiku 5.5 $0.00039/run, Sonnet 5.5 $0.0040/run), shown in the dashboard's Done for you panel
 
 ## Text briefing + scale (only if core is solid)

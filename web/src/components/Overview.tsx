@@ -3,6 +3,7 @@ import { api } from "../api";
 import { useDashboard } from "../lib/store";
 import type { CostReport } from "../types";
 import { measure } from "../lib/measure";
+import { digest } from "../lib/digest";
 import { dayDate, dueWords, greeting, scenarioTime } from "../lib/format";
 import type { Routing } from "../types";
 
@@ -61,6 +62,24 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
           </button>
         </p>
       )}
+
+      <details className="digest">
+        <summary>
+          <span className="t-label">Read-aloud digest</span>
+        </summary>
+        <div className="digest-body">
+          {digest(decisions).map((line) => (
+            <p key={line}>{line}</p>
+          ))}
+          <button
+            type="button"
+            className="link-button t-small"
+            onClick={() => navigator.clipboard?.writeText(digest(decisions).join(" "))}
+          >
+            Copy digest
+          </button>
+        </div>
+      </details>
 
       <details className="done">
         <summary>
