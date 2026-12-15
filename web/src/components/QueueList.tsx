@@ -51,7 +51,7 @@ export function QueueList({ tab, onTab }: Props) {
             >
               <Icon aria-hidden="true" />
               <span className="tab-label">{ROUTING[r].label}</span>
-              <span className="tab-count" aria-label={`${groups[r].length} items`}>
+              <span className="tab-count" aria-label={`${groups[r].length} ${groups[r].length === 1 ? "item" : "items"}`}>
                 {groups[r].length}
               </span>
             </button>

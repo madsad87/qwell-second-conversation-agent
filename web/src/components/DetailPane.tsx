@@ -13,7 +13,7 @@ import {
   ExternalLink,
 } from "lucide-react";
 import { useDashboard } from "../lib/store";
-import { PURPOSES, STAGE_WORDS, dayDate, permissionWords, shortDate, dueWords } from "../lib/format";
+import { PURPOSES, ROUTING, STAGE_WORDS, dayDate, permissionWords, shortDate, dueWords } from "../lib/format";
 import { latestEvidence } from "../lib/measure";
 import { api } from "../api";
 import { Avatar, Pill, Quote, SectionTitle, StatusPill } from "./ui";
@@ -296,6 +296,7 @@ function HistorySection({ d }: { d: Decision }) {
       <SectionTitle icon={HistoryIcon} id="hist-title">
         What the system did
       </SectionTitle>
+      <AgentCheckLine d={d} />
       <ol className="history">
         {d.audit_history.map((h, i) => (
           <li key={i}>
@@ -308,5 +309,25 @@ function HistorySection({ d }: { d: Decision }) {
         ))}
       </ol>
     </section>
+  );
+}
+
+/** One line saying whether the agent's own rules, re-run just now, agree with this card. */
+function AgentCheckLine({ d }: { d: Decision }) {
+  const c = d.agent_check;
+  if (!c) return null;
+  let text: string;
+  if (c.unavailable) {
+    text = "Couldn't re-check this with the agent's rules just now, so approval is off until it can.";
+  } else if (c.agrees) {
+    text = "Re-checked just now against the latest notes with the agent's rules: same result.";
+  } else {
+    const theirs = c.routing ? ROUTING[c.routing].label : "a different state";
+    text = `The agent's rules say "${theirs}" (${c.decision_reason ?? "no reason given"}). The stricter of the two is shown.`;
+  }
+  return (
+    <p className="t-small muted agent-check" data-testid="agent-check">
+      {text}
+    </p>
   );
 }

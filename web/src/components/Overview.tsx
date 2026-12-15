@@ -63,7 +63,8 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
         <summary>
           <span className="t-label">Done for you</span>
           <span className="t-small faint">
-            {m.relationships} relationships reviewed · {m.drafts} drafts prepared
+            {m.relationships} {m.relationships === 1 ? "relationship" : "relationships"} reviewed · {m.drafts}{" "}
+            {m.drafts === 1 ? "draft" : "drafts"} prepared
           </span>
         </summary>
         <p className="t-small faint done-note">Measured from what the system did at this scenario time. Nothing here is typed in.</p>

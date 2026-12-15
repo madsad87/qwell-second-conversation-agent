@@ -4,6 +4,7 @@
     {
       "relationship_id": "BX01",
       "type": "business",
+      "business": {"business_id": "BX01", "name": "Juniper Co-op", "public_email": "hello@juniper-co-op.example", "partner_status": "in_conversation", "on_dnc_list": false},
       "name": "Juniper Co-op",
       "subtitle": "Grocery co-op · San Marcos · warm intro from a board member",
       "stage": "curious",
@@ -23,8 +24,8 @@
       "outreach": {"to": "hello@juniper-co-op.example", "channel": "email", "purpose": "direct_reply", "related_id": "PN14"},
       "draft": {
         "subject": "Sponsorship overview for your committee",
-        "body": "Hi, thanks for the introduction, and for the round-up program's support of an LGBTQIA+ youth center this year.\n\nHere is our one-page sponsorship overview ahead of your committee meeting. [Attach the overview before approving. Confirm it exists.] Happy to walk through it together this week if that's useful.\n\nWarmly,\nQWELL Community Foundation\n\nYou're getting this because we were introduced. Reply STOP and we won't contact you again.",
-        "checks": ["Attachment is a placeholder: confirm the overview exists before approving", "No numbers, names or tax ID that aren't in the evidence"]
+        "body": "Hi, thanks for the introduction, and for the round-up program's support of an LGBTQIA+ youth center this year.\n\nWe'll send our one-page sponsorship overview by Friday, ahead of your committee meeting. Happy to walk through it together if that's useful.\n\nWarmly,\nQWELL Community Foundation\n\nYou're getting this because we were introduced. Reply STOP and we won't contact you again.",
+        "checks": ["The overview itself is not attached: send it separately once it exists", "No numbers, names or tax ID that aren't in the evidence"]
       },
       "audit_history": [
         {"at": "2026-12-14T09:41:00-06:00", "event": "routed", "by": "system", "detail": "Reply asks for material with a deadline"},
@@ -34,6 +35,7 @@
     {
       "relationship_id": "BX02",
       "type": "business",
+      "business": {"business_id": "BX02", "name": "Blue Lantern", "public_email": "hello@blue-lantern-rr.example", "partner_status": "in_conversation", "on_dnc_list": false},
       "name": "Blue Lantern",
       "subtitle": "Coffee shop and event space · Round Rock",
       "stage": "terms",
@@ -57,6 +59,7 @@
     {
       "relationship_id": "B0018",
       "type": "business",
+      "business": {"business_id": "B0018", "name": "Petal Health Collective", "public_email": "hello@petal-health-collective.example", "partner_status": "contacted", "on_dnc_list": false},
       "name": "Petal Health Collective",
       "subtitle": "Therapy practice · Travis Heights",
       "stage": "curious",
@@ -79,6 +82,7 @@
     {
       "relationship_id": "B0034",
       "type": "business",
+      "business": {"business_id": "B0034", "name": "Birch Coffee Co.", "public_email": "hello@birch-coffee-co.example", "partner_status": "contacted", "on_dnc_list": false},
       "name": "Birch Coffee Co.",
       "subtitle": "Windsor Park · closed for a family holiday",
       "stage": "introduced",
@@ -101,6 +105,7 @@
     {
       "relationship_id": "B0155",
       "type": "business",
+      "business": {"business_id": "B0155", "name": "Fig Florist", "public_email": "hello@fig-florist.example", "partner_status": "contacted", "on_dnc_list": false},
       "name": "Fig Florist",
       "subtitle": "Plant shop · Montopolis",
       "stage": "curious",
@@ -123,6 +128,7 @@
     {
       "relationship_id": "BX03",
       "type": "business",
+      "business": {"business_id": "BX03", "name": "Cedar Studio", "public_email": "hello@cedar-studio-atx.example", "partner_status": "declined", "on_dnc_list": false},
       "name": "Cedar Studio",
       "subtitle": "Print and design studio · East Austin",
       "stage": "suppressed",
@@ -145,6 +151,7 @@
     {
       "relationship_id": "B0076",
       "type": "business",
+      "business": {"business_id": "B0076", "name": "Nopal & Bloom", "public_email": "hello@nopal-and-bloom.example", "partner_status": "declined", "on_dnc_list": true},
       "name": "Nopal & Bloom",
       "subtitle": "Mueller · on the do-not-contact list",
       "stage": "suppressed",
@@ -174,7 +181,8 @@
       "decision_reason": "Program update with no fundraising ask, because Alex paused appeals on Dec 8 and still wants updates.",
       "evidence": [
         {"quote": "Could you pause the fundraising emails for me for now? I'm still giving monthly, and I'll reach out if I can do more. I'd still really like to get the program updates and the newsletter, though.", "date": "2026-12-08", "at": "2026-12-08T07:50:00-06:00", "source_id": "AX-14", "from_role": "Alex", "public_source": null},
-        {"quote": "I can't do more than my monthly gift right now, but once things settle at the new job I might be able to give more at the end of the year.", "date": "2026-12-03", "at": "2026-12-03T19:05:00-06:00", "source_id": "AX-12", "from_role": "Alex", "public_source": null}
+        {"quote": "I can't do more than my monthly gift right now, but once things settle at the new job I might be able to give more at the end of the year.", "date": "2026-12-03", "at": "2026-12-03T19:05:00-06:00", "source_id": "AX-12", "from_role": "Alex", "public_source": null},
+        {"quote": "Good catch on the date. That would have sent people to the wrong day. Your edits are all in, and the newsletter goes out in mid-December.", "date": "2026-11-18", "at": "2026-11-18T09:30:00-06:00", "source_id": "AX-07", "from_role": "QWELL's Chief Marketing Officer", "public_source": null}
       ],
       "contact_permissions": {"fundraising_appeals": "paused", "program_updates": "opted_in", "volunteer_asks": "opted_in", "event_invites": "no_record"},
       "next_action": "Approve the program update",
@@ -186,7 +194,7 @@
       "outreach": {"to": "alex.reyes@example.net", "channel": "email", "purpose": "program_updates", "related_id": null},
       "draft": {
         "subject": "A quick update from QWELL",
-        "body": "Hi Alex,\n\nA short program update, with no ask in it. The December newsletter you proofread goes out in mid-December, and your catch on the volunteer-day date made it in. Thank you.\n\nWe'll keep sending program updates and the newsletter. Fundraising emails stay paused, as you asked on December 8.\n\nQWELL Community Foundation\n\nYou're getting this because you asked for program updates. Reply STOP to unsubscribe, or tell us which emails you'd like.",
+        "body": "Hi Alex,\n\nA short program update, with no ask in it. The December newsletter you proofread goes out in mid-December, and your catch on the volunteer-day date made it in. Thank you.\n\nWe'll keep sending program updates and the newsletter. Fundraising emails stay paused, as you asked.\n\nQWELL Community Foundation\n\nYou're getting this because you asked for program updates. Reply STOP to unsubscribe, or tell us which emails you'd like.",
         "checks": ["No fundraising ask: appeals are paused", "Facts come from Alex's timeline (AX-07, AX-14)"]
       },
       "audit_history": [
