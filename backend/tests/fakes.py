@@ -12,7 +12,7 @@ class FakeData:
         self.notes = json.loads((FIX / "notes.json").read_text())
         self.businesses = json.loads((FIX / "businesses.json").read_text())
         self.opt_outs, self.drafts, self.approvals, self.tasks, self.decisions = {}, {}, {}, {}, {}
-        self.audit, self.outbox = {}, []
+        self.audit, self.outbox, self.records = {}, [], {}
 
     # reads
     def get_clock(self):
@@ -74,4 +74,24 @@ class FakeData:
         if any(o["draft_id"] == draft_id for o in self.outbox):  # same draft never recorded twice
             return {"status": "recorded_not_sent", "outbox_id": "dup", "warnings": []}
         self.outbox.append({"draft_id": draft_id, "to": d["to"]})
-        return {"status": "recorded_not_sent", "outbox_id": f"OB-{len(self.outbox):04d}", "warnings": []}
+        oid = f"OB-{len(self.outbox):04d}"
+        self.records[d["relationship_id"]] = {"id": oid, "status": "recorded_not_sent", "warnings": []}
+        d["status"] = "approved"
+        return {"status": "recorded_not_sent", "outbox_id": oid, "warnings": []}
+
+    # helpers the Service layer uses (stopgap_data has the same ones)
+    def latest_draft(self, rid):
+        mine = [d for d in self.drafts.values() if d["relationship_id"] == rid]
+        return mine[-1] if mine else None
+
+    def set_draft_status(self, draft_id, status):
+        self.drafts[draft_id]["status"] = status
+
+    def audit_history(self, rid):
+        return [dict(at=self.clock, event=a["event"], by=a["by"], detail=a["detail"]) for a in self.audit.values() if a["rid"] == rid]
+
+    def outbox_record(self, rid):
+        return self.records.get(rid)
+
+    def reset_state(self):
+        self.__init__(self.clock)

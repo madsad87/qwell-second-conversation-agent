@@ -40,7 +40,7 @@ class TemplateDrafter:
         when = _fmt_date(decision.get("due_date"))
         what = (decision.get("next_action") or "Send the material").replace("Send ", "", 1)
         lines = ["Hi there,", "", f"Thanks for reaching out to QWELL, and for the warm introduction."]
-        lines.append(f"We will get {what} to you" + (f" by {when}" if when else "") + ", in time for your committee.")
+        lines.append(f"We will get the {what} to you" + (f" by {when}" if when else "") + ", in time for your committee.")
         lines += ["", "If anything changes on your side, just reply here.", "", "Warmly,", "QWELL's Executive Director",
                   "QWELL Community Foundation", "", OPT_OUT_SENTENCE]
         return {"subject": "Following up from QWELL", "body": "\n".join(lines), "generated_by": self.generated_by, "usage": None}

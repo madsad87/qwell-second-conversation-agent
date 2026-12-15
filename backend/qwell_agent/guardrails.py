@@ -64,6 +64,8 @@ def validate_draft(body: str, subject: str, facts_text: str, *, attachment_verif
         problems.append("missing_qwell_attribution")
     if not OPT_OUT_LINE_RE.search(body):
         problems.append("missing_opt_out_line")
+    if re.search(r"\[[^\]]*\]", subject + body):
+        problems.append("placeholder_left")
     if TAX_ID_RE.search(body):
         problems.append("tax_id_or_ein_mentioned")
     if URL_RE.search(body) and not any(u in body for u in allowed_urls):
