@@ -366,7 +366,8 @@ class DashboardTest(unittest.TestCase):
     def test_static_index(self):
         status, raw = self.raw_get("/")
         self.assertEqual(status, 200)
-        self.assertIn(b"chat-panel", raw)
+        # Serves the React build when present, otherwise a page explaining how to run it.
+        self.assertTrue(b'id="root"' in raw or b"npm run dev" in raw)
 
     def test_path_traversal(self):
         for path in ("/../server.py", "/../../CLAUDE.md", "/..%2fserver.py", "/%2e%2e/server.py",

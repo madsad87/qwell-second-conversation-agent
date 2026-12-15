@@ -1,0 +1,84 @@
+import { useDashboard } from "../lib/store";
+import { measure } from "../lib/measure";
+import { dayDate, dueWords, greeting, scenarioTime } from "../lib/format";
+import type { Routing } from "../types";
+
+/** Briefing: what needs you, what's due next, what was prevented, and what was done for you. */
+export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
+  const { decisions, outbox, clock, payload } = useDashboard();
+  const m = measure(decisions, outbox);
+  const dueText = m.dueNext ? dueWords(m.dueNext.due_date, clock?.now) : null;
+  const dueSoon = dueText && !dueText.startsWith("Back") ? dueText : null;
+  const asks: string[] = [];
+  if (m.toApprove.length) asks.push(`${m.toApprove.length} ${m.toApprove.length === 1 ? "draft" : "drafts"} to approve`);
+  if (m.judgment.length) asks.push(`${m.judgment.length} ${m.judgment.length === 1 ? "decision" : "decisions"} only you can make`);
+
+  const stats: { label: string; value: number | null; hint?: string }[] = [
+    { label: "Notes and replies read", value: m.records },
+    { label: "Relationships reviewed", value: m.relationships },
+    { label: "Drafts prepared", value: m.drafts },
+    { label: "Outreach suppressed", value: m.suppressed.length, hint: "No message generated" },
+    { label: "Approved into the outbox", value: m.outboxRecorded, hint: "Recorded, never sent" },
+    { label: "Refused by the outbox", value: m.outboxRefused },
+  ];
+
+  return (
+    <section className="overview" aria-labelledby="overview-title">
+      <p className="t-small faint overview-asof">
+        {scenarioTime(clock?.now)}
+        {payload?.source === "fixture" && (
+          <span
+            className="overview-sample"
+            title="Decision objects come from app/data/decisions.fixture.json until the service layer is connected"
+          >
+            {" "}
+            · sample decisions
+          </span>
+        )}
+      </p>
+      <h1 className="t-display" id="overview-title">
+        {greeting(clock?.now)}, Clayton.
+      </h1>
+      <p className="overview-lead">
+        {asks.length ? `${asks.join(" and ")}.` : "Nothing needs you right now."}
+        {m.dueNext && (
+          <>
+            {" "}
+            Next due: <strong>{m.dueNext.next_action}</strong> for {m.dueNext.name},{" "}
+            {dayDate(m.dueNext.due_date)}
+            {dueSoon ? ` (${dueSoon.toLowerCase()})` : ""}.
+          </>
+        )}
+      </p>
+      {m.suppressed.length > 0 && (
+        <p className="overview-protected t-small muted">
+          Protected from another ask:{" "}
+          <button type="button" className="link-button" onClick={() => onShow("suppressed")}>
+            {m.suppressed.map((d) => d.name).join(", ")}
+          </button>
+        </p>
+      )}
+
+      <details className="done">
+        <summary>
+          <span className="t-label">Done for you</span>
+          <span className="t-small faint">
+            {m.relationships} relationships reviewed · {m.drafts} drafts prepared
+          </span>
+        </summary>
+        <p className="t-small faint done-note">Measured from what the system did at this scenario time. Nothing here is typed in.</p>
+        <dl className="done-grid">
+          {stats.map((s) => (
+            <div key={s.label}>
+              <dt className="t-small muted">{s.label}</dt>
+              <dd>
+                <span className="done-n">{s.value ?? "—"}</span>
+                {s.hint && <span className="t-small faint"> {s.hint}</span>}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </details>
+    </section>
+  );
+}

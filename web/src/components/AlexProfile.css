@@ -1,0 +1,93 @@
+/* Alex profile: calm, generous whitespace, hairlines only. Spacing 4/8/12/16/20/24/32. */
+
+/* ---------- loading ---------- */
+.alex-loading { display: grid; gap: 12px; }
+.alex-sk { height: 16px; }
+.alex-sk-title { height: 20px; width: 40%; margin-bottom: 8px; }
+.alex-sk-short { width: 60%; }
+.alex-error code { font-size: 14px; background: rgba(255, 255, 255, 0.6); border-radius: var(--r8); padding: 2px 8px; }
+
+/* ---------- sections ---------- */
+.alex-section { padding-top: 24px; padding-bottom: 24px; }
+.alex-note { margin: -4px 0 12px; }
+.alex-foot { margin-top: 16px; }
+
+/* ---------- at a glance ---------- */
+.alex-kv { margin: 0; }
+.alex-kv-row {
+  display: grid;
+  grid-template-columns: minmax(120px, 180px) 1fr;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--track);
+}
+.alex-kv-row:first-child { padding-top: 4px; }
+.alex-kv-row:last-child { border-bottom: 0; padding-bottom: 0; }
+.alex-kv dt { color: var(--ink-2); font-weight: 600; font-size: 14px; line-height: 24px; }
+.alex-kv dd { margin: 0; display: grid; gap: 4px; min-width: 0; }
+.alex-kv-value { font-weight: 700; }
+.alex-kv-value.muted { font-weight: 600; }
+.alex-kv-sub { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--ink-3); overflow-wrap: anywhere; }
+
+/* ---------- permissions ---------- */
+.alex-perms { list-style: none; margin: 0; padding: 0; }
+.alex-perm {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px 0; border-bottom: 1px solid var(--track);
+}
+.alex-perm:last-child { border-bottom: 0; padding-bottom: 0; }
+.alex-perm-label { font-weight: 600; }
+.alex-perm-state { display: inline-flex; align-items: center; gap: 12px; flex-wrap: wrap; justify-content: flex-end; }
+
+/* Read-only switch: a visual only, hidden from screen readers; the pill carries the words. */
+.alex-switch {
+  position: relative; display: inline-block; flex: none;
+  width: 36px; height: 20px; border-radius: 999px; background: var(--track);
+}
+.alex-switch-knob {
+  position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+  background: var(--white); box-shadow: var(--shadow-sm); transition: transform 120ms ease;
+}
+.alex-switch.is-on { background: var(--ready); }
+.alex-switch.is-on .alex-switch-knob { transform: translateX(16px); }
+
+/* ---------- timeline ---------- */
+.alex-timeline { list-style: none; margin: 0; padding: 0 0 0 24px; position: relative; }
+.alex-timeline::before {
+  content: ""; position: absolute; left: 7px; top: 8px; bottom: 8px;
+  width: 2px; border-radius: 2px; background: var(--track);
+}
+.alex-tl-item { position: relative; padding: 0 0 20px; }
+.alex-tl-item:last-child { padding-bottom: 0; }
+.alex-tl-dot {
+  position: absolute; left: -21px; top: 7px; width: 10px; height: 10px; border-radius: 50%;
+  background: var(--pink); box-shadow: 0 0 0 3px var(--white);
+}
+.alex-tl-date { display: block; font-weight: 800; font-size: 14px; line-height: 20px; }
+.alex-tl-text { margin-top: 4px; }
+.alex-tl-aside { color: var(--ink-3); font-size: 14px; }
+
+/* ---------- what changed banner ---------- */
+.alex-changes {
+  background: var(--pink-soft);
+  border-radius: var(--r12);
+  padding: 16px 20px;
+  margin-bottom: 16px;
+}
+.alex-changes-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.alex-changes-list { list-style: none; margin: 12px 0 0; padding: 0; }
+.alex-change {
+  display: grid; grid-template-columns: minmax(120px, 160px) 1fr; gap: 16px;
+  padding: 8px 0; border-top: 1px solid rgba(228, 75, 126, 0.16);
+}
+.alex-change-what { color: var(--ink-2); }
+.alex-change-ba { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; }
+.alex-change-before { color: var(--ink-3); }
+.alex-change-after { font-weight: 700; }
+.alex-change-arrow { width: 16px; height: 16px; color: var(--ink-3); flex: none; }
+
+@media (max-width: 560px) {
+  .alex-kv-row, .alex-change { grid-template-columns: 1fr; gap: 4px; }
+  .alex-perm { flex-direction: column; align-items: flex-start; gap: 8px; }
+  .alex-perm-state { justify-content: flex-start; }
+}

@@ -1,9 +1,11 @@
-"""QWELL Conversation Agent: dashboard server (front-end lane).
+"""QWELL Conversation Agent: dashboard API (front-end lane).
 
-Serves the director dashboard in ``app/static`` and a small JSON API the
-dashboard talks to. Python 3.9+ standard library only, like the starter pack.
+A small JSON API the React dashboard (``web/``) talks to, and the server for
+its production build in ``web/dist``. Python 3.9+ standard library only, like
+the starter pack. In development, ``cd web; npm run dev`` starts this API and
+the Vite dev server together.
 
-    python app/server.py                    # http://127.0.0.1:8080
+    python app/server.py                    # API on http://127.0.0.1:8080
     python app/server.py --port 9000
 
 Settings come from the environment, then ``.env.local``, then ``.env`` at the
@@ -41,7 +43,7 @@ from pathlib import Path
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
-STATIC_DIR = APP_DIR / "static"
+STATIC_DIR = REPO_DIR / "web" / "dist"  # the React build (cd web; npm run build)
 FIXTURE_PATH = APP_DIR / "data" / "decisions.fixture.json"
 DEFAULT_STATE_PATH = APP_DIR / ".state" / "state.json"
 
@@ -347,6 +349,14 @@ def grounded_answer(question: str, decisions: list[dict]) -> dict:
             "evidence": []}
 
 
+NO_BUILD_PAGE = """<!doctype html><meta charset="utf-8"><title>QWELL dashboard API</title>
+<body style="font-family:system-ui;max-width:40em;margin:4em auto;line-height:1.5">
+<h1>QWELL dashboard API is running</h1>
+<p>The React dashboard isn't built yet. For development run <code>cd web; npm install; npm run dev</code>
+and open <a href="http://127.0.0.1:5173">http://127.0.0.1:5173</a>. To serve it from here, run
+<code>npm run build</code> in <code>web/</code> and reload.</p></body>"""
+
+
 def make_handler(app: App, static_dir: Path):
     class Handler(BaseHTTPRequestHandler):
         server_version = "QWELLDashboard/0.1"
@@ -383,6 +393,14 @@ def make_handler(app: App, static_dir: Path):
                 return self._send_json(404, {"error": "not_found"})
             if not target.is_file():
                 target = static_dir / "index.html"
+            if not target.is_file():
+                raw = NO_BUILD_PAGE.encode("utf-8")
+                self.send_response(200)
+                self.send_header("Content-Type", "text/html; charset=utf-8")
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                self.wfile.write(raw)
+                return
             raw = target.read_bytes()
             ctype = mimetypes.guess_type(str(target))[0] or "application/octet-stream"
             if ctype.startswith("text/") or ctype.endswith("javascript"):
@@ -437,10 +455,11 @@ def make_handler(app: App, static_dir: Path):
 
 
 def build_server(port: int, mock_url: str, backend_url: str | None,
-                 state_path: Path = DEFAULT_STATE_PATH, host: str = "127.0.0.1") -> ThreadingHTTPServer:
+                 state_path: Path = DEFAULT_STATE_PATH, host: str = "127.0.0.1",
+                 static_dir: Path = STATIC_DIR) -> ThreadingHTTPServer:
     app = App(Upstream(mock_url), Upstream(backend_url) if backend_url else None,
               Store(FIXTURE_PATH, state_path))
-    return ThreadingHTTPServer((host, port), make_handler(app, STATIC_DIR))
+    return ThreadingHTTPServer((host, port), make_handler(app, static_dir))
 
 
 def main(argv=None) -> int:
@@ -451,7 +470,7 @@ def main(argv=None) -> int:
     mock_url = os.environ.get("MOCK_API_URL", "http://127.0.0.1:8787")
     backend_url = os.environ.get("QWELL_BACKEND_URL") or None
     server = build_server(args.port, mock_url, backend_url)
-    print(f"QWELL dashboard on http://127.0.0.1:{args.port}  (mock API {mock_url}"
+    print(f"QWELL dashboard API on http://127.0.0.1:{args.port}  (mock API {mock_url}"
           + (f", service layer {backend_url}" if backend_url else ", fixture decisions") + ")")
     try:
         server.serve_forever()
