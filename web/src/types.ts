@@ -79,6 +79,8 @@ export interface DecisionsPayload {
   agent_checked?: boolean;
   /** True while the agent service is paused (POST /pause). */
   paused?: boolean;
+  /** Measured by the agent's data layer at the scenario clock. */
+  metrics?: { duplicates_prevented?: number; preferences_reconciled?: number };
   decisions: Decision[];
   error?: string;
 }

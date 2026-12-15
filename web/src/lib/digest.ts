@@ -35,7 +35,8 @@ export function digest(decisions: Decision[]): string[] {
   if (judgment.length)
     lines.push(`${count(judgment.length, "conversation needs", "conversations need")} your call: ${names(judgment)}.`);
   if (due) lines.push(`Next due: ${due.next_action} for ${due.name}, ${dayDate(due.due_date)}.`);
-  if (later.length) lines.push(`${count(later.length, "relationship comes", "relationships come")} back later on its own date.`);
+  if (later.length)
+    lines.push(`${count(later.length, "relationship comes back later on its own date", "relationships come back later on their own dates")}.`);
   if (protectedOnes.length)
     lines.push(`${names(protectedOnes)} ${protectedOnes.length === 1 ? "is" : "are"} protected by an opt-out or the do-not-contact list, so no message was written.`);
   if (approved.length) lines.push(`${count(approved.length, "message was", "messages were")} approved and recorded, never sent.`);

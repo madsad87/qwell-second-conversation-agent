@@ -26,6 +26,10 @@ export function Overview({ onShow }: { onShow: (r: Routing) => void }) {
     { label: "Approved into the outbox", value: m.outboxRecorded, hint: "Recorded, never sent" },
     { label: "Refused by the outbox", value: m.outboxRefused },
   ];
+  if (payload?.metrics?.duplicates_prevented != null)
+    stats.push({ label: "Duplicate gifts caught", value: payload.metrics.duplicates_prevented, hint: "Counted once" });
+  if (payload?.metrics?.preferences_reconciled != null)
+    stats.push({ label: "Preferences reconciled", value: payload.metrics.preferences_reconciled });
 
   return (
     <section className="overview" aria-labelledby="overview-title">
