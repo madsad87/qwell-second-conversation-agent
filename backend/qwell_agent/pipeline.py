@@ -41,7 +41,11 @@ def process_business(data, business_id: str, drafter=None, fallback=None) -> dic
                 decision["approval_status"] = existing["status"]
             else:
                 facts = guardrails.allowed_facts(decision)
-                made = drafter.draft(decision, trigger)
+                try:
+                    made = drafter.draft(decision, trigger)
+                except Exception as exc:  # no key, no credits, network, refusal: never take the dashboard down
+                    out["violations"] = ["drafter_error:" + type(exc).__name__]
+                    made = fallback.draft(decision, trigger)
                 problems = guardrails.validate_draft(made["body"], made["subject"], facts)
                 if problems and drafter is not fallback:  # Claude's text broke a rule: use the plain template instead
                     out["violations"] = problems
