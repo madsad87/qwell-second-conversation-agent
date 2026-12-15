@@ -348,6 +348,24 @@ class App:
         _, payload = self.list_decisions()
         return 200, grounded_answer(body.get("question", ""), payload.get("decisions", []))
 
+    NO_BACKEND = {"error": "no_backend", "message": "Set QWELL_BACKEND_URL to the agent service to use this."}
+
+    def forward(self, method: str, path: str, body: dict | None = None):
+        """Agent-service-only routes (/process, /pause, /resume)."""
+        return self.backend.request(method, path, body) if self.backend else (503, self.NO_BACKEND)
+
+    def export(self, query: str):
+        """GET /export on the agent service, passed through as-is (JSON or CSV). Returns (status, ctype, bytes)."""
+        if not self.backend:
+            return 503, "application/json", json.dumps(self.NO_BACKEND).encode("utf-8")
+        fmt = (urllib.parse.parse_qs(query).get("format") or ["json"])[0]
+        req = urllib.request.Request(self.backend.base + "/export?" + urllib.parse.urlencode({"format": fmt}))
+        try:
+            with urllib.request.urlopen(req, timeout=self.backend.timeout) as resp:
+                return resp.status, resp.headers.get("Content-Type", "application/json"), resp.read()
+        except urllib.error.HTTPError as err:
+            return err.code, err.headers.get("Content-Type", "application/json"), err.read()
+
 
 def blocking_reason(prefs: dict, purpose: str) -> str | None:
     """Shape: {"entities": [{"do_not_contact": bool, "preferences": [{"purpose", "status", "updated_at"}]}]}."""
@@ -490,6 +508,18 @@ def make_handler(app: App, static_dir: Path):
                 return self._send_json(*app.chat(body))
             if path == "/api/reset" and method == "POST":
                 return self._send_json(*app.reset())
+            if path in ("/api/process", "/api/pause", "/api/resume") and method == "POST":
+                return self._send_json(*app.forward("POST", path[len("/api"):], body))
+            if path == "/api/export" and method == "GET":
+                status, ctype, raw = app.export(parsed.query)
+                self.send_response(status)
+                self.send_header("Content-Type", ctype)
+                self.send_header("Cache-Control", "no-store")
+                if ctype.startswith("text/csv"):
+                    self.send_header("Content-Disposition", 'attachment; filename="qwell-relationships.csv"')
+                self.send_header("Content-Length", str(len(raw)))
+                self.end_headers()
+                return self.wfile.write(raw)
             if path == "/api/cost" and method == "GET":
                 if not COST_REPORT_PATH.is_file():
                     return self._send_json(404, {"error": "not_measured",
