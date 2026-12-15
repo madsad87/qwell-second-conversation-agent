@@ -99,6 +99,33 @@ class Idempotency(unittest.TestCase):
         self.assertTrue(data.drafts[did]["body"].startswith("Edited by the director"))
 
 
+class DrafterFailure(unittest.TestCase):
+    def test_claude_failure_falls_back_to_the_template(self):
+        class Broken:
+            generated_by = "claude"
+
+            def draft(self, decision, note):
+                raise RuntimeError("no credits")
+
+        data = FakeData()
+        out = process_business(data, "BX01", drafter=Broken())
+        self.assertEqual(out["routing"], "ready_for_review")
+        self.assertEqual(data.drafts[out["draft_id"]]["generated_by"], "template")
+        self.assertEqual(out["violations"], ["drafter_error:RuntimeError"])
+
+    def test_claude_text_that_breaks_a_rule_is_replaced(self):
+        class Sloppy:
+            generated_by = "claude"
+
+            def draft(self, decision, note):
+                return {"subject": "Hi", "body": "QWELL here: we reached 4,500 people.", "generated_by": "claude", "usage": None}
+
+        data = FakeData()
+        out = process_business(data, "BX01", drafter=Sloppy())
+        self.assertEqual(data.drafts[out["draft_id"]]["generated_by"], "template")
+        self.assertTrue(any(v.startswith("number_not_in_evidence") for v in out["violations"]))
+
+
 class Approval(unittest.TestCase):
     def test_approve_records_in_outbox_once(self):
         data = FakeData()
