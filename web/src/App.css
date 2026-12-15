@@ -169,3 +169,8 @@
   .done-grid { grid-template-columns: 1fr; }
   .detail-head { gap: 12px; }
 }
+
+.agent-check {
+  margin: 0 0 12px;
+}
+

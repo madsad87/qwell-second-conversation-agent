@@ -59,12 +59,24 @@ export interface Decision {
   outreach?: Outreach;
   draft?: Draft;
   outbox?: OutboxRecord;
+  /** The agent layer's own routing for this business, re-run on live notes (app/agent_sync.py). */
+  agent_check?: AgentCheck;
+}
+
+export interface AgentCheck {
+  unavailable?: boolean;
+  routing?: Routing;
+  decision_reason?: string;
+  due_date?: string | null;
+  draft_eligible?: boolean;
+  agrees?: boolean;
 }
 
 export interface DecisionsPayload {
   source?: string;
   as_of?: string | null;
   mock_api_reachable?: boolean;
+  agent_checked?: boolean;
   decisions: Decision[];
   error?: string;
 }

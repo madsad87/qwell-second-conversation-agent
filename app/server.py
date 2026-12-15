@@ -18,10 +18,12 @@ repo root (keys are never sent to the browser):
 
 Until the service layer lands, decision objects come from
 ``app/data/decisions.fixture.json`` (CONTRACT.md shape) and approvals are kept
-in ``app/.state/state.json``. The approve route here is a fail-closed stand-in,
-not the guardrail engine: it refuses anything that is not ready for review and
-draft eligible, re-checks contact preferences right before recording, and is
-idempotent (approving twice records one outbox item).
+in ``app/.state/state.json``. Each business is re-routed by the agent layer's
+own rules (``backend/qwell_agent``, see ``agent_sync.py``) on the live prospect
+notes, and the stricter routing wins. The approve route fails closed: it
+refuses anything that is not ready for review and draft eligible, runs the
+agent's draft rules, re-checks contact preferences right before recording, and
+is idempotent (approving twice records one outbox item).
 """
 
 from __future__ import annotations
@@ -40,6 +42,9 @@ import urllib.request
 from datetime import datetime, timezone
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import agent_sync  # noqa: E402
 
 APP_DIR = Path(__file__).resolve().parent
 REPO_DIR = APP_DIR.parent
@@ -176,6 +181,7 @@ class App:
         self.mock = mock
         self.backend = backend
         self.store = store
+        self.agent = agent_sync.load_agent()
 
     # -- reads ---------------------------------------------------------------
     def clock_now(self) -> str | None:
@@ -184,15 +190,38 @@ class App:
             return body.get("now")
         return None
 
+    def prospect_notes(self) -> list[dict] | None:
+        status, body = self.mock.request("GET", "/fundraising/prospect-notes")
+        if status == 200 and isinstance(body, dict) and isinstance(body.get("notes"), list):
+            return body["notes"]
+        return None
+
+    def check_with_agent(self, decision: dict, notes: list[dict] | None, now: str) -> dict:
+        """Re-route a business with the agent's rules; without notes or rules, fail closed."""
+        if not decision.get("business"):
+            return decision
+        if notes is None or self.agent is None:
+            decision["draft_eligible"] = False
+            decision["agent_check"] = {"unavailable": True}
+            return decision
+        return agent_sync.reconcile(decision, agent_sync.agent_route(self.agent, decision, notes, now))
+
     def list_decisions(self):
         if self.backend:
             return self.backend.request("GET", "/decisions")
         now = self.clock_now()
+        decisions = self.store.decisions(now)
+        agent_checked = False
+        if now is not None:
+            notes = self.prospect_notes()
+            decisions = [self.check_with_agent(d, notes, now) for d in decisions]
+            agent_checked = notes is not None and self.agent is not None
         return 200, {
             "source": "fixture",
             "as_of": now,
             "mock_api_reachable": now is not None,
-            "decisions": self.store.decisions(now),
+            "agent_checked": agent_checked,
+            "decisions": decisions,
         }
 
     # -- writes --------------------------------------------------------------
@@ -217,6 +246,8 @@ class App:
         if local.get("approval_status") == "approved" and local.get("outbox"):
             return 200, {"idempotent": True, "outbox": local["outbox"],
                          "message": "Already approved. Nothing new was recorded."}
+        # Recompute routing from fresh notes right before approval (EDGE_CASES.md).
+        base = self.check_with_agent(copy.deepcopy(base), self.prospect_notes(), now)
         if base.get("routing") != "ready_for_review" or not base.get("draft_eligible"):
             return 409, {"refused": True, "reason": "not_draft_eligible",
                          "message": "This relationship has no draft to approve. A person decides first."}
@@ -228,6 +259,10 @@ class App:
         if re.search(r"\[[^\]]*\]", subject + text):
             return 409, {"refused": True, "reason": "placeholder_left",
                          "message": "The draft still has a [placeholder]. Fill it in or remove it first."}
+        problems = agent_sync.draft_problems(self.agent, base, subject, text)
+        if problems:
+            return 409, {"refused": True, "reason": "draft_rule_broken", "problems": problems,
+                         "message": agent_sync.explain(problems)}
         clock = now
 
         # Re-check permissions immediately before approval (EDGE_CASES.md).

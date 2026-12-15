@@ -41,7 +41,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 
 ## Minimum demo (6:20–6:55)
 - [x] 📚 Juniper / Blue Lantern / Cedar notes pulled; exact evidence quotes ready (in mockups)
-- [ ] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data
+- [x] 📚 Public-source pages checked (PS008/PS009/PS010); full EDGE_CASES.md table verified against data — `DATA_CHECKS.md`
 - [x] 🧠 Routing rules in code: Ready for review / Needs your judgment / Scheduled for later / Suppressed (terms→human, opt-out→suppress, sponsor-tier check, absence/check-back→scheduled) — `backend/qwell_agent/routing.py` (PR #2)
 - [x] 🧠 Draft generation: Juniper reply in QWELL voice from evidence; no draft generated for Blue Lantern or Cedar — `backend/qwell_agent/drafting.py` (PR #2)
 - [x] 🎨 Queue UI: four states + Completed automatically feed, cards with quoted evidence + source + date
@@ -54,7 +54,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 - [x] 📚 Next action + owner + follow-up date verified on every card (Juniper: Friday Dec 18) — `test_every_decision_has_contract_fields`, `test_juniper_ready_with_draft_due_friday`
 
 ## Alex second act (6:55–7:30)
-- [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack
+- [ ] 📚 Alex timeline + platform exports understood; planted cases listed in Slack — list written in `DATA_CHECKS.md`, ready to paste into Slack
 - [ ] 🧠 Ingest exports, de-duplicate gifts (Dec 1 duplicate recorded once)
 - [ ] 🔧 Duplicates CSV export (`platform, platform_id, file_line`) → run `tools/score_dedupe.py`, capture output for SUBMISSION.md
 - [ ] 🧠 Capacity as evidence kinds, no score: past gifts / stated range / interest / unknown
@@ -74,7 +74,7 @@ Fewer than five people? ✏️ merges into 🎨, 🔧 merges into 🧠.
 ## Ship (7:30–8:00)
 - [ ] 🔧 7:40 feature freeze; fallback screen recording captured
 - [ ] ✏️ Demo rehearsed twice (DEMO.md): 4-min top-3 cut + 2-min recording cut; Vanessa narrates, Madison drives; Clayton named; roadmap labeled as roadmap
-- [ ] 📚 Every number/quote on screen checked against pack data; no invented facts
+- [x] 📚 Every number/quote on screen checked against pack data; no invented facts — `app/tests/test_data_accuracy.py`
 - [ ] ✏️ SUBMISSION.md complete: run/pause/resume, measured cost + monthly estimate, human decisions, January measures, export, no-credits behavior, owner + backup
 - [ ] 🔧 Pause control + portable CSV/JSON export demonstrated; fresh-clone setup verified
 - [ ] 🔧 Repo public, MIT at root, no secrets; Google Form submitted by 8:00 (team name, track, repo link, deployed link OR 2-min recording)

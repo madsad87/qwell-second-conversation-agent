@@ -24,9 +24,11 @@ import server  # noqa: E402  (app/server.py)
 EVENT_DAY = "2026-12-14T10:00:00-06:00"
 JUNIPER_CLEAN = {
     "subject": "Sponsorship overview for your committee",
-    "body": "Hi, thanks for the introduction. Our one-page sponsorship overview is attached.\n\n"
+    "body": "Hi, thanks for the introduction. We'll send our one-page sponsorship overview by Friday.\n\n"
             "QWELL Community Foundation\n\nReply STOP and we won't contact you again.",
 }
+# The real synthetic prospect notes, as the agent layer's own tests use them.
+PACK_NOTES = json.loads((APP_DIR.parent / "backend" / "tests" / "fixtures" / "notes.json").read_text(encoding="utf-8"))
 
 
 class FakeMock:
@@ -36,6 +38,7 @@ class FakeMock:
         self.now = EVENT_DAY
         self.prefs: dict[str, dict] = {}  # email -> entity
         self.outbox_posts: list[dict] = []
+        self.notes: list[dict] | None = [dict(n) for n in PACK_NOTES]  # None = endpoint down
         self.calls: list[tuple[str, str]] = []
         self.lock = threading.Lock()
         fake = self
@@ -71,6 +74,10 @@ class FakeMock:
                     return self._json(200, {"as_of": fake.now, "entities": [entity]})
                 if parts.path == "/outbox":
                     return self._json(200, {"items": list(fake.outbox_posts)})
+                if parts.path == "/fundraising/prospect-notes":
+                    if fake.notes is None:
+                        return self._json(503, {"error": "unavailable"})
+                    return self._json(200, {"count": len(fake.notes), "notes": fake.notes})
                 return self._json(404, {"error": "not_found"})
 
             def do_POST(self):
@@ -174,20 +181,71 @@ class DashboardTest(unittest.TestCase):
         self.assertNotIn("visible_from", ds["BX01"])
 
     def test_visibility_boundaries(self):
-        # Alex's decision is visible from Dec 8 07:50; AX-12 (Dec 3) and AX-14 (Dec 8) both qualify.
+        # Alex's decision is visible from Dec 8 07:50; AX-07 (Nov 18), AX-12 (Dec 3) and AX-14 (Dec 8) all qualify.
         self.mock.now = "2026-12-08T07:50:00-06:00"
         ds = self.decisions()
-        self.assertEqual({e["source_id"] for e in ds["P-ALEX"]["evidence"]}, {"AX-14", "AX-12"})
+        self.assertEqual({e["source_id"] for e in ds["P-ALEX"]["evidence"]}, {"AX-14", "AX-12", "AX-07"})
         # Petal (PN11, Dec 10 12:00) is not yet visible at 11:59.
         self.mock.now = "2026-12-10T11:59:00-06:00"
         self.assertNotIn("B0018", self.decisions())
 
     # -- approve -------------------------------------------------------------
     def test_approve_juniper_with_placeholder_refused(self):
-        # The fixture draft still has "[Attach the overview ...]": approving it unedited must fail closed.
-        status, body = self.request("POST", "/api/decisions/BX01/approve", {})
+        draft = dict(JUNIPER_CLEAN, body=JUNIPER_CLEAN["body"] + "\n[Add the date of the call]")
+        status, body = self.request("POST", "/api/decisions/BX01/approve", draft)
         self.assertEqual(status, 409, body)
         self.assertEqual(body["reason"], "placeholder_left")
+        self.assertEqual(self.outbox_count(), 0)
+
+    def test_fixture_drafts_pass_the_agents_draft_rules(self):
+        status, body = self.request("POST", "/api/decisions/BX01/approve", {})
+        self.assertEqual(status, 201, body)
+        self.mock.set_alex("opted_in")
+        status, body = self.request("POST", "/api/decisions/P-ALEX/approve", {})
+        self.assertEqual(status, 201, body)
+
+    def test_edited_draft_with_invented_number_refused(self):
+        draft = dict(JUNIPER_CLEAN, body=JUNIPER_CLEAN["body"].replace("by Friday.", "by Friday. Members feel 18% less lonely."))
+        status, body = self.request("POST", "/api/decisions/BX01/approve", draft)
+        self.assertEqual(status, 409, body)
+        self.assertEqual(body["reason"], "draft_rule_broken")
+        self.assertIn("number_not_in_evidence:18%", body["problems"])
+        self.assertEqual(self.outbox_count(), 0)
+
+    def test_attachment_claim_refused(self):
+        draft = dict(JUNIPER_CLEAN, body=JUNIPER_CLEAN["body"].replace("We'll send", "Attached is"))
+        status, body = self.request("POST", "/api/decisions/BX01/approve", draft)
+        self.assertEqual(status, 409, body)
+        self.assertIn("claims_attachment_that_does_not_exist", body["problems"])
+        self.assertEqual(self.outbox_count(), 0)
+
+    # -- agent sync ----------------------------------------------------------
+    def test_agent_agrees_with_every_business_on_event_day(self):
+        status, payload = self.request("GET", "/api/decisions")
+        self.assertTrue(payload["agent_checked"])
+        for d in payload["decisions"]:
+            if d.get("business"):
+                self.assertTrue(d["agent_check"]["agrees"], (d["relationship_id"], d["agent_check"]))
+
+    def test_new_opt_out_note_makes_agent_suppress_juniper(self):
+        self.mock.notes.append({"note_id": "PN99", "at": "2026-12-14T09:50:00-06:00", "business_id": "BX01",
+                                "business_name": "Juniper Co-op", "kind": "opt_out", "direction": "in",
+                                "channel": "email", "from_role": "Community programs manager",
+                                "text": "Please stop contacting us.", "source_id": None})
+        d = self.decisions()["BX01"]
+        self.assertEqual(d["routing"], "suppressed")
+        self.assertFalse(d["draft_eligible"])
+        status, body = self.request("POST", "/api/decisions/BX01/approve", JUNIPER_CLEAN)
+        self.assertEqual(status, 409, body)
+        self.assertEqual(self.outbox_count(), 0)
+
+    def test_notes_unavailable_fails_closed(self):
+        self.mock.notes = None
+        status, payload = self.request("GET", "/api/decisions")
+        self.assertFalse(payload["agent_checked"])
+        self.assertFalse({d["relationship_id"]: d for d in payload["decisions"]}["BX01"]["draft_eligible"])
+        status, body = self.request("POST", "/api/decisions/BX01/approve", JUNIPER_CLEAN)
+        self.assertEqual(status, 409, body)
         self.assertEqual(self.outbox_count(), 0)
 
     def test_approve_juniper_is_idempotent(self):
